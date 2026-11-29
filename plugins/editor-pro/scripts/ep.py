@@ -754,6 +754,31 @@ def lufs_sfx(arq):
     return max(curtos) if curtos else -30.0
 
 
+def respiros_voz(video, minimo=0.6):
+    """Trechos sem voz (silencedetect a -38 dB) com pelo menos `minimo` s, para a trilha subir neles."""
+    r = run(["ffmpeg", "-hide_banner", "-nostats", "-i", video, "-map", "a:0", "-af", f"silencedetect=n=-38dB:d={minimo}", "-f", "null", "-"])
+    ini = [float(x) for x in re.findall(r"silence_start: (-?[\d.]+)", r.stderr)]
+    fim = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", r.stderr)]
+    fim += [duracao(video)] * (len(ini) - len(fim))
+    return [(max(0.0, a), b) for a, b in zip(ini, fim)][:60]
+
+
+def trilha_secoes(tr, dur):
+    """`trilha` do roteiro em seções. Aceita o formato antigo ({arquivo, volume, desde}) ou
+    {"secoes": [{arquivo, de, volume, desde, cruzar}], "pausas": [...], "abaixar": true, "subida": 4}.
+    Cada seção vai do seu `de` até o `de` da próxima; `cruzar` = segundos em que ela se cruza com a anterior."""
+    if not tr:
+        return []
+    base = [dict(tr, de=0)] if "secoes" not in tr else [dict(s) for s in tr["secoes"]]
+    base.sort(key=lambda s: s.get("de", 0))
+    for k, s in enumerate(base):
+        s.setdefault("de", 0)
+        s.setdefault("volume", tr.get("volume", 0.07))
+        s["cruzar"] = float(s.get("cruzar", 1.5))
+        s["ate"] = base[k + 1]["de"] if k + 1 < len(base) else dur
+    return [s for s in base if s["ate"] - s["de"] > 0.2]
+
+
 def mixar(pasta, final=False):
     """Voz (do vídeo da imagem) + SFX + trilha, só com FFmpeg, em segundos. Corrige sozinho:
     pico de cada SFX medido no próprio arquivo (o pico cai em `t`), nível igualado entre os SFX, trilha com fade,
@@ -784,7 +809,7 @@ def mixar(pasta, final=False):
         ganho_db = (_alvo_sfx_lufs() - lufs_sfx(arq)) + 20 * __import__("math").log10(max(0.01, s.get("volume", 0.5)) / 0.5)
         ganho_db = max(-24.0, min(18.0, ganho_db))
         ini = max(0.0, s["t"] - (pico or 0))
-        i = len(entradas) // 2
+        i = entradas.count("-i")
         entradas += ["-i", arq]
         filtros.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,volume={ganho_db:.2f}dB,adelay={int(ini * 1000)}:all=1[s{k}]")
         sfx_rotulos.append(f"[s{k}]")
@@ -795,12 +820,34 @@ def mixar(pasta, final=False):
             filtros.append(f"{sfx_rotulos[0]}asplit=2[sfx][sfxstem]")
         rotulos.append("[sfx]")
     tr = rot.get("trilha")
-    if tr and os.path.exists(os.path.join(media, tr["arquivo"])):
-        i = len(entradas) // 2
-        entradas += ["-stream_loop", "-1", "-ss", str(tr.get("desde", 0)), "-i", os.path.join(media, tr["arquivo"])]
-        fo = max(0.0, dur - 1.0)
-        filtros.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{dur:.3f},volume={tr['volume']},"
-                       f"afade=t=in:d=0.5,afade=t=out:st={fo:.3f}:d=1[trilha]")
+    secoes = trilha_secoes(tr, dur)
+    secoes = [s for s in secoes if os.path.exists(os.path.join(media, s["arquivo"])) or print(f"  aviso: trilha não existe: {s['arquivo']}")]
+    if secoes:
+        tr_rot = []
+        for k, s in enumerate(secoes):
+            i = entradas.count("-i")
+            entradas += ["-stream_loop", "-1", "-ss", str(s.get("desde", 0)), "-i", os.path.join(media, s["arquivo"])]
+            comp = s["ate"] - s["de"]
+            fi = 0.5 if k == 0 else s["cruzar"]           # troca de trilha: as duas se cruzam por `cruzar` s
+            fo = 1.0 if k == len(secoes) - 1 else secoes[k + 1]["cruzar"]
+            filtros.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{comp + fo:.3f},asetpts=PTS-STARTPTS,"
+                           f"volume={s['volume']},afade=t=in:d={fi:.3f},afade=t=out:st={comp:.3f}:d={fo:.3f},"
+                           f"adelay={int(s['de'] * 1000)}:all=1[tr{k}]")
+            tr_rot.append(f"[tr{k}]")
+        cadeia = (f"{''.join(tr_rot)}amix=inputs={len(tr_rot)}:normalize=0:dropout_transition=0" if len(tr_rot) > 1
+                  else f"{tr_rot[0]}anull")
+        pausas = (tr.get("pausas") or []) if isinstance(tr, dict) else []
+        if pausas:  # silêncio de efeito: a música some (rampa de 0,15 s) antes da frase forte e volta
+            fat = "*".join(f"clip((abs(t-{p['t'] + p.get('dur', 0.6) / 2:.3f})-{p.get('dur', 0.6) / 2:.3f})/0.15\\,0\\,1)" for p in pausas)
+            cadeia += f",volume={fat}:eval=frame"
+        abaixar = tem_voz and (tr.get("abaixar", True) if isinstance(tr, dict) else True)
+        respiros = respiros_voz(imagem) if abaixar else []
+        if respiros:  # a trilha sobe nos respiros da voz (≥0,6 s) e volta ao `volume` sob a fala, com rampas de 0,25 s
+            sub = float(tr.get("subida", 4) if isinstance(tr, dict) else 4)
+            g = 10 ** (sub / 20) - 1
+            sobe = "+".join(f"clip(min(t-{a:.3f}\\,{b:.3f}-t)/0.25\\,0\\,1)" for a, b in respiros)
+            cadeia += f",volume=1+{g:.3f}*min(1\\,{sobe}):eval=frame"
+        filtros.append(f"{cadeia}[trilha]")
         rotulos.append("[trilha]")
     if not rotulos:
         shutil.copy2(imagem, saida)

@@ -27,10 +27,33 @@ Antes: ler `../editar/regras.md` (§6). Se `montar` não estiver `concluido`, pa
 `ep.py sfx` lista as categorias; `ep.py sfx <categoria>` mostra duração e tempo até o pico. Copie os escolhidos para `_EDITOR-PRO/edicao/media/sfx/`. **Não compense nível nem pico à mão:** o `mixar` mede cada som, iguala todos pela loudness (≈ -24 LUFS, 10 dB sob a voz) e alinha o pico no `t` sozinho. `volume` só ajusta o gosto: 0.5 = nível padrão, 1 = +6 dB, 0.25 = -6 dB. Pasta própria do usuário: `ep.py config sfx_extra="<pasta>"` (e `ep.py sfx-indice "<pasta>"` uma vez).
 
 ## Trilha
-Só se o plano aprovou. Pela emoção da mensagem, opções do Pixabay Music ou Mixkit (perguntar antes de baixar). Ensino e saúde: calma (piano, ambient).
+Só se o plano aprovou. Pela emoção da mensagem, 2–3 opções do Pixabay Music ou Mixkit (perguntar antes de baixar). Ensino e saúde: calma (piano, ambient).
+
+**O que o `mixar` já faz sozinho:** fade de entrada e saída; a trilha fica no `volume` sob a fala e **sobe `subida` dB (padrão 4) em cada respiro da voz** (≥0,6 s), com rampas de 0,25 s. Não precisa automatizar volume à mão.
+
+**Ofício da trilha**
+1. **Uma trilha só é o padrão.** A variação vem do volume (sobe nos respiros, some na pausa), não de trocar a música.
+2. **Trocar só na virada do vídeo** (problema → solução, antes → depois, chamada final), no máximo uma vez num Reels. A troca cai num respiro ou numa transição, nunca no meio de uma frase, e leva um whoosh ou impacto por cima. `cruzar` 1–2 s; as duas trilhas no mesmo clima e andamento parecido.
+3. **Pausa de efeito:** a música some ~0,5 s antes da frase mais forte (o gancho ou a revelação) e volta junto com um impacto. Uma ou duas por vídeo.
+4. **Começo e fim:** o vídeo abre com a trilha já tocando (sem fade longo, `desde` no trecho com energia); o fim acompanha o fecho e não corta seco.
+5. **Trilha e SFX não brigam:** nos impactos grandes, a pausa de efeito abre espaço.
+
+**Formato no roteiro** (o simples continua valendo: `{"arquivo": "trilha.mp3", "volume": 0.07}`):
+```json
+"trilha": {
+  "secoes": [
+    {"arquivo": "calma.mp3", "de": 0, "volume": 0.07, "desde": 12},
+    {"arquivo": "energia.mp3", "de": 14.2, "volume": 0.06, "cruzar": 1.5}
+  ],
+  "pausas": [{"t": 9.4, "dur": 0.6}],
+  "subida": 4,
+  "abaixar": true
+}
+```
+`de` = segundo em que a seção entra (vai até a próxima); `desde` = de onde tocar a música; `pausas` = silêncio de efeito em `t` por `dur`; `abaixar: false` desliga a subida nos respiros.
 
 ## Medição (sempre medir, nunca chutar)
-1. Trilha isolada com o mesmo ganho: `ep.py medir _EDITOR-PRO/edicao/media/trilha.mp3 --ganho <volume>` → ≈ -24 LUFS (≈10 dB abaixo da voz), nunca abaixo de -30.
+1. Cada trilha isolada com o mesmo ganho: `ep.py medir _EDITOR-PRO/edicao/media/<trilha>.mp3 --ganho <volume>` → ≈ -24 LUFS (≈10 dB abaixo da voz), nunca abaixo de -30. Duas seções: a mesma loudness, para a troca não pular de volume.
 2. `ep.py mixar <pasta>` (já mede o master e põe o limitador) e `ep.py checar <pasta>`: volume, pico, trilha sob a voz e som que corta seco. Um SFX que estoura ou some: `--ini <s> --dur 1`.
 3. Registre tudo no `som.txt`.
 
