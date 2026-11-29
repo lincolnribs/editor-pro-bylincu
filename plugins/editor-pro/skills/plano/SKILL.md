@@ -16,7 +16,7 @@ Antes: ler `../editar/regras.md`, `../editar/motion.md`, `direcao.md` (nesta pas
 Não existe estilo padrão. Todo texto, transição e peça tem um **porquê** ligado ao que está sendo dito. Se a escolha caberia em qualquer outro vídeo, ela está genérica: pense de novo. Um vídeo bom tem uma ideia; o resto serve a ela.
 
 ## Sem identidade do cliente
-Sem `design.json`: `ep.py marca <pasta>` cria o modelo; pergunte em UMA mensagem cores (ou logo), fontes e áreas onde não pode ter texto (logo, bordado) e preencha. Sem `perfil-edicao.md`: ritmo e trilha. Peça 1–2 referências de vídeo, sem travar.
+Sem `design.json`: `ep.py marca <pasta>` cria o modelo; pergunte em UMA mensagem cores (ou logo), fontes e áreas onde não pode ter texto (logo, bordado) e preencha. Sem `perfil-edicao.md`: monte a ficha com `../editar/perfil-modelo.md` (de preferência a partir de 1–2 referências) e grave só com o "sim". Com ficha, siga-a: não reinvente o estilo a cada vídeo.
 
 ## 1. Entender (antes de qualquer escolha)
 - Leia a transcrição inteira. Escreva para você: **o que o espectador tem que sentir ou entender no fim?** Qual é a frase-chave? Onde está a virada? Há número, lista, contraste, pergunta, emoção?

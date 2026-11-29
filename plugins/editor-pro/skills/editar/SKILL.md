@@ -18,9 +18,13 @@ Antes de tudo, leia `regras.md` (nesta pasta), uma vez por sessão.
 4. **Próximo passo:** diga qual é e pergunte se segue. Etapa aguardando aprovação → continuar nela. Algo mudou depois de aprovado → avisar antes.
 5. Modelo sugerido por etapa: Sonnet em preparar, som e entregar; Opus em plano e montar. Trocar logo após o `/clear`.
 
+## /editar estilo <cliente>
+Monta ou atualiza a ficha de estilo do cliente (`perfil-edicao.md`) a partir de 1–2 referências, seguindo `perfil-modelo.md` (nesta pasta). Cliente sem ficha: sugerir isto antes do primeiro vídeo dele.
+
 ## /editar aprendizados
 Ler as linhas `- [ ]` do `_EDITOR-PRO/aprendizados.md` do vídeo, propor onde cada uma entra (`regras.md` §7), o usuário filtra, gravar e marcar.
 
 ## Regras
+- Conferir prévia (folha de quadros, margens, viúva, rosto, som): delegar ao agente `conferente` do plugin, que devolve só a lista do que corrigir; as imagens não entram nesta conversa.
 - Não editar vídeo aqui. Nunca mover, renomear ou apagar brutos.
 - Nunca dar `/clear` (é do usuário).
