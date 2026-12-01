@@ -13,7 +13,7 @@ All paths below are relative to this skill's folder (the folder this SKILL.md is
 Run `bash scripts/setup.sh`. It prints `READY` when done (the first time takes 1 to 3 minutes).
 - `NEED_FFMPEG`: install it for them. On a Mac: `brew install ffmpeg` (if `brew` is missing, tell them to install Homebrew from brew.sh first). On Windows: `winget install ffmpeg`.
 - `NEED_PYTHON`: install Python 3.12 (Mac: `brew install python@3.12`, Windows: `winget install Python.Python.3.12`), then run setup again.
-- On Windows, the Python is at `.venv\Scripts\python.exe` instead of `.venv/bin/python`.
+- `READY` is followed by the Python path to use. Every `.venv/bin/python` below means that path (on Windows it is `.venv/Scripts/python.exe`).
 
 ## 2. Get the video and the effect
 - Video: the user drags the file into the chat, or gives a path. A vertical phone video works best.

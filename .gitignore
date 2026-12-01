@@ -9,3 +9,5 @@ node_modules/
 .work/
 # Brandbook: só para uso pessoal, fica fora do repositório
 assets/marca/brandbook.html
+.venv/
+_planejamento*/

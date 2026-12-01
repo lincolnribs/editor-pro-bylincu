@@ -1,5 +1,14 @@
 # Novidades
 
+## 0.2.1-beta — 01/12/2026
+- **Correção:** `ep.py conferir` não quebra mais antes do render (calcula os tempos dos textos antes de conferir) e aponta texto sem tempo em vez de dar erro.
+- **Correção:** vídeo com troca de trilha (`trilha.secoes`) voltou a renderizar; o formato antigo `trilhas` também é conferido.
+- **Correção:** a ativação automática agora reconhece "edição", "faça" e outras palavras com acento.
+- **Correção:** modelo legenda não trava mais na montagem (plano e som ficam `nao_precisa`); entregar confere se montar e som terminaram.
+- **Correção:** setup dos efeitos funciona no Windows (`.venv/Scripts/python.exe`).
+- **Transcrição:** sempre roda a versão do script que veio com o plugin atualizado.
+- **Som:** `--stem` opcional para o sfx-stem.wav; limitador final um pouco mais baixo.
+
 ## 0.2.0-beta — 01/12/2026
 - **Peças prontas:** 7 novas (Comparação, Ranking, Mito, Checklist, Medidor, Etapas, Busca), usadas antes de criar algo do zero.
 - **Formato cortes:** vídeo longo (live, podcast, aula) vira 3–5 Reels.

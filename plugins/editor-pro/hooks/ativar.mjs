@@ -15,11 +15,14 @@ try {
 const texto = String(entrada.prompt || "").toLowerCase();
 const sessao = String(entrada.session_id || "sem-sessao").replace(/[^a-z0-9-]/gi, "");
 
-const objeto = /\b(v[ií]deos?|reels?|takes?|brutos?|tiktok|shorts|stories|lettering|legendas?|talking ?head|b-?roll|motion|vinheta)\b/;
-const acao = /\b(edit\w*|edi[tç]\w*|mont\w*|cort\w*|fa[zç]\w*|cri\w*|renderiz\w*|legend\w*|limp\w*|melhor\w*|trat\w*|decup\w*)\b/;
-const direto = /\b(edita|edite|editar|monta|monte) (esse|este|isso|isto|o|a|meu|minha|esses|estes|essa|esta)\b/;
-const arquivoVideo = /\.(mp4|mov|m4v|avi|mkv|webm|mts|3gp)\b/;
-const outraFerramenta = /\bhyper ?frames\b/;
+// Fronteira de palavra com acento: o \b do JS só entende ASCII ("edição" falhava entre "ç" e "ã").
+const palavra = (corpo, inicio = true) =>
+  new RegExp(`${inicio ? "(?<![\\p{L}\\d_])" : ""}(?:${corpo})(?![\\p{L}\\d_])`, "u");
+const objeto = palavra("v[ií]deos?|reels?|takes?|brutos?|tiktok|shorts|stories|lettering|legendas?|talking ?head|b-?roll|motion|vinheta");
+const acao = palavra("edit\\p{L}*|edi[tç]\\p{L}*|mont\\p{L}*|cort\\p{L}*|fa[zç]\\p{L}*|cri\\p{L}*|renderiz\\p{L}*|legend\\p{L}*|limp\\p{L}*|melhor\\p{L}*|trat\\p{L}*|decup\\p{L}*");
+const direto = palavra("(?:edita|edite|editar|monta|monte) (?:esse|este|isso|isto|o|a|meu|minha|esses|estes|essa|esta)");
+const arquivoVideo = palavra("\\.(?:mp4|mov|m4v|avi|mkv|webm|mts|3gp)", false);
+const outraFerramenta = palavra("hyper ?frames");
 
 const ehVideo =
   (arquivoVideo.test(texto) || direto.test(texto) || (objeto.test(texto) && acao.test(texto))) && !outraFerramenta.test(texto);

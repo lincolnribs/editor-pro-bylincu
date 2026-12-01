@@ -9,7 +9,7 @@ O som entra por último, sobre a imagem aprovada. Menos é mais (Sonnet).
 Antes: ler `../editar/regras.md` (§6). Se `montar` não estiver `concluido`, parar.
 
 - **Lê:** som por cena no plano, `_EDITOR-PRO/edicao/roteiro.json`, `perfil-edicao.md`.
-- **Escreve:** `sfx` e `trilha` no roteiro, `_EDITOR-PRO/som.txt`, prévia nova e `sfx-stem.wav` (só os SFX).
+- **Escreve:** `sfx` e `trilha` no roteiro, `_EDITOR-PRO/som.txt`, prévia nova. Entrega padrão: só o `.mp4` pronto para postar (vídeo + voz + trilha + SFX, masterizado). Stem de SFX (`ep.py mixar <pasta> --stem`) só se o usuário pedir.
 
 **Nesta etapa não se renderiza a imagem.** A imagem aprovada fica em cache (`imagem-previa.mp4`) e o `ep.py mixar <pasta>` soma voz + SFX + trilha com FFmpeg em menos de 1 s. Ajustou um volume? `ep.py mixar` de novo.
 - **Próximo:** `/editar` → entregar.

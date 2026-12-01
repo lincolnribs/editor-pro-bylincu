@@ -9,7 +9,7 @@
       "displayName": "Editor Pro",
       "source": "./plugins/editor-pro",
       "description": "Edição de Reels em português, etapa por etapa: voz limpa, texto cinético, transições, SFX e volume medido.",
-      "version": "0.2.0-beta",
+      "version": "0.2.1-beta",
       "category": "Design",
       "keywords": ["video", "reels", "edicao", "portugues"]
     },
@@ -18,7 +18,7 @@
       "displayName": "Editor Pro Motion",
       "source": "./plugins/editor-pro-motion",
       "description": "Complementos opcionais: motion contínuo, logo animado e efeitos sobre a pessoa.",
-      "version": "0.2.0-beta",
+      "version": "0.2.1-beta",
       "category": "Design",
       "keywords": ["video", "motion", "logo"]
     }

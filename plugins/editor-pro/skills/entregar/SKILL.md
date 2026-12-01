@@ -6,7 +6,7 @@ description: "Editor Pro, etapa 5: conferência final (checklist do cliente, aca
 # entregar
 Fecha o vídeo (Sonnet).
 
-Antes: ler `../editar/regras.md` (§5 e §6) e o checklist de `../editar/motion.md`.
+Antes: ler `../editar/regras.md` (§5 e §6) e o checklist de `../editar/motion.md`. Se `montar` e `som` não estiverem `concluido` (ou `nao_precisa`), parar.
 
 - **Lê:** `ep.py status <pasta>`, última prévia aprovada, `perfil-edicao.md` (checklist do cliente).
 - **Escreve:** `<cliente>/Finalizados/AAAA-MM-DD_tema.mp4` (o mesmo nome a cada rodada: sobrescreve) e uma linha em `_EDITOR-PRO/entregas.txt`.

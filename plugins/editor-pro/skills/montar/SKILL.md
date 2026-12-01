@@ -6,7 +6,7 @@ description: "Editor Pro, etapa 3: monta o plano aprovado no motor raea (voz, co
 # montar
 Executa o plano aprovado. Não muda escolha criativa sem perguntar (Opus).
 
-Antes: ler `_EDITOR-PRO/decisoes.md`, `../editar/regras.md`, `../editar/motion.md`, `roteiro.md` (nesta pasta) e o guia do modelo. Complementos escolhidos: `../editar/complementos.md`. Se `plano` não estiver `concluido`, parar.
+Antes: ler `_EDITOR-PRO/decisoes.md`, `../editar/regras.md`, `../editar/motion.md`, `roteiro.md` (nesta pasta) e o guia do modelo. Complementos escolhidos: `../editar/complementos.md`. Se `plano` não estiver `concluido` (ou `nao_precisa`), parar.
 
 - **Lê:** `ep.py ver <pasta> plano`, `_EDITOR-PRO/plano.md`, `perfil-edicao.md`, kit do cliente.
 - **Escreve:** `_EDITOR-PRO/edicao/` (projeto raea: `roteiro.json`, `media/`), `_EDITOR-PRO/previa.mp4` (sempre o mesmo arquivo).

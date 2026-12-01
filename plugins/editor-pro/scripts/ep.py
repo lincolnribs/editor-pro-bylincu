@@ -22,7 +22,7 @@ Editor Pro: um comando para tudo o que é conta (tempo, volume, cor, render). Im
   ep.py instalar [motor|transcricao]          instala o motor raea (fixo, checksum) e a transcrição local
   ep.py projeto <pasta> [--atualizar]         cria _EDITOR-PRO/edicao (projeto raea) a partir do template e liga a mídia
   ep.py tempos <pasta>                        acha cada texto do roteiro na fala e preenche inicio, tempos e fim
-  ep.py mixar <pasta> [--final]               voz + SFX + trilha só com FFmpeg (segundos), sem re-renderizar a imagem
+  ep.py mixar <pasta> [--final] [--stem]      voz + SFX + trilha só com FFmpeg (segundos); --stem também gera sfx-stem.wav
   ep.py marca <pasta>                         design.json do cliente (cores, fontes, zonas proibidas); cria o modelo se faltar
   ep.py render <pasta> [--previa] [--forcar]  confere, renderiza a imagem no raea (GPU) e mixa o som: previa.mp4 | final.mp4
   ep.py checar <pasta> [--final]              raea check: volume, congelado, área segura, leitura, legenda fora da palavra
@@ -167,6 +167,8 @@ def cmd_novo(a):
         d["etapas"]["som"] = "nao_precisa"  # som entra junto na montagem
     if d.get("modelo") == "motion":
         d["etapas"]["preparar"] = "nao_precisa"
+    if d.get("modelo") == "legenda":  # preparar → montar → entregar
+        d["etapas"]["plano"] = d["etapas"]["som"] = "nao_precisa"
     for sub in ("midia", "folhas", "transcricao", "_lixo"):
         os.makedirs(trabalho(pasta, sub), exist_ok=True)
     salvar(pasta, d)
@@ -584,6 +586,7 @@ def cmd_transcrever(a):
     destino = trabalho(pasta, "transcricao")
     os.makedirs(destino, exist_ok=True)
     script = os.path.join(BASE, "scripts", "transcrever.mjs")
+    shutil.copy2(os.path.join(PLUGIN, "scripts", "transcrever.mjs"), script)  # sempre a versão do plugin atual (roda em BASE pelo node_modules)
     for v in vids:
         r = run(["node", script, v], cwd=BASE)
         js = os.path.splitext(v)[0] + ".json"
@@ -814,10 +817,10 @@ def trilha_secoes(tr, dur):
     return [s for s in base if s["ate"] - s["de"] > 0.2]
 
 
-def mixar(pasta, final=False):
+def mixar(pasta, final=False, stem=False):
     """Voz (do vídeo da imagem) + SFX + trilha, só com FFmpeg, em segundos. Corrige sozinho:
     pico de cada SFX medido no próprio arquivo (o pico cai em `t`), nível igualado entre os SFX, trilha com fade,
-    limitador no fim (-1 dBTP). Gera previa.mp4/final.mp4 e sfx-stem.wav (só os SFX, para quem for refinar)."""
+    limitador no fim (-1 dBTP). Entrega só o .mp4 pronto para postar; sfx-stem.wav só com stem=True (pedido explícito)."""
     proj = projeto(pasta)
     rot = ler_json(os.path.join(proj, "roteiro.json"), {}) or {}
     imagem = trabalho(pasta, "imagem.mp4" if final else "imagem-previa.mp4")
@@ -850,11 +853,21 @@ def mixar(pasta, final=False):
         sfx_rotulos.append(f"[s{k}]")
     if sfx_rotulos:
         if len(sfx_rotulos) > 1:
-            filtros.append(f"{''.join(sfx_rotulos)}amix=inputs={len(sfx_rotulos)}:normalize=0:dropout_transition=0,asplit=2[sfx][sfxstem]")
+            filtros.append(f"{''.join(sfx_rotulos)}amix=inputs={len(sfx_rotulos)}:normalize=0:dropout_transition=0" + (",asplit=2[sfx][sfxstem]" if stem else "[sfx]"))
         else:
-            filtros.append(f"{sfx_rotulos[0]}asplit=2[sfx][sfxstem]")
+            filtros.append(f"{sfx_rotulos[0]}" + ("asplit=2[sfx][sfxstem]" if stem else "anull[sfx]"))
         rotulos.append("[sfx]")
     tr = rot.get("trilha")
+    if not tr and rot.get("trilhas"):  # formato local antigo: "trilhas": [{arquivo, inicio, fim, desde, volume}], nível automático
+        secs = []
+        for t in rot["trilhas"]:
+            arq = os.path.join(media, t["arquivo"])
+            g = float(config().get("trilha_lufs", -24.0)) + 20 * __import__("math").log10(max(0.01, t.get("volume", 1.0)))
+            if os.path.exists(arq):
+                g -= lufs_sfx(arq)
+            secs.append({"arquivo": t["arquivo"], "de": t.get("inicio", 0), "desde": t.get("desde", 0), "cruzar": 0.4,
+                         "volume": round(10 ** (max(-30.0, min(20.0, g)) / 20), 4)})
+        tr = {"secoes": secs}
     secoes = trilha_secoes(tr, dur)
     secoes = [s for s in secoes if os.path.exists(os.path.join(media, s["arquivo"])) or print(f"  aviso: trilha não existe: {s['arquivo']}")]
     if secoes:
@@ -889,10 +902,10 @@ def mixar(pasta, final=False):
         print(f"ok: {saida} (sem som)")
         return
     filtros.append(f"{''.join(rotulos)}amix=inputs={len(rotulos)}:normalize=0:dropout_transition=0,"
-                   f"atrim=0:{dur:.3f},alimiter=limit=0.84:level=disabled:attack=2:release=60[mix]")
+                   f"atrim=0:{dur:.3f},alimiter=limit=0.78:level=disabled:attack=2:release=60[mix]")
     cmd = ["ffmpeg", "-v", "error", "-y"] + entradas + ["-filter_complex", ";".join(filtros), "-map", "0:v", "-map", "[mix]",
                                                          "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", saida]
-    if sfx_rotulos:
+    if sfx_rotulos and stem:
         cmd += ["-map", "[sfxstem]", "-ac", "2", trabalho(pasta, "sfx-stem.wav")]
     t0 = time.time()
     r = run(cmd)
@@ -904,7 +917,7 @@ def mixar(pasta, final=False):
 
 
 def cmd_mixar(a):
-    mixar(a[0], final="--final" in a)
+    mixar(a[0], final="--final" in a, stem="--stem" in a)
 
 
 # ---------------- identidade do cliente (design.json) ----------------
@@ -1082,7 +1095,7 @@ def preencher_tempos(pasta):
         cursor = ultimo + 1
         feitos += 1
     # sem colisão: cada texto termina antes do próximo começar
-    ordem = sorted(textos, key=lambda x: x["inicio"])
+    ordem = sorted((x for x in textos if "inicio" in x and "fim" in x), key=lambda x: x["inicio"])
     for x, y in zip(ordem, ordem[1:]):
         if x["fim"] > y["inicio"] - 0.05:
             x["fim"] = round(max(x["inicio"] + 0.5, y["inicio"] - 0.05), 2)
@@ -1282,6 +1295,9 @@ def cmd_historico(a):
 
 # ---------------- conferência ----------------
 def cmd_conferir(a):
+    n = preencher_tempos(a[0])  # a etapa montar confere antes do render: os tempos dos textos precisam existir já aqui
+    if n:
+        print(f"tempos calculados para {n} texto(s)")
     prob, info = conferir(a[0])
     print(f"conferência: {len(prob)} problema(s), {len(info)} aviso(s)")
     for p in prob[:12]:
@@ -1328,7 +1344,13 @@ def conferir(pasta):
         if clipes[-1]["fim"] < total - 0.05 and not rot.get("fecho"):
             prob.append(f"fim sem imagem: último clipe acaba em {clipes[-1]['fim']}s de {total}s")
     # textos
-    textos = sorted(rot.get("textos") or [], key=lambda t: t["inicio"])
+    textos = []
+    for t in rot.get("textos") or []:
+        if "inicio" in t and "fim" in t:
+            textos.append(t)
+        else:
+            prob.append(f"texto sem tempo: \"{t.get('texto', '?')}\" (não achado na fala; ponha \"perto\": <segundo> ou inicio/fim à mão)")
+    textos.sort(key=lambda t: t["inicio"])
     for t in textos:
         linhas = [l.split() for l in t["texto"].split("|")]
         n = sum(len(l) for l in linhas)
@@ -1372,10 +1394,12 @@ def conferir(pasta):
         vistos[s["arquivo"]] = s["t"]
         if s.get("volume", 0.5) > 1:
             prob.append(f"sfx em {s['t']}s com volume {s['volume']} (> 1 estoura)")
-    if rot.get("trilha"):
-        existe(rot["trilha"]["arquivo"], "trilha")
-        if rot["trilha"]["volume"] < 0.03:
-            prob.append(f"trilha com volume {rot['trilha']['volume']}: provavelmente inaudível (meça com ep.py medir --ganho)")
+    for s in trilha_secoes(rot.get("trilha"), total):  # formato simples ou com seções (troca de trilha)
+        existe(s.get("arquivo"), "trilha")
+        if s["volume"] < 0.03:
+            prob.append(f"trilha {s.get('arquivo', '?')} com volume {s['volume']}: provavelmente inaudível (meça com ep.py medir --ganho)")
+    for t in rot.get("trilhas") or []:  # formato antigo: nível automático, só confere o arquivo
+        existe(t.get("arquivo"), "trilha")
     if not rot.get("fecho"):
         info.append("sem fecho: confira que o final não tem microcorte")
     trs = sorted(rot.get("transicoes") or [], key=lambda t: t["t"])
