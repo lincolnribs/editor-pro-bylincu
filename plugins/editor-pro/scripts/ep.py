@@ -10,7 +10,8 @@ Editor Pro: um comando para tudo o que é conta (tempo, volume, cor, render). Im
   ep.py etapa <pasta> <etapa>=<status>        pendente | em_andamento | aguardando_aprovacao | concluido | nao_precisa
   ep.py pendencia <pasta> <etapa> "<texto>"   |  ep.py resolver <pasta> <id>
   ep.py inventario <pasta> <arquivos ou pastas...>
-  ep.py converter <pasta> [arquivos...]       1080x1920, 30 fps CFR, rotação respeitada -> _EDITOR-PRO/midia/
+  ep.py converter <pasta> [arquivos...] [--x 0.5]  1080x1920, 30 fps CFR, rotação respeitada -> _EDITOR-PRO/midia/ (--x: recorte do vídeo deitado)
+  ep.py baixar <link> [pasta]                 baixa vídeo de link (yt-dlp) para referência ou bruto do cliente
   ep.py folha <video> [--quadros 12] [--em 3.2 --grade] [-o saida.jpg]
   ep.py cor <videos...>                       mede brilho, temperatura e saturação; sugere a correção
   ep.py transcrever <pasta> [videos...]       Whisper local -> _EDITOR-PRO/transcricao/<nome>.txt (por frase)
@@ -275,11 +276,32 @@ def cmd_inventario(a):
         print("  alerta:", al)
 
 
+def cmd_baixar(a):
+    """yt-dlp: referência ou bruto do cliente por link. Só conteúdo próprio ou com direito de uso."""
+    if not a:
+        raise SystemExit("uso: ep.py baixar <link> [pasta]")
+    ytdlp = shutil.which("yt-dlp")
+    cmd = [ytdlp] if ytdlp else [sys.executable, "-m", "yt_dlp"]
+    if not ytdlp and run(cmd + ["--version"]).returncode != 0:
+        raise SystemExit("falta o yt-dlp. Com o \"sim\" do usuário: python -m pip install -U yt-dlp")
+    destino = a[1] if len(a) > 1 else "."
+    os.makedirs(destino, exist_ok=True)
+    r = run(cmd + ["-f", "bv*[height<=1920]+ba/b", "--merge-output-format", "mp4", "--no-playlist", "--restrict-filenames",
+                   "-o", os.path.join(destino, "%(title).60s.%(ext)s"), "--print", "after_move:filepath", a[0]])
+    if r.returncode != 0:
+        raise SystemExit("download falhou: " + r.stderr.strip()[-300:])
+    arq = r.stdout.strip().splitlines()[-1]
+    print(f"ok: {arq} ({duracao(arq):.1f}s)")
+
+
 def cmd_converter(a):
     pasta = a[0]
-    vids = listar_videos(a[1:]) or estado(pasta).get("brutos", [])
+    # --x 0.3: onde fica o recorte vertical num vídeo deitado (0 = esquerda, 0.5 = centro, 1 = direita); achar o rosto com `folha --grade`
+    px = float(a[a.index("--x") + 1]) if "--x" in a else 0.5
+    resto = [v for k, v in enumerate(a[1:], 1) if v != "--x" and a[k - 1] != "--x"]
+    vids = listar_videos(resto) or estado(pasta).get("brutos", [])
     os.makedirs(trabalho(pasta, "midia"), exist_ok=True)
-    vf = "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1"
+    vf = f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920:(iw-1080)*{px:.3f}:(ih-1920)/2,fps=30,setsar=1"
     feitos = 0
     for v in vids:
         saida = trabalho(pasta, "midia", os.path.splitext(os.path.basename(v))[0] + ".mp4")
@@ -1385,7 +1407,7 @@ def conferir(pasta):
 CMDS = {
     "onde": cmd_onde, "config": cmd_config, "novo": cmd_novo, "status": cmd_status, "ver": cmd_ver, "set": cmd_set,
     "etapa": cmd_etapa, "pendencia": cmd_pendencia, "resolver": cmd_resolver, "inventario": cmd_inventario,
-    "converter": cmd_converter, "folha": cmd_folha, "cor": cmd_cor, "transcrever": cmd_transcrever, "frases": cmd_frases,
+    "converter": cmd_converter, "baixar": cmd_baixar, "folha": cmd_folha, "cor": cmd_cor, "transcrever": cmd_transcrever, "frases": cmd_frases,
     "voz": cmd_voz, "instalar": cmd_instalar, "projeto": cmd_projeto, "doctor": cmd_doctor, "checar": cmd_checar, "tempos": cmd_tempos, "mixar": cmd_mixar, "marca": cmd_marca, "render": cmd_render, "medir": cmd_medir,
     "sfx": cmd_sfx, "sfx-indice": cmd_sfx_indice, "conferir": cmd_conferir, "historico": cmd_historico,
     "revisar": cmd_revisar, "alinhar": cmd_alinhar,
