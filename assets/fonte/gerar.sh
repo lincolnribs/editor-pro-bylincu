@@ -16,3 +16,4 @@ gerar instalar 1280 300
 gerar premium 1280 700
 gerar complementos 1280 300
 gerar selos 1280 72
+# social (prévia do link, 1x, sem transparência): gere à parte com --force-device-scale-factor=1 --window-size=1280,640

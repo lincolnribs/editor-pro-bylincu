@@ -18,6 +18,7 @@ Editor Pro: um comando para tudo o que é conta (tempo, volume, cor, render). Im
   ep.py frases <captions.json>                JSON de palavras -> .txt por frase
   ep.py voz <args do limpar_voz.py>           limpeza de voz + corte de silêncios (DeepFilterNet)
   ep.py doctor                                confere em segundos o que falta no computador
+  ep.py exemplo [pasta]                       vídeo de demonstração sem bruto (testa a instalação)
   ep.py instalar [motor|transcricao]          instala o motor raea (fixo, checksum) e a transcrição local
   ep.py projeto <pasta> [--atualizar]         cria _EDITOR-PRO/edicao (projeto raea) a partir do template e liga a mídia
   ep.py tempos <pasta>                        acha cada texto do roteiro na fala e preenche inicio, tempos e fim
@@ -702,7 +703,7 @@ def cmd_projeto(a):
     dest = projeto(pasta)
     novo = not os.path.isdir(os.path.join(dest, "src"))
     if novo:
-        shutil.copytree(TEMPLATE, dest, ignore=shutil.ignore_patterns(".work"))
+        shutil.copytree(TEMPLATE, dest, ignore=shutil.ignore_patterns(".work", "exemplo"))
     elif "--atualizar" in a:
         for raiz, _, fs in os.walk(os.path.join(TEMPLATE, "src")):
             for f in fs:
@@ -726,6 +727,16 @@ def cmd_projeto(a):
                 n += 1
     marca = aplicar_design(pasta)
     print(f"ok: {dest} ({'criado' if novo else 'já existia'}; {n} arquivo(s) novos em media/midia/{'; identidade do cliente aplicada' if marca else ''}). Arquivos do vídeo vão em media/.")
+
+
+def cmd_exemplo(a):
+    """Vídeo de demonstração sem bruto nenhum (as 7 peças de argumento, 21 s): testa a instalação de ponta a ponta."""
+    pasta = os.path.abspath(a[0] if a else os.path.join(os.path.expanduser("~"), "editor-pro-exemplo"))
+    os.makedirs(pasta, exist_ok=True)
+    cmd_projeto([pasta])
+    shutil.copy2(os.path.join(TEMPLATE, "exemplo", "roteiro.json"), os.path.join(projeto(pasta), "roteiro.json"))
+    cmd_render([pasta, "--previa"])
+    print(f"exemplo pronto: {trabalho(pasta, 'previa.mp4')}")
 
 
 def cmd_render(a):
@@ -1408,7 +1419,7 @@ CMDS = {
     "onde": cmd_onde, "config": cmd_config, "novo": cmd_novo, "status": cmd_status, "ver": cmd_ver, "set": cmd_set,
     "etapa": cmd_etapa, "pendencia": cmd_pendencia, "resolver": cmd_resolver, "inventario": cmd_inventario,
     "converter": cmd_converter, "baixar": cmd_baixar, "folha": cmd_folha, "cor": cmd_cor, "transcrever": cmd_transcrever, "frases": cmd_frases,
-    "voz": cmd_voz, "instalar": cmd_instalar, "projeto": cmd_projeto, "doctor": cmd_doctor, "checar": cmd_checar, "tempos": cmd_tempos, "mixar": cmd_mixar, "marca": cmd_marca, "render": cmd_render, "medir": cmd_medir,
+    "voz": cmd_voz, "instalar": cmd_instalar, "projeto": cmd_projeto, "doctor": cmd_doctor, "exemplo": cmd_exemplo, "checar": cmd_checar, "tempos": cmd_tempos, "mixar": cmd_mixar, "marca": cmd_marca, "render": cmd_render, "medir": cmd_medir,
     "sfx": cmd_sfx, "sfx-indice": cmd_sfx_indice, "conferir": cmd_conferir, "historico": cmd_historico,
     "revisar": cmd_revisar, "alinhar": cmd_alinhar,
 }

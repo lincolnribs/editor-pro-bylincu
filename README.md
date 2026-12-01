@@ -8,6 +8,19 @@
 
 ---
 
+<!-- ANTES E DEPOIS: trocar pelo vídeo quando houver (arraste o .mp4 numa issue do GitHub e cole o link aqui)
+## 🎞️ Antes e depois
+https://github.com/user-attachments/assets/...
+-->
+
+## ✅ O que você precisa ter
+
+- **Claude Code** (qualquer plano pago do Claude).
+- **Computador** Windows, macOS ou Linux, com placa de vídeo que tenha DirectX 12 ou Vulkan (quase todas de 2016 para cá) e uns 5 GB livres.
+- **Node.js 18+, Python 3.10+ e ffmpeg.** Não sabe se tem? Na primeira vez o Editor Pro confere sozinho (`ep.py doctor`), diz o que falta e instala com a sua permissão.
+
+Para testar sem vídeo nenhum, peça ao Claude: **"roda o exemplo do Editor Pro"** (`ep.py exemplo`). Ele monta um vídeo de 21 s com as peças prontas.
+
 ## ⚡ Instale em 1 passo
 
 <p align="center">
@@ -49,9 +62,9 @@ Extras do plugin **Editor Pro Motion**. Só entram quando o vídeo pede: [motion
 ## ❓ Perguntas rápidas
 
 <details>
-<summary><b>Do que eu preciso no computador?</b></summary>
+<summary><b>O que o Claude instala na primeira vez?</b></summary>
 
-Node.js 18+, Python 3.10+, ffmpeg e uma placa de vídeo com DirectX 12 ou Vulkan. Na primeira vez, o Claude roda `ep.py doctor`, mostra o que falta e instala com a sua permissão: o motor [raea](https://github.com/shinyobjectz/raea) (cerca de 335 MB, uma vez só) e a transcrição local. O DeepFilterNet é opcional: sem ele, a voz é limpa pelo FFmpeg.
+Com a sua permissão: o motor [raea](https://github.com/shinyobjectz/raea) (cerca de 335 MB, uma vez só) e a transcrição local. O DeepFilterNet é opcional: sem ele, a voz é limpa pelo FFmpeg.
 </details>
 
 <details>
@@ -103,3 +116,7 @@ Se o usuário te mandou este link pedindo para instalar, explique cada passo em 
 ---
 
 <sub>Em Beta: tudo pode mudar. Motor: <a href="https://github.com/shinyobjectz/raea">raea</a> (FSL-1.1-ALv2). DeepFilterNet: MIT/Apache-2.0. Fluxo de etapas inspirado no <a href="https://github.com/LeiteZ/fluxo-de-edicao">fluxo-de-edicao</a> (MIT).</sub>
+
+## 📄 Licença e novidades
+
+[PolyForm Shield 1.0.0](LICENSE): use à vontade nos seus vídeos e nos de clientes, inclusive cobrando pela edição. Só não pode vender o plugin nem usá-lo para criar um produto concorrente. O que mudou em cada versão está no [CHANGELOG](CHANGELOG.md).

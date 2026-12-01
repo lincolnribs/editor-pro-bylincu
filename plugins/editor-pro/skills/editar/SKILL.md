@@ -12,6 +12,7 @@ Antes de tudo, leia `regras.md` (nesta pasta), uma vez por sessão.
 
 ## /editar
 1. **Primeira vez no computador** (`ep.py onde` diz que não há config): pergunte em UMA mensagem onde ficam as pastas dos clientes (ou se não usa) e grave com `ep.py config clientes="<pasta>"`. Rode `ep.py doctor`. Se faltar o motor ou a transcrição, peça o "sim" e rode `ep.py instalar` em segundo plano (motor raea ~335 MB, transcrição ~2 min).
+   Pedido de "exemplo"/"testar a instalação" sem vídeo: `ep.py exemplo` (21 s com as peças, sem bruto) e mostre o caminho da prévia.
 2. **Sem projeto** (não há `_EDITOR-PRO/projeto.json` na pasta do vídeo): pergunte em UMA mensagem o cliente, os brutos (pasta ou arquivos; se ele só mandou arquivos, já são esses), o modelo de vídeo (sugira um, com o porquê) e o pedido (tema, frase, peça do plano de conteúdo). Crie a pasta do vídeo (`regras.md` §0) e rode `ep.py novo <pasta> cliente=... modelo=... tema="..."`. Depois abra a skill `preparar`.
    - Modelos: `talking-head`, `reels-produto` (6–12 s sem fala), `narrado`, `motion`, `comercial`, `aftermovie`, `legenda` (vídeo já editado), `cortes` (vídeo longo → vários Reels). Guia de cada um em `formatos/<modelo>.md`: a etapa lê só o do vídeo.
 3. **Com projeto:** `ep.py status <pasta>`. Mostre curto: modelo, etapas, pendências, aprendizados anotados (`_EDITOR-PRO/aprendizados.md`).

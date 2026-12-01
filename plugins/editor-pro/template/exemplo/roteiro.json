@@ -1,0 +1,112 @@
+{
+ "fps": 30,
+ "largura": 1080,
+ "altura": 1920,
+ "duracao": 21,
+ "tema": {
+  "fonte": "Montserrat",
+  "peso": 800,
+  "cor": "#FFFFFF",
+  "destaque": "#C6FF34",
+  "fundo": "#111111",
+  "corSobreFundo": "#FFFFFF",
+  "tamanho": 96,
+  "tamanhoLegenda": 48,
+  "sombra": false
+ },
+ "faixaY": 1240,
+ "base": null,
+ "clipes": [],
+ "broll": [],
+ "transicoes": [],
+ "textos": [],
+ "pecas": [
+  {
+   "nome": "Fundo",
+   "inicio": 0,
+   "fim": 21,
+   "props": {}
+  },
+  {
+   "nome": "Comparacao",
+   "inicio": 0,
+   "fim": 3,
+   "props": {
+    "esquerda": {
+     "titulo": "Antes",
+     "texto": "3 horas editando"
+    },
+    "direita": {
+     "titulo": "Depois",
+     "texto": "20 minutos"
+    }
+   }
+  },
+  {
+   "nome": "Ranking",
+   "inicio": 3,
+   "fim": 6,
+   "props": {
+    "itens": [
+     "Gancho forte",
+     "Texto no tempo",
+     "Som certo"
+    ]
+   }
+  },
+  {
+   "nome": "Mito",
+   "inicio": 6,
+   "fim": 9,
+   "props": {
+    "mito": "Precisa de câmera cara",
+    "verdade": "O celular resolve"
+   }
+  },
+  {
+   "nome": "Checklist",
+   "inicio": 9,
+   "fim": 12,
+   "props": {
+    "itens": [
+     "Voz limpa",
+     "Sem silêncio",
+     "Trilha baixa"
+    ],
+    "nao": []
+   }
+  },
+  {
+   "nome": "Medidor",
+   "inicio": 12,
+   "fim": 15,
+   "props": {
+    "valor": 78,
+    "rotulo": "retenção"
+   }
+  },
+  {
+   "nome": "Etapas",
+   "inicio": 15,
+   "fim": 18,
+   "props": {
+    "itens": [
+     "Grava",
+     "Edita",
+     "Posta"
+    ]
+   }
+  },
+  {
+   "nome": "Busca",
+   "inicio": 18,
+   "fim": 21,
+   "props": {
+    "texto": "como editar reels rápido"
+   }
+  }
+ ],
+ "fecho": null,
+ "sfx": [],
+ "trilha": null
+}
