@@ -18,7 +18,7 @@ Editor Pro: um comando para tudo o que é conta (tempo, volume, cor, render). Im
   ep.py frases <captions.json>                JSON de palavras -> .txt por frase
   ep.py voz <args do limpar_voz.py>           limpeza de voz + corte de silêncios (DeepFilterNet)
   ep.py doctor                                confere em segundos o que falta no computador
-  ep.py exemplo [pasta]                       vídeo de demonstração sem bruto (testa a instalação)
+  ep.py exemplo [pasta] [--curvas]            vídeo de demonstração sem bruto (--curvas: as 17 curvas lado a lado)
   ep.py instalar [motor|transcricao]          instala o motor raea (fixo, checksum) e a transcrição local
   ep.py projeto <pasta> [--atualizar]         cria _EDITOR-PRO/edicao (projeto raea) a partir do template e liga a mídia
   ep.py tempos <pasta>                        acha cada texto do roteiro na fala e preenche inicio, tempos e fim
@@ -731,10 +731,12 @@ def cmd_projeto(a):
 
 def cmd_exemplo(a):
     """Vídeo de demonstração sem bruto nenhum (as 7 peças de argumento, 21 s): testa a instalação de ponta a ponta."""
-    pasta = os.path.abspath(a[0] if a else os.path.join(os.path.expanduser("~"), "editor-pro-exemplo"))
+    qual = "curvas" if "--curvas" in a else "roteiro"
+    a = [x for x in a if x != "--curvas"]
+    pasta = os.path.abspath(a[0] if a else os.path.join(os.path.expanduser("~"), "editor-pro-exemplo" + ("-curvas" if qual == "curvas" else "")))
     os.makedirs(pasta, exist_ok=True)
     cmd_projeto([pasta])
-    shutil.copy2(os.path.join(TEMPLATE, "exemplo", "roteiro.json"), os.path.join(projeto(pasta), "roteiro.json"))
+    shutil.copy2(os.path.join(TEMPLATE, "exemplo", qual + ".json"), os.path.join(projeto(pasta), "roteiro.json"))
     cmd_render([pasta, "--previa"])
     print(f"exemplo pronto: {trabalho(pasta, 'previa.mp4')}")
 

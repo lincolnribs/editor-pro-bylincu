@@ -45,7 +45,7 @@ Tabela por cena: `c01`… · take e trecho (s) · duração · texto na tela (es
 ## Componentes do template (pelo nome)
 - **Estilos de texto:** `linha` · `karaoke` · `palavra` · `hierarquia` · `marca-texto` · `caixa` · `lateral`. **Entradas:** `blur` · `pop` · `deslizar` · `onda` · `maquina` · `letras`. Tipos: `lettering` · `legenda` · `impacto`. Mais `tamanho`, `y`, `centro`, `caixaAlta`, `cor`.
 - **Destaque:** `destaqueFonte` `serifa` (itálico) ou `impacto` (condensada). **Acabamento:** `grao` · `vinheta` · `deriva`.
-- **Peças:** `Pilula` · `Card` · `Contador` · `Lista` · `Fundo` · argumento: `Comparacao` (antes × depois) · `Ranking` · `Mito` (riscado + verdade) · `Checklist` · `Medidor` · `Etapas` (linha do tempo) · `Busca` (pergunta digitando). Peça pronta antes de peça sob medida: só crie uma nova se nenhuma servir. **Transições:** `corte` · `flash` · `blur` · `luz` · `zoom` · `obturador` · `camera`. **Fechos:** `logo` · `fade` · `cartela`.
+- **Peças:** `Pilula` · `Card` · `Contador` · `Lista` · `Fundo` · argumento: `Comparacao` (antes × depois) · `Ranking` · `Mito` (riscado + verdade) · `Checklist` · `Medidor` · `Etapas` (linha do tempo) · `Busca` (pergunta digitando) · `Movimento` (qualquer elemento animado por um modelo de `montar/curvas.md`: entra da lateral, carimbo, pop, degraus, suspense...). No plano, diga a curva principal do vídeo (ex.: `pico`) e o modelo de cada movimento. Peça pronta antes de peça sob medida: só crie uma nova se nenhuma servir. **Transições:** `corte` · `flash` · `blur` · `luz` · `zoom` · `obturador` · `camera`. **Fechos:** `logo` · `fade` · `cartela`.
 
 ## Menu de complementos
 Com a direção escolhida, siga `../editar/complementos.md`: só os que servem ao caminho, numerados, e grave a escolha (ou "nenhum").

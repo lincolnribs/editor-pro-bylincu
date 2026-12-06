@@ -108,4 +108,5 @@ export const Lista: React.FC<Base & { itens: string[]; tempos?: number[]; cor?: 
 };
 
 import { PECAS2 } from "./Pecas2";
-export const PECAS: Record<string, React.FC<any>> = { Pilula, Card, Contador, Lista, Fundo, ...PECAS2 };
+import { Movimento } from "./Movimento";
+export const PECAS: Record<string, React.FC<any>> = { Pilula, Card, Contador, Lista, Fundo, ...PECAS2, Movimento };

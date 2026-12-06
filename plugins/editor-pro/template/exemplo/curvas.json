@@ -1,0 +1,833 @@
+{
+ "fps": 30,
+ "largura": 1080,
+ "altura": 1920,
+ "duracao": 8,
+ "tema": {
+  "fonte": "Montserrat",
+  "peso": 800,
+  "cor": "#FFFFFF",
+  "destaque": "#C6FF34",
+  "fundo": "#111111",
+  "corSobreFundo": "#FFFFFF",
+  "tamanho": 96,
+  "tamanhoLegenda": 48,
+  "sombra": false
+ },
+ "faixaY": 1240,
+ "base": null,
+ "clipes": [],
+ "broll": [],
+ "transicoes": [],
+ "textos": [],
+ "pecas": [
+  {
+   "nome": "Fundo",
+   "inicio": 0,
+   "fim": 8,
+   "props": {}
+  },
+  {
+   "nome": "Movimento",
+   "inicio": 0,
+   "fim": 8,
+   "props": {
+    "texto": "pico",
+    "tamanho": 30,
+    "de": {
+     "x": 150,
+     "y": 140
+    },
+    "passos": [],
+    "sai": false
+   }
+  },
+  {
+   "nome": "Movimento",
+   "inicio": 0,
+   "fim": 8,
+   "props": {
+    "forma": "circulo",
+    "tamanho": 22,
+    "de": {
+     "x": 330,
+     "y": 140
+    },
+    "passos": [
+     {
+      "ate": {
+       "x": 1000
+      },
+      "dur": 3,
+      "curva": "pico",
+      "espera": 1
+     },
+     {
+      "ate": {
+       "x": 330
+      },
+      "dur": 3,
+      "curva": "pico",
+      "espera": 0.5
+     }
+    ],
+    "sai": false
+   }
+  },
+  {
+   "nome": "Movimento",
+   "inicio": 0,
+   "fim": 8,
+   "props": {
+    "texto": "pico_suave",
+    "tamanho": 30,
+    "de": {
+     "x": 150,
+     "y": 240
+    },
+    "passos": [],
+    "sai": false
+   }
+  },
+  {
+   "nome": "Movimento",
+   "inicio": 0,
+   "fim": 8,
+   "props": {
+    "forma": "circulo",
+    "tamanho": 22,
+    "de": {
+     "x": 330,
+     "y": 240
+    },
+    "passos": [
+     {
+      "ate": {
+       "x": 1000
+      },
+      "dur": 3,
+      "curva": "pico_suave",
+      "espera": 1
+     },
+     {
+      "ate": {
+       "x": 330
+      },
+      "dur": 3,
+      "curva": "pico_suave",
+      "espera": 0.5
+     }
+    ],
+    "sai": false
+   }
+  },
+  {
+   "nome": "Movimento",
+   "inicio": 0,
+   "fim": 8,
+   "props": {
+    "texto": "arranque",
+    "tamanho": 30,
+    "de": {
+     "x": 150,
+     "y": 340
+    },
+    "passos": [],
+    "sai": false
+   }
+  },
+  {
+   "nome": "Movimento",
+   "inicio": 0,
+   "fim": 8,
+   "props": {
+    "forma": "circulo",
+    "tamanho": 22,
+    "de": {
+     "x": 330,
+     "y": 340
+    },
+    "passos": [
+     {
+      "ate": {
+       "x": 1000
+      },
+      "dur": 3,
+      "curva": "arranque",
+      "espera": 1
+     },
+     {
+      "ate": {
+       "x": 330
+      },
+      "dur": 3,
+      "curva": "arranque",
+      "espera": 0.5
+     }
+    ],
+    "sai": false
+   }
+  },
+  {
+   "nome": "Movimento",
+   "inicio": 0,
+   "fim": 8,
+   "props": {
+    "texto": "freio",
+    "tamanho": 30,
+    "de": {
+     "x": 150,
+     "y": 440
+    },
+    "passos": [],
+    "sai": false
+   }
+  },
+  {
+   "nome": "Movimento",
+   "inicio": 0,
+   "fim": 8,
+   "props": {
+    "forma": "circulo",
+    "tamanho": 22,
+    "de": {
+     "x": 330,
+     "y": 440
+    },
+    "passos": [
+     {
+      "ate": {
+       "x": 1000
+      },
+      "dur": 3,
+      "curva": "freio",
+      "espera": 1
+     },
+     {
+      "ate": {
+       "x": 330
+      },
+      "dur": 3,
+      "curva": "freio",
+      "espera": 0.5
+     }
+    ],
+    "sai": false
+   }
+  },
+  {
+   "nome": "Movimento",
+   "inicio": 0,
+   "fim": 8,
+   "props": {
+    "texto": "geo",
+    "tamanho": 30,
+    "de": {
+     "x": 150,
+     "y": 540
+    },
+    "passos": [],
+    "sai": false
+   }
+  },
+  {
+   "nome": "Movimento",
+   "inicio": 0,
+   "fim": 8,
+   "props": {
+    "forma": "circulo",
+    "tamanho": 22,
+    "de": {
+     "x": 330,
+     "y": 540
+    },
+    "passos": [
+     {
+      "ate": {
+       "x": 1000
+      },
+      "dur": 3,
+      "curva": "geo",
+      "espera": 1
+     },
+     {
+      "ate": {
+       "x": 330
+      },
+      "dur": 3,
+      "curva": "geo",
+      "espera": 0.5
+     }
+    ],
+    "sai": false
+   }
+  },
+  {
+   "nome": "Movimento",
+   "inicio": 0,
+   "fim": 8,
+   "props": {
+    "texto": "easy",
+    "tamanho": 30,
+    "de": {
+     "x": 150,
+     "y": 640
+    },
+    "passos": [],
+    "sai": false
+   }
+  },
+  {
+   "nome": "Movimento",
+   "inicio": 0,
+   "fim": 8,
+   "props": {
+    "forma": "circulo",
+    "tamanho": 22,
+    "de": {
+     "x": 330,
+     "y": 640
+    },
+    "passos": [
+     {
+      "ate": {
+       "x": 1000
+      },
+      "dur": 3,
+      "curva": "easy",
+      "espera": 1
+     },
+     {
+      "ate": {
+       "x": 330
+      },
+      "dur": 3,
+      "curva": "easy",
+      "espera": 0.5
+     }
+    ],
+    "sai": false
+   }
+  },
+  {
+   "nome": "Movimento",
+   "inicio": 0,
+   "fim": 8,
+   "props": {
+    "texto": "suave",
+    "tamanho": 30,
+    "de": {
+     "x": 150,
+     "y": 740
+    },
+    "passos": [],
+    "sai": false
+   }
+  },
+  {
+   "nome": "Movimento",
+   "inicio": 0,
+   "fim": 8,
+   "props": {
+    "forma": "circulo",
+    "tamanho": 22,
+    "de": {
+     "x": 330,
+     "y": 740
+    },
+    "passos": [
+     {
+      "ate": {
+       "x": 1000
+      },
+      "dur": 3,
+      "curva": "suave",
+      "espera": 1
+     },
+     {
+      "ate": {
+       "x": 330
+      },
+      "dur": 3,
+      "curva": "suave",
+      "espera": 0.5
+     }
+    ],
+    "sai": false
+   }
+  },
+  {
+   "nome": "Movimento",
+   "inicio": 0,
+   "fim": 8,
+   "props": {
+    "texto": "ease_in",
+    "tamanho": 30,
+    "de": {
+     "x": 150,
+     "y": 840
+    },
+    "passos": [],
+    "sai": false
+   }
+  },
+  {
+   "nome": "Movimento",
+   "inicio": 0,
+   "fim": 8,
+   "props": {
+    "forma": "circulo",
+    "tamanho": 22,
+    "de": {
+     "x": 330,
+     "y": 840
+    },
+    "passos": [
+     {
+      "ate": {
+       "x": 1000
+      },
+      "dur": 3,
+      "curva": "ease_in",
+      "espera": 1
+     },
+     {
+      "ate": {
+       "x": 330
+      },
+      "dur": 3,
+      "curva": "ease_in",
+      "espera": 0.5
+     }
+    ],
+    "sai": false
+   }
+  },
+  {
+   "nome": "Movimento",
+   "inicio": 0,
+   "fim": 8,
+   "props": {
+    "texto": "ease_out",
+    "tamanho": 30,
+    "de": {
+     "x": 150,
+     "y": 940
+    },
+    "passos": [],
+    "sai": false
+   }
+  },
+  {
+   "nome": "Movimento",
+   "inicio": 0,
+   "fim": 8,
+   "props": {
+    "forma": "circulo",
+    "tamanho": 22,
+    "de": {
+     "x": 330,
+     "y": 940
+    },
+    "passos": [
+     {
+      "ate": {
+       "x": 1000
+      },
+      "dur": 3,
+      "curva": "ease_out",
+      "espera": 1
+     },
+     {
+      "ate": {
+       "x": 330
+      },
+      "dur": 3,
+      "curva": "ease_out",
+      "espera": 0.5
+     }
+    ],
+    "sai": false
+   }
+  },
+  {
+   "nome": "Movimento",
+   "inicio": 0,
+   "fim": 8,
+   "props": {
+    "texto": "estalo",
+    "tamanho": 30,
+    "de": {
+     "x": 150,
+     "y": 1040
+    },
+    "passos": [],
+    "sai": false
+   }
+  },
+  {
+   "nome": "Movimento",
+   "inicio": 0,
+   "fim": 8,
+   "props": {
+    "forma": "circulo",
+    "tamanho": 22,
+    "de": {
+     "x": 330,
+     "y": 1040
+    },
+    "passos": [
+     {
+      "ate": {
+       "x": 1000
+      },
+      "dur": 3,
+      "curva": "estalo",
+      "espera": 1
+     },
+     {
+      "ate": {
+       "x": 330
+      },
+      "dur": 3,
+      "curva": "estalo",
+      "espera": 0.5
+     }
+    ],
+    "sai": false
+   }
+  },
+  {
+   "nome": "Movimento",
+   "inicio": 0,
+   "fim": 8,
+   "props": {
+    "texto": "passa_volta",
+    "tamanho": 30,
+    "de": {
+     "x": 150,
+     "y": 1140
+    },
+    "passos": [],
+    "sai": false
+   }
+  },
+  {
+   "nome": "Movimento",
+   "inicio": 0,
+   "fim": 8,
+   "props": {
+    "forma": "circulo",
+    "tamanho": 22,
+    "de": {
+     "x": 330,
+     "y": 1140
+    },
+    "passos": [
+     {
+      "ate": {
+       "x": 1000
+      },
+      "dur": 3,
+      "curva": "passa_volta",
+      "espera": 1
+     },
+     {
+      "ate": {
+       "x": 330
+      },
+      "dur": 3,
+      "curva": "passa_volta",
+      "espera": 0.5
+     }
+    ],
+    "sai": false
+   }
+  },
+  {
+   "nome": "Movimento",
+   "inicio": 0,
+   "fim": 8,
+   "props": {
+    "texto": "linear",
+    "tamanho": 30,
+    "de": {
+     "x": 150,
+     "y": 1240
+    },
+    "passos": [],
+    "sai": false
+   }
+  },
+  {
+   "nome": "Movimento",
+   "inicio": 0,
+   "fim": 8,
+   "props": {
+    "forma": "circulo",
+    "tamanho": 22,
+    "de": {
+     "x": 330,
+     "y": 1240
+    },
+    "passos": [
+     {
+      "ate": {
+       "x": 1000
+      },
+      "dur": 3,
+      "curva": "linear",
+      "espera": 1
+     },
+     {
+      "ate": {
+       "x": 330
+      },
+      "dur": 3,
+      "curva": "linear",
+      "espera": 0.5
+     }
+    ],
+    "sai": false
+   }
+  },
+  {
+   "nome": "Movimento",
+   "inicio": 0,
+   "fim": 8,
+   "props": {
+    "texto": "avanca_respira",
+    "tamanho": 30,
+    "de": {
+     "x": 150,
+     "y": 1340
+    },
+    "passos": [],
+    "sai": false
+   }
+  },
+  {
+   "nome": "Movimento",
+   "inicio": 0,
+   "fim": 8,
+   "props": {
+    "forma": "circulo",
+    "tamanho": 22,
+    "de": {
+     "x": 330,
+     "y": 1340
+    },
+    "passos": [
+     {
+      "ate": {
+       "x": 1000
+      },
+      "dur": 3,
+      "curva": "avanca_respira",
+      "espera": 1
+     },
+     {
+      "ate": {
+       "x": 330
+      },
+      "dur": 3,
+      "curva": "avanca_respira",
+      "espera": 0.5
+     }
+    ],
+    "sai": false
+   }
+  },
+  {
+   "nome": "Movimento",
+   "inicio": 0,
+   "fim": 8,
+   "props": {
+    "texto": "dois_picos",
+    "tamanho": 30,
+    "de": {
+     "x": 150,
+     "y": 1440
+    },
+    "passos": [],
+    "sai": false
+   }
+  },
+  {
+   "nome": "Movimento",
+   "inicio": 0,
+   "fim": 8,
+   "props": {
+    "forma": "circulo",
+    "tamanho": 22,
+    "de": {
+     "x": 330,
+     "y": 1440
+    },
+    "passos": [
+     {
+      "ate": {
+       "x": 1000
+      },
+      "dur": 3,
+      "curva": "dois_picos",
+      "espera": 1
+     },
+     {
+      "ate": {
+       "x": 330
+      },
+      "dur": 3,
+      "curva": "dois_picos",
+      "espera": 0.5
+     }
+    ],
+    "sai": false
+   }
+  },
+  {
+   "nome": "Movimento",
+   "inicio": 0,
+   "fim": 8,
+   "props": {
+    "texto": "tres_picos",
+    "tamanho": 30,
+    "de": {
+     "x": 150,
+     "y": 1540
+    },
+    "passos": [],
+    "sai": false
+   }
+  },
+  {
+   "nome": "Movimento",
+   "inicio": 0,
+   "fim": 8,
+   "props": {
+    "forma": "circulo",
+    "tamanho": 22,
+    "de": {
+     "x": 330,
+     "y": 1540
+    },
+    "passos": [
+     {
+      "ate": {
+       "x": 1000
+      },
+      "dur": 3,
+      "curva": "tres_picos",
+      "espera": 1
+     },
+     {
+      "ate": {
+       "x": 330
+      },
+      "dur": 3,
+      "curva": "tres_picos",
+      "espera": 0.5
+     }
+    ],
+    "sai": false
+   }
+  },
+  {
+   "nome": "Movimento",
+   "inicio": 0,
+   "fim": 8,
+   "props": {
+    "texto": "segura_meio",
+    "tamanho": 30,
+    "de": {
+     "x": 150,
+     "y": 1640
+    },
+    "passos": [],
+    "sai": false
+   }
+  },
+  {
+   "nome": "Movimento",
+   "inicio": 0,
+   "fim": 8,
+   "props": {
+    "forma": "circulo",
+    "tamanho": 22,
+    "de": {
+     "x": 330,
+     "y": 1640
+    },
+    "passos": [
+     {
+      "ate": {
+       "x": 1000
+      },
+      "dur": 3,
+      "curva": "segura_meio",
+      "espera": 1
+     },
+     {
+      "ate": {
+       "x": 330
+      },
+      "dur": 3,
+      "curva": "segura_meio",
+      "espera": 0.5
+     }
+    ],
+    "sai": false
+   }
+  },
+  {
+   "nome": "Movimento",
+   "inicio": 0,
+   "fim": 8,
+   "props": {
+    "texto": "freia_deriva",
+    "tamanho": 30,
+    "de": {
+     "x": 150,
+     "y": 1740
+    },
+    "passos": [],
+    "sai": false
+   }
+  },
+  {
+   "nome": "Movimento",
+   "inicio": 0,
+   "fim": 8,
+   "props": {
+    "forma": "circulo",
+    "tamanho": 22,
+    "de": {
+     "x": 330,
+     "y": 1740
+    },
+    "passos": [
+     {
+      "ate": {
+       "x": 1000
+      },
+      "dur": 3,
+      "curva": "freia_deriva",
+      "espera": 1
+     },
+     {
+      "ate": {
+       "x": 330
+      },
+      "dur": 3,
+      "curva": "freia_deriva",
+      "espera": 0.5
+     }
+    ],
+    "sai": false
+   }
+  }
+ ],
+ "fecho": null,
+ "sfx": [],
+ "trilha": null
+}
