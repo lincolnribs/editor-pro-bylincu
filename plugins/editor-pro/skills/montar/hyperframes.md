@@ -3,11 +3,13 @@
 Ler só quando o vídeo for montado no HyperFrames (pedido do usuário ou `motor: hyperframes` no projeto). O raea continua sendo o padrão até o HyperFrames cobrir peças, transições e fechos.
 
 ## O que ele faz hoje
-- Vídeo base com som + **legenda contínua** a partir da transcrição da base, um estilo do catálogo por trecho.
-- Ainda não faz: peças, transições, fechos, punch-in, B-roll. Para esses, use o raea.
+- **Imagem:** base com som e punch-in alternado 1,0 ↔ 1,1 a cada corte (`base.trechos`, plano com menos de 20 quadros não troca, deriva leve de 1,5% no plano), `clipes` (montagem sem fala, zoom alternado, `desde`, `mudo`) e `broll` por cima (fade de 4 quadros, `zoom`, `desde`). Mesmos campos do roteiro do raea.
+- **Legenda contínua** a partir da transcrição da base, um estilo do catálogo por trecho (`"legenda": false` desliga).
+- **Fontes:** `tema.fonte` pelo nome do catálogo (`template/media/fontes/catalogo.json`) ou o arquivo do cliente.
+- Ainda não faz: textos do roteiro (`textos`), peças, transições, acabamento e fecho. Migração em andamento; até lá, esses ficam no raea.
 
 ## Como usar
-1. Base pronta (`media/base.mp4`) e transcrita (`ep.py transcrever <pasta> _EDITOR-PRO/edicao/media/base.mp4`).
+1. Base pronta (`media/base.mp4`, com `base.trechos` do `base.cortes.json`) e transcrita (`ep.py transcrever <pasta> _EDITOR-PRO/edicao/media/base.mp4`).
 2. No `roteiro.json`, o bloco `legenda`:
    ```json
    "legenda": {"estilo": "pilula-karaoke", "trechos": [{"de": 8.5, "ate": 14, "estilo": "fundo-na-palavra"}]}

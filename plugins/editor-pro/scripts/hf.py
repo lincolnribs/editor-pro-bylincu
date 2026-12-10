@@ -233,6 +233,76 @@ def trechos_de(leg, dur):
     return [x for x in out if x[1] - x[0] > 0.3]
 
 
+U = 8 / FPS  # unidade de tempo do Editor Pro (8 quadros)
+
+
+def ligar(proj, hf, rel):
+    """Liga (hardlink, ou copia) media/<rel> em hf/assets/m/<rel> e devolve o caminho do projeto HyperFrames."""
+    origem = os.path.join(proj, "media", rel)
+    if not os.path.exists(origem):
+        raise SystemExit(f"arquivo do roteiro não encontrado em media/: {rel}")
+    destino = os.path.join(hf, "assets", "m", rel)
+    os.makedirs(os.path.dirname(destino), exist_ok=True)
+    if not os.path.exists(destino):
+        try:
+            os.link(origem, destino)
+        except OSError:
+            shutil.copy2(origem, destino)
+    return "assets/m/" + rel.replace(os.sep, "/")
+
+
+def escalas_punch(trechos):
+    """Punch-in alternado 1.0 <-> 1.1 a cada corte; plano com menos de 20 quadros não troca (igual ao raea)."""
+    out = []
+    for i, t in enumerate(trechos):
+        ant = 1.1 if i == 0 else out[-1]
+        out.append(ant if i > 0 and t["quadros"] < 20 else (1.1 if ant == 1 else 1))
+    return out
+
+
+def imagem(rot, proj, hf):
+    """Camadas de vídeo (base, clipes, B-roll) e os tweens de câmera delas na timeline main."""
+    dur = float(rot["duracao"])
+    fps = rot.get("fps", FPS)
+    rosto = rot.get("rosto") or {"x": 50, "y": 35}
+    origem = f'{rosto["x"]}% {rosto["y"]}%'
+    html, tl = [], []
+    r3 = lambda x: round(float(x), 3)
+    base = rot.get("base") or {}
+    if base.get("arquivo"):
+        src = ligar(proj, hf, base["arquivo"])
+        html.append(f'      <div id="cam-base" class="cam" style="z-index:1; transform-origin:{origem}">\n'
+                    f'        <video id="base" class="clip" src="{src}" data-start="0" data-duration="{r3(dur)}" '
+                    f'data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>\n      </div>')
+        tr = base.get("trechos") or []
+        if base.get("punchIn", True) and tr:
+            for t, e in zip(tr, escalas_punch(tr)):
+                ini, d = t["quadro_saida"] / fps, t["quadros"] / fps
+                tl.append(f'      tl.fromTo("#cam-base", {{ scale: {e} }}, {{ scale: {round(e + 0.015, 3)}, duration: {r3(d)}, ease: "none", immediateRender: false }}, {r3(ini)});')
+    for k, c in enumerate(rot.get("clipes") or []):
+        src = ligar(proj, hf, c["arquivo"])
+        ini, fim = float(c["inicio"]), float(c["fim"])
+        som = 'data-has-audio="true" data-volume="1"' if c.get("mudo") is False else "muted"
+        html.append(f'      <div id="cam-c{k}" class="cam" style="z-index:{2 + k}; transform-origin:{origem}">\n'
+                    f'        <video id="clipe{k}" class="clip" src="{src}" data-start="{r3(ini)}" data-duration="{r3(fim - ini)}" '
+                    f'data-media-start="{r3(c.get("desde", 0))}" data-track-index="0" {som} playsinline></video>\n      </div>')
+        z0, z1 = c.get("zoom") or ([1.0, 1.06] if k % 2 == 0 else [1.06, 1.0])
+        tl.append(f'      tl.fromTo("#cam-c{k}", {{ scale: {z0} }}, {{ scale: {z1}, duration: {r3(fim - ini)}, ease: "none", immediateRender: false }}, {r3(ini)});')
+    nb = len(rot.get("clipes") or [])
+    for k, b in enumerate(rot.get("broll") or []):
+        src = ligar(proj, hf, b["arquivo"])
+        ini, fim = float(b["inicio"]), float(b["fim"])
+        html.append(f'      <div id="cam-b{k}" class="cam" style="z-index:{3 + nb + k}; opacity:0">\n'
+                    f'        <video id="broll{k}" class="clip" src="{src}" data-start="{r3(ini)}" data-duration="{r3(fim - ini)}" '
+                    f'data-media-start="{r3(b.get("desde", 0))}" data-track-index="2" muted playsinline></video>\n      </div>')
+        z0, z1 = b.get("zoom") or [1, 1.06]
+        f = r3(U / 2)
+        tl.append(f'      tl.fromTo("#cam-b{k}", {{ opacity: 0, scale: {z0} }}, {{ opacity: 1, scale: {z0 + (z1 - z0) * f / (fim - ini):.4f}, duration: {f}, ease: "none", immediateRender: false }}, {r3(ini)});')
+        tl.append(f'      tl.to("#cam-b{k}", {{ scale: {z1}, duration: {r3(fim - ini - f)}, ease: "none" }}, {r3(ini + f)});')
+        tl.append(f'      tl.to("#cam-b{k}", {{ opacity: 0, duration: {f}, ease: "none" }}, {r3(fim - f)});')
+    return "\n".join(html), "\n".join(tl)
+
+
 def montar(pasta, ep):
     """ep = módulo ep.py (para caminhos, roteiro e transcrição)."""
     proj = ep.projeto(pasta)
@@ -241,14 +311,16 @@ def montar(pasta, ep):
         raise SystemExit("sem roteiro.json. Rode: ep.py projeto <pasta>")
     dur = float(rot["duracao"])
     base = (rot.get("base") or {}).get("arquivo")
-    if not base or not os.path.exists(os.path.join(proj, "media", base)):
-        raise SystemExit("o motor HyperFrames precisa de base.arquivo no roteiro (vídeo em media/)")
-    ws = ep.palavras_da_base(pasta)
-    if not ws:
-        raise SystemExit("sem transcrição da base. Rode: ep.py transcrever <pasta> _EDITOR-PRO/edicao/media/" + base)
+    if base and not os.path.exists(os.path.join(proj, "media", base)):
+        raise SystemExit(f"base.arquivo não encontrado em media/: {base}")
+    if not base and not rot.get("clipes"):
+        raise SystemExit("o roteiro precisa de base.arquivo (talking head) ou clipes (montagem)")
+    ws = ep.palavras_da_base(pasta) if base else []
+    if base and not ws and rot.get("legenda") is not False:
+        print("aviso: sem transcrição da base, vídeo sai sem legenda (ep.py transcrever <pasta> _EDITOR-PRO/edicao/media/" + base + ")")
     cat = catalogo()
     leg = rot.get("legenda") or {}
-    trechos = trechos_de(leg, dur)
+    trechos = trechos_de(leg, dur) if ws and rot.get("legenda") is not False else []
     for _, _, e in trechos:
         if e not in cat:
             raise SystemExit(f"estilo de legenda desconhecido: {e} (ep.py hf estilos)")
@@ -262,14 +334,8 @@ def montar(pasta, ep):
     tema = rot.get("tema") or {}
     shutil.rmtree(os.path.join(hf, "assets", "fonts"), ignore_errors=True)
     fcss = fontes(tema, os.path.join(proj, "media"), os.path.join(hf, "assets", "fonts"))
-    # vídeo: link (sem copiar centenas de MB); se o sistema não deixar, copia
-    destino_video = os.path.join(hf, "assets", "base" + os.path.splitext(base)[1])
-    if os.path.lexists(destino_video):
-        os.remove(destino_video)
-    try:
-        os.link(os.path.join(proj, "media", base), destino_video)
-    except OSError:
-        shutil.copy2(os.path.join(proj, "media", base), destino_video)
+    shutil.rmtree(os.path.join(hf, "assets", "m"), ignore_errors=True)
+    camada, tl_img = imagem(rot, proj, hf)
 
     hosts = []
     for i, (de, ate, estilo) in enumerate(trechos):
@@ -297,19 +363,21 @@ def montar(pasta, ep):
       html, body {{ width: {W}px; height: {H}px; overflow: hidden; background: #000; }}
       :root {{ {variaveis(tema)} }}
       #root {{ position: relative; width: 100%; height: 100%; }}
-      #base {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; object-fit: cover; z-index: 1; }}
-      .leg {{ z-index: 10; }}
+      .cam {{ position: absolute; inset: 0; overflow: hidden; }}
+      .cam video {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; object-fit: cover; }}
+      .leg {{ z-index: 100; }}
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{round(dur, 3)}" data-fps="{FPS}" data-width="{W}" data-height="{H}">
-      <video id="base" class="clip" src="assets/{os.path.basename(destino_video)}" data-start="0" data-duration="{round(dur, 3)}"
-        data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
+{camada}
 {chr(10).join(hosts)}
     </div>
     <script>
       window.__timelines = window.__timelines || {{}};
-      window.__timelines["main"] = gsap.timeline({{ paused: true }});
+      var tl = gsap.timeline({{ paused: true }});
+{tl_img}
+      window.__timelines["main"] = tl;
     </script>
   </body>
 </html>
