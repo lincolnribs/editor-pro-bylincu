@@ -11,10 +11,10 @@ r.transicoes = [
   ...(r.clipes ?? []).filter((c, k) => k > 0 && c.entrada && c.entrada !== "corte").map((c) => ({ t: c.inicio, tipo: c.entrada! })),
 ];
 
-// Margens seguras do Reels: nada de texto nos 220 px de cima, nos 450 de baixo e a 35 dos lados.
+// Margens seguras do Reels: nada de texto nos 220 px de cima, nos 672 de baixo (acima da descrição e dos botões do Reels) e a 35 dos lados.
 export const MARGEM_X = 35;
 export const TOPO_SEGURO = 220;
-export const BASE_SEGURA = 450;
+export const BASE_SEGURA = 672;
 
 // Fontes por arquivo (media/fontes/), declaradas com @font-face no Video.tsx. Fonte do cliente: arquivo em media/fontes/.
 const ff = (familia: string, arq: string, estilo = "normal", peso = "100 900") =>

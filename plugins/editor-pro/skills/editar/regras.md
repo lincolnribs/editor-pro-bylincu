@@ -37,7 +37,7 @@ Lidas uma vez por sessão por todas as etapas. Depois delas, leia `~/.editor-pro
 - **Variar entre vídeos:** `ep.py historico <pasta>` mostra o que os últimos vídeos do cliente usaram (direção, texto, transições, trilha); o próximo muda pelo menos a linguagem do texto e o momento-assinatura. Regras técnicas (margens, volume, sincronia) são firmes.
 
 ## 5. Acabamento (vale para todo vídeo)
-- **Margens do Reels:** sem texto nos 220 px de cima, 450 de baixo e 35 dos lados.
+- **Margens do Reels:** sem texto nos 220 px de cima, 672 de baixo (acima da descrição e dos botões do Reels) e 35 dos lados.
 - **Rosto livre:** nenhum texto ou card sobre o rosto (mapear com `ep.py folha --em <s> --grade`).
 - **Texto:** sem máscara, nunca cortar acento nem letra; palavra a palavra no tempo da fala, com blur; lettering e legenda na MESMA faixa; entrelinha curta; **sem viúva** (nenhuma linha com uma palavra só: linha de cima mais curta).
 - **Sombra:** só quando ajuda (fundo de vídeo que não deixa ler); no bloco, nunca palavra a palavra; entra depois do blur, com fade. Sem gradiente nem sombra colorida sobre o vídeo.

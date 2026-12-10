@@ -10,7 +10,7 @@ Arquivo `_EDITOR-PRO/edicao/roteiro.json`. Tempos em **segundos** na linha do te
   "tema": {"fonte": "Montserrat", "peso": 800, "cor": "#FFFFFF", "destaque": "#C6FF34",
            "fundo": "#111111", "corSobreFundo": "#FFFFFF", "tamanho": 96, "tamanhoLegenda": 48, "sombra": false,
            "arquivoFonte": "fontes/Cliente.ttf", "fonteImpacto": "Cliente Condensed", "arquivoFonteImpacto": "fontes/Cond.ttf"},
-  "faixaY": 1240,
+  "faixaY": 1120,
   "rosto": {"x": 50, "y": 33},
   "base": {"arquivo": "base.mp4", "trechos": [/* base.cortes.json */], "punchIn": true},
   "clipes": [{"arquivo": "reel/c01.mp4", "inicio": 0, "fim": 2.2, "entrada": "flash", "zoom": [1, 1.06], "mudo": true}],

@@ -47,7 +47,7 @@ Nada chega e para seco. Correntes de passos de U (`corrente()` no template):
 
 ## Receita: lower third (nome e cargo)
 Com a peça `Card` (opaca; título 64 px, texto 40 px; posicionada pelo centro `x,y` e `largura`):
-- Ancorada à esquerda: `x = 35 + largura/2`; `y` acima da margem de baixo (450 px no Reels), fora do rosto e da zona proibida do cliente (`conferir` avisa).
+- Ancorada à esquerda: `x = 35 + largura/2`; `y` acima da margem de baixo (672 px no Reels), fora do rosto e da zona proibida do cliente (`conferir` avisa).
 - Entra por `Movimento` "Entra da lateral" (`freio`) com fade; sai com `arranque`. Dura 3–5 s e aparece só 1 vez por pessoa.
 - Não aparece junto de lettering na mesma faixa. Nome em 1 linha, cargo em 1 linha.
 

@@ -4,7 +4,7 @@
   "altura": 1920,
   "duracao": 1,
   "tema": {"fonte": "Montserrat", "peso": 800, "cor": "#FFFFFF", "destaque": "#C6FF34", "fundo": "#111111", "corSobreFundo": "#FFFFFF", "tamanho": 96, "tamanhoLegenda": 48, "sombra": false},
-  "faixaY": 1240,
+  "faixaY": 1120,
   "base": null,
   "clipes": [],
   "broll": [],

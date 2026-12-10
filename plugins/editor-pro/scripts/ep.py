@@ -1004,7 +1004,7 @@ DESIGN_MODELO = {
         "serifa": {"familia": "Instrument Serif", "arquivo": None},
     },
     "tamanhos": {"lettering": 92, "legenda": 48},
-    "zonas": {"faixaY": 1240, "proibidas": []},
+    "zonas": {"faixaY": 1120, "proibidas": []},
     "sombra": False,
     "logo": None,
 }
@@ -1436,7 +1436,7 @@ def conferir(pasta):
         if t.get("tempos") and len(t["tempos"]) != n:
             prob.append(f"texto em {t['inicio']}s: {n} palavras e {len(t['tempos'])} tempos")
         y = t.get("y", rot["faixaY"])
-        if not t.get("centro") and (y < 220 or y > H - 450):
+        if not t.get("centro") and (y < 220 or y > H - 672):
             info.append(f"texto em {t['inicio']}s fora da faixa segura (y {y}); o template corrige, mas confira o rosto")
         if t["fim"] - t["inicio"] < 0.8:
             prob.append(f"texto em {t['inicio']}s fica só {t['fim'] - t['inicio']:.2f}s (não dá tempo de ler)")
@@ -1453,7 +1453,7 @@ def conferir(pasta):
     for p in rot.get("pecas") or []:
         pr = p.get("props", {})
         x, y = pr.get("x", W / 2), pr.get("y", rot["faixaY"])
-        if y < 220 or y > H - 450 or x < 35 or x > W - 35:
+        if y < 220 or y > H - 672 or x < 35 or x > W - 35:
             prob.append(f"peça {p['nome']} em {p['inicio']}s fora das margens (x {x}, y {y})")
         if p["nome"] == "Contador" and (q(p["fim"]) - q(p["inicio"])) < U * 2 + 24 + U:
             prob.append(f"contador em {p['inicio']}s curto demais (precisa contar e segurar 24 quadros)")
