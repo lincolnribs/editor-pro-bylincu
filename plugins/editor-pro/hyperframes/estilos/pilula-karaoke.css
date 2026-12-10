@@ -1,0 +1,19 @@
+.P-pilula {
+  max-width: var(--larg-legenda, 800px);
+  padding: 16px 40px 20px;
+  border-radius: 22px;
+  background: var(--cor-pilula, #e7e5e7);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+.P-copy {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 0.25em;
+  font-family: var(--fonte-texto);
+  font-weight: 700;
+  font-size: var(--tam-legenda, 64px);
+  line-height: 1.22;
+  text-align: center;
+}
+.P-word { display: inline-block; color: var(--cor-apagada, #a6a6a6); }

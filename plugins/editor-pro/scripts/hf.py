@@ -1,0 +1,353 @@
+"""Motor HyperFrames do Editor Pro (em teste, ao lado do raea).
+
+Monta um projeto HyperFrames em _EDITOR-PRO/hf/ a partir do roteiro.json e da transcrição da base:
+o vídeo base com som e a legenda contínua, um estilo do catálogo por trecho. Depois renderiza
+para .work/imagem*.mp4 e o mixar do ep.py põe SFX e trilha por cima, como no raea.
+
+  ep.py hf <pasta>                  monta (ou remonta) o projeto
+  ep.py hf <pasta> --checar         monta e roda o check do HyperFrames
+  ep.py hf <pasta> --render [--previa]   monta, renderiza e mixa
+  ep.py hf estilos                  lista o catálogo
+
+Roteiro (roteiro.json), bloco novo:
+  "legenda": {"estilo": "pilula-karaoke", "trechos": [{"de": 8.5, "ate": 14, "estilo": "fundo-na-palavra"}]}
+Telemetria do HyperFrames sempre desligada (HYPERFRAMES_NO_TELEMETRY=1).
+"""
+import html
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+PLUGIN = os.path.dirname(AQUI)
+HF = os.path.join(PLUGIN, "hyperframes")
+ESTILOS = os.path.join(HF, "estilos")
+FONTES = os.path.join(PLUGIN, "template", "media", "fontes")
+VERSAO = "0.10.30"  # fixa: só subir depois de testar os estilos
+W, H, FPS = 1080, 1920, 30
+BASE_SEGURA = 672  # borda de baixo da legenda, px a partir do fim do quadro
+
+
+def catalogo():
+    with open(os.path.join(ESTILOS, "catalogo.json"), encoding="utf-8") as f:
+        return {e["nome"]: e for e in json.load(f)["estilos"]}
+
+
+def ambiente():
+    env = dict(os.environ)
+    env["HYPERFRAMES_NO_TELEMETRY"] = "1"
+    env["DO_NOT_TRACK"] = "1"
+    return env
+
+
+def npx(args, cwd, log=None):
+    exe = shutil.which("npx") or shutil.which("npx.cmd")
+    if not exe:
+        raise SystemExit("npx não encontrado: instale o Node.js 18+ (Windows: winget install OpenJS.NodeJS.LTS)")
+    cmd = [exe, "-y", f"hyperframes@{VERSAO}"] + args
+    r = subprocess.run(cmd, cwd=cwd, env=ambiente(), capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if log:
+        with open(log, "w", encoding="utf-8") as f:
+            f.write(r.stdout + "\n" + r.stderr)
+    return r
+
+
+# ---------------- grupos de legenda ----------------
+FIM_FRASE = re.compile(r"[.!?…]$")
+PAUSA = re.compile(r"[,;:]$")
+
+
+def agrupar(ws, minimo=3, maximo=5):
+    """ws: [(ini, fim, texto)]. Quebra no fim de frase, numa pausa de 0,15 s ou mais, na vírgula (se já tem o mínimo) ou no máximo."""
+    grupos, atual = [], []
+    for k, w in enumerate(ws):
+        atual.append(w)
+        prox = ws[k + 1] if k + 1 < len(ws) else None
+        pausa = prox is not None and prox[0] - w[1] >= 0.15
+        if (prox is None or len(atual) >= maximo or FIM_FRASE.search(w[2])
+                or (pausa and len(atual) >= 2) or (PAUSA.search(w[2]) and len(atual) >= minimo)):
+            grupos.append(atual)
+            atual = []
+    # grupo de uma palavra só (viúva) cola no anterior quando cabe
+    saida = []
+    for g in grupos:
+        if len(g) == 1 and saida and len(saida[-1]) < maximo + 1 and g[0][0] - saida[-1][-1][1] < 0.4:
+            saida[-1] = saida[-1] + g
+        else:
+            saida.append(g)
+    return saida
+
+
+def janelas(grupos, dur):
+    """(abre, fecha) de cada grupo: abre 0,05 s antes da 1ª palavra (nunca antes de 0,1 s),
+    fecha 0,35 s depois da última ou no começo do próximo grupo."""
+    out = []
+    for i, g in enumerate(grupos):
+        ab = max(0.1, g[0][0] - 0.05)
+        fe = g[-1][1] + 0.35
+        if i + 1 < len(grupos):
+            fe = min(fe, max(ab + 0.2, grupos[i + 1][0][0] - 0.05))
+        out.append((round(ab, 3), round(min(fe, dur), 3)))
+    return out
+
+
+# ---------------- marcação e cena ----------------
+def span(P, gi, wi, w, ini, dentro):
+    return (f'<span id="{P}-w{gi}-{wi}" class="{P}-word" data-ws="{round(w[0] - ini, 3)}" '
+            f'data-we="{round(w[1] - ini, 3)}">{dentro}</span>')
+
+
+def marcacao(modo, P, gi, g, ini):
+    esc = lambda w: html.escape(w[2])
+    if modo == "pilula":
+        ws = " ".join(span(P, gi, k, w, ini, esc(w)) for k, w in enumerate(g))
+        return f'<div class="{P}-pilula"><div class="{P}-copy">{ws}</div></div>'
+    if modo == "fundo":
+        ws = "".join(span(P, gi, k, w, ini, f'<span class="{P}-fundo"></span><span class="{P}-texto">{esc(w)}</span>')
+                     for k, w in enumerate(g))
+        return f'<div class="{P}-linha">{ws}</div>'
+    if modo == "duas-linhas":
+        corte = (len(g) + 1) // 2 if len(g) >= 3 else len(g)
+        linhas, base, out = ([g[:corte], g[corte:]] if corte < len(g) else [g]), 0, []
+        for li, lw in enumerate(linhas):
+            ws = " ".join(span(P, gi, base + k, w, ini, esc(w)) for k, w in enumerate(lw))
+            out.append(f'<div class="{P}-linha" data-ls="{round(lw[0][0] - ini, 3)}">{ws}</div>')
+            base += len(lw)
+        return f'<div class="{P}-copy">{"".join(out)}</div>'
+    ws = " ".join(span(P, gi, k, w, ini, esc(w)) for k, w in enumerate(g))
+    return f'<div class="{P}-linha">{ws}</div>'
+
+
+def ler(nome, ext):
+    with open(os.path.join(ESTILOS, f"{nome}.{ext}"), encoding="utf-8") as f:
+        return f.read()
+
+
+def prefixar(txt, P):
+    return re.sub(r"\.P-", f".{P}-", txt).replace('"P-', f'"{P}-')
+
+
+def cena(cid, estilo, grupos, ini, dur, fontes_css):
+    cat = catalogo()[estilo]
+    P = re.sub(r"[^a-z0-9]", "", cid)[:10] or "c"
+    jan = janelas(grupos, ini + dur)
+    corpo = []
+    for gi, (g, (ab, fe)) in enumerate(zip(grupos, jan)):
+        corpo.append(f'      <div id="{P}-g{gi}" class="{P}-group" data-gs="{round(ab - ini, 3)}" data-ge="{round(fe - ini, 3)}">'
+                     f'{marcacao(cat["marcacao"], P, gi, g, ini)}</div>')
+    css = prefixar(ler(estilo, "css"), P)
+    js = prefixar(ler(estilo, "js"), P)
+    js = "\n".join("        " + l for l in js.splitlines())
+    return f"""<template>
+  <style>
+{fontes_css}
+    #root {{ position: absolute; inset: 0; pointer-events: none; }}
+    /* faixa da legenda: largura total, borda de baixo a {BASE_SEGURA} px do fim do quadro */
+    /* lados: 90 px à esquerda e 160 px à direita, fora da barra de botões do Reels/TikTok/Shorts */
+    #{P}-stage {{ position: absolute; left: 90px; right: 160px; bottom: {BASE_SEGURA}px; height: 320px; overflow: visible; }}
+    .{P}-group {{ position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center;
+      align-items: flex-end; opacity: 0; visibility: hidden; }}
+{css}
+  </style>
+  <div id="root" data-composition-id="{cid}" data-width="{W}" data-height="{H}" data-duration="{round(dur, 3)}">
+    <div id="{P}-stage">
+{chr(10).join(corpo)}
+    </div>
+  </div>
+  <script>
+    (function () {{
+      var tl = gsap.timeline({{ paused: true }});
+      document.querySelectorAll("#{P}-stage .{P}-group").forEach(function (g) {{
+        var gs = parseFloat(g.dataset.gs), ge = parseFloat(g.dataset.ge);
+        var words = g.querySelectorAll(".{P}-word");
+{js}
+        tl.set(g, {{ opacity: 0, visibility: "hidden" }}, ge);
+      }});
+      window.__timelines["{cid}"] = tl;
+    }})();
+  </script>
+</template>
+"""
+
+
+# ---------------- projeto ----------------
+def fontes(tema, proj_media, destino):
+    """Copia a fonte do texto (do cliente ou a Montserrat do plugin) e devolve o @font-face."""
+    os.makedirs(destino, exist_ok=True)
+    arq = tema.get("arquivoFonte")
+    origem = os.path.join(proj_media, arq) if arq else os.path.join(FONTES, "Montserrat.ttf")
+    if not os.path.exists(origem):
+        origem = os.path.join(FONTES, "Montserrat.ttf")
+    nome = os.path.basename(origem)
+    shutil.copy2(origem, os.path.join(destino, nome))
+    lic = os.path.join(os.path.dirname(origem), "OFL-" + nome.split("-")[0].split(".")[0] + ".txt")
+    if os.path.exists(lic):
+        shutil.copy2(lic, destino)
+    # nome próprio: o HyperFrames traz fontes embutidas e um nome igual cairia nelas
+    return (f'    @font-face {{ font-family: "EPTexto"; src: url("assets/fonts/{nome}"); '
+            f'font-weight: 100 900; font-style: normal; }}')
+
+
+def variaveis(tema):
+    c = lambda k, p: tema.get(k) or p
+    return (f'--fonte-texto: "EPTexto", sans-serif; --cor-texto: {c("cor", "#ffffff")}; '
+            f'--cor-destaque: {c("destaque", "#B8E351")}; --cor-sobre-destaque: {c("corSobreDestaque", "#050607")}; '
+            f'--cor-ativa: #1c1e1d; --cor-apagada: #a6a6a6; --cor-pilula: #e7e5e7;')
+
+
+def trechos_de(leg, dur):
+    """[(de, ate, estilo)] cobrindo o vídeo: o estilo base e os trechos com outro estilo."""
+    base = leg.get("estilo", "pilula-karaoke")
+    marcas = sorted(leg.get("trechos") or [], key=lambda t: t["de"])
+    out, t = [], 0.0
+    for m in marcas:
+        if m["de"] > t + 0.05:
+            out.append((t, m["de"], base))
+        out.append((max(t, m["de"]), min(dur, m.get("ate", dur)), m["estilo"]))
+        t = min(dur, m.get("ate", dur))
+    if t < dur - 0.05:
+        out.append((t, dur, base))
+    return [x for x in out if x[1] - x[0] > 0.3]
+
+
+def montar(pasta, ep):
+    """ep = módulo ep.py (para caminhos, roteiro e transcrição)."""
+    proj = ep.projeto(pasta)
+    rot = ep.ler_json(os.path.join(proj, "roteiro.json"))
+    if not rot:
+        raise SystemExit("sem roteiro.json. Rode: ep.py projeto <pasta>")
+    dur = float(rot["duracao"])
+    base = (rot.get("base") or {}).get("arquivo")
+    if not base or not os.path.exists(os.path.join(proj, "media", base)):
+        raise SystemExit("o motor HyperFrames precisa de base.arquivo no roteiro (vídeo em media/)")
+    ws = ep.palavras_da_base(pasta)
+    if not ws:
+        raise SystemExit("sem transcrição da base. Rode: ep.py transcrever <pasta> _EDITOR-PRO/edicao/media/" + base)
+    cat = catalogo()
+    leg = rot.get("legenda") or {}
+    trechos = trechos_de(leg, dur)
+    for _, _, e in trechos:
+        if e not in cat:
+            raise SystemExit(f"estilo de legenda desconhecido: {e} (ep.py hf estilos)")
+
+    hf = ep.trabalho(pasta, "hf")
+    if os.path.isdir(os.path.join(hf, "compositions")):
+        shutil.rmtree(os.path.join(hf, "compositions"))
+    os.makedirs(os.path.join(hf, "compositions"), exist_ok=True)
+    os.makedirs(os.path.join(hf, "assets", "js"), exist_ok=True)
+    shutil.copy2(os.path.join(HF, "assets", "js", "gsap.min.js"), os.path.join(hf, "assets", "js", "gsap.min.js"))
+    tema = rot.get("tema") or {}
+    fcss = fontes(tema, os.path.join(proj, "media"), os.path.join(hf, "assets", "fonts"))
+    # vídeo: link (sem copiar centenas de MB); se o sistema não deixar, copia
+    destino_video = os.path.join(hf, "assets", "base" + os.path.splitext(base)[1])
+    if os.path.lexists(destino_video):
+        os.remove(destino_video)
+    try:
+        os.link(os.path.join(proj, "media", base), destino_video)
+    except OSError:
+        shutil.copy2(os.path.join(proj, "media", base), destino_video)
+
+    hosts = []
+    for i, (de, ate, estilo) in enumerate(trechos):
+        mn, mx = cat[estilo].get("palavras_por_grupo", [3, 5])
+        pal = [w for w in ws if de <= (w[0] + w[1]) / 2 < ate]
+        if not pal:
+            continue
+        grupos = agrupar(pal, mn, mx)
+        cid = f"leg{i + 1}"
+        with open(os.path.join(hf, "compositions", f"{cid}.html"), "w", encoding="utf-8") as f:
+            f.write(cena(cid, estilo, grupos, de, ate - de, fcss))
+        hosts.append(f'      <div id="{cid}" class="leg" data-composition-id="{cid}" data-composition-src="compositions/{cid}.html" '
+                     f'data-start="{round(de, 3)}" data-duration="{round(ate - de, 3)}" data-track-index="1" '
+                     f'data-track-kind="captions" data-width="{W}" data-height="{H}"></div>  <!-- {estilo} -->')
+
+    indice = f"""<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width={W}, height={H}" />
+    <!-- gerado por ep.py hf: edite o roteiro.json e rode de novo, ou ajuste aqui no Studio -->
+    <script src="assets/js/gsap.min.js"></script>
+    <style>
+      * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+      html, body {{ width: {W}px; height: {H}px; overflow: hidden; background: #000; }}
+      :root {{ {variaveis(tema)} }}
+      #root {{ position: relative; width: 100%; height: 100%; }}
+      #base {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; object-fit: cover; z-index: 1; }}
+      .leg {{ z-index: 10; }}
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{round(dur, 3)}" data-fps="{FPS}" data-width="{W}" data-height="{H}">
+      <video id="base" class="clip" src="assets/{os.path.basename(destino_video)}" data-start="0" data-duration="{round(dur, 3)}"
+        data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
+{chr(10).join(hosts)}
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {{}};
+      window.__timelines["main"] = gsap.timeline({{ paused: true }});
+    </script>
+  </body>
+</html>
+"""
+    with open(os.path.join(hf, "index.html"), "w", encoding="utf-8") as f:
+        f.write(indice)
+    ep.gravar_json(os.path.join(hf, "hyperframes.json"), {"paths": {"blocks": "compositions", "components": "compositions/components", "assets": "assets"}})
+    resumo = ", ".join(f"{de:.1f}-{ate:.1f}s {e}" for de, ate, e in trechos)
+    print(f"ok: projeto HyperFrames em {hf} ({len(hosts)} trecho(s) de legenda: {resumo})")
+    return hf
+
+
+def checar(hf):
+    r = npx(["check", "--json"], hf, os.path.join(hf, "check.log"))
+    try:
+        d = json.loads(r.stdout[r.stdout.find("{"):])
+    except ValueError:
+        print("check: sem JSON (veja check.log)")
+        return 1
+    erros, avisos = [], []
+    for sec, v in d.items():
+        if not isinstance(v, dict):
+            continue
+        for f in v.get("findings") or []:
+            msg = f"{sec}: {f.get('message') or f.get('code') or f}"
+            (erros if f.get("severity") == "error" else avisos).append(msg)
+    print(f"check: {len(erros)} erro(s), {len(avisos)} aviso(s) (detalhes em check.log)")
+    for m in erros[:8]:
+        print("  ✗", m[:220])
+    for m in avisos[:6]:
+        print("  ·", m[:220])
+    return 1 if erros else 0
+
+
+def render(pasta, ep, previa=False):
+    hf = montar(pasta, ep)
+    saida = ep.trabalho(pasta, "imagem-previa.mp4" if previa else "imagem.mp4")
+    t0 = time.time()
+    r = npx(["render", "--quality", "draft" if previa else "delivery", "-o", saida], hf, os.path.join(hf, "render.log"))
+    if r.returncode != 0 or not os.path.exists(saida):
+        print("ERRO no render do HyperFrames (log em _EDITOR-PRO/hf/render.log):")
+        print("\n".join((r.stderr or r.stdout).strip().splitlines()[-10:]))
+        sys.exit(1)
+    print(f"imagem: {os.path.basename(saida)} em {time.time() - t0:.0f}s (HyperFrames)")
+    ep.mixar(pasta, final=not previa)
+
+
+def cmd(a, ep):
+    if a and a[0] == "estilos":
+        for e in catalogo().values():
+            print(f"{e['nome']:<20} {', '.join(e['familias']):<18} {e['quando']}  Evitar: {e['evitar']}")
+        return
+    if not a:
+        print(__doc__)
+        return
+    if "--render" in a:
+        render(a[0], ep, previa="--previa" in a)
+    else:
+        hf = montar(a[0], ep)
+        if "--checar" in a:
+            sys.exit(checar(hf))

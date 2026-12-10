@@ -1,0 +1,21 @@
+.P-linha {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  padding-bottom: 14px;
+  column-gap: 0.26em;
+  row-gap: 4px;
+  max-width: var(--larg-legenda, 800px);
+  font-family: var(--fonte-texto);
+  font-weight: 800;
+  font-size: var(--tam-titulo, 84px);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--cor-destaque, #71f5a7);
+  /* contorno: a cor de destaque some em roupa clara sem ele */
+  -webkit-text-stroke: 2px rgba(0, 0, 0, 0.6);
+  paint-order: stroke fill;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.75), 0 0 2px rgba(0, 0, 0, 0.7);
+}
+.P-word { display: inline-block; }

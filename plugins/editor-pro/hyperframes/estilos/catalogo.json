@@ -1,0 +1,83 @@
+{
+  "_leia": "Estilos de legenda do motor HyperFrames. Cada estilo tem <nome>.css e <nome>.js nesta pasta; o token P vira o prefixo da cena. marcacao: como as palavras vão no HTML (pilula | linha | fundo | duas-linhas). Base: componentes do registro do HyperFrames (Apache-2.0), adaptados para 1080x1920.",
+  "estilos": [
+    {
+      "nome": "pilula-karaoke",
+      "base": "caption-pill-karaoke",
+      "familias": [
+        "Pulso",
+        "Conversa"
+      ],
+      "formatos": [
+        "talking-head",
+        "cortes",
+        "narrado"
+      ],
+      "marcacao": "pilula",
+      "palavras_por_grupo": [
+        3,
+        5
+      ],
+      "quando": "Legenda base de energia média; o mais legível sobre qualquer fundo.",
+      "evitar": "Já tem card ou lower third na mesma faixa; roupa clara grande atrás (a pílula cobre muito)."
+    },
+    {
+      "nome": "fundo-na-palavra",
+      "base": "caption-highlight",
+      "familias": [
+        "Pulso"
+      ],
+      "formatos": [
+        "cortes",
+        "legenda",
+        "talking-head"
+      ],
+      "marcacao": "fundo",
+      "palavras_por_grupo": [
+        2,
+        4
+      ],
+      "quando": "Legenda base de energia alta: a palavra falada ganha fundo na cor de destaque.",
+      "evitar": "Marca premium ou sóbria; fala calma."
+    },
+    {
+      "nome": "peso-que-muda",
+      "base": "caption-weight-shift",
+      "familias": [
+        "Conversa",
+        "Editorial"
+      ],
+      "formatos": [
+        "talking-head",
+        "narrado"
+      ],
+      "marcacao": "duas-linhas",
+      "palavras_por_grupo": [
+        3,
+        6
+      ],
+      "quando": "Legenda discreta: a linha que está sendo dita fica forte, a outra fina, sobre tarja escura.",
+      "evitar": "Energia alta; quem assiste sem som e precisa ler rápido."
+    },
+    {
+      "nome": "subida-em-cascata",
+      "base": "per-word-rise",
+      "familias": [
+        "Manchete",
+        "Aula"
+      ],
+      "formatos": [
+        "narrado",
+        "talking-head",
+        "motion"
+      ],
+      "marcacao": "linha",
+      "palavras_por_grupo": [
+        2,
+        4
+      ],
+      "quando": "Frase de impacto curta: cada palavra sobe no tempo da fala. Uso pontual, não legenda contínua.",
+      "evitar": "Legenda do vídeo inteiro (a linha anda e cansa); mais de 6 palavras."
+    }
+  ]
+}

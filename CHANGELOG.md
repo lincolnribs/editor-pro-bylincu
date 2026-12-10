@@ -7,6 +7,12 @@
 - **Motion:** receitas de lower third e tipografia cinética, regra de 1/3, camadas de movimento, B-roll A/B/C em talking head.
 - **Som:** som real da ação, sequências rápidas, reconferir o `t` se a imagem mudou, fecho com riser/impacto/plim.
 - **Entregar:** checklist ampliado (um só), com revisão final embutida.
+- **Motor HyperFrames (em teste):** `ep.py hf <pasta>` monta o vídeo base com legenda contínua a partir da transcrição, com 4 estilos de legenda (`ep.py hf estilos`) trocando por trecho; `--checar` roda o check, `--render [--previa]` renderiza e mixa como no raea. Telemetria desligada. O raea continua o padrão.
+- **Voz:** folga mínima de 0,22 s depois da fala antes do corte de silêncio (não corta mais o fim da palavra).
+- **Texto:** acento em maiúscula não corta nem encosta na linha de cima; espaço entre palavras menor.
+- **Margem de baixo do Reels:** 672 px (antes 450).
+- **Fluxo:** todas as etapas na mesma conversa, sem /clear, para não perder a identidade do cliente.
+- **README:** uso no Antigravity (em teste) e selos atualizados.
 - Créditos em `THIRD_PARTY_NOTICES.md`. Sem mudança de versão.
 
 ## 0.2.1-beta — 01/12/2026

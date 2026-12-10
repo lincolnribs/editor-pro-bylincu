@@ -26,6 +26,7 @@ Editor Pro: um comando para tudo o que é conta (tempo, volume, cor, render). Im
   ep.py mixar <pasta> [--final] [--stem]      voz + SFX + trilha só com FFmpeg (segundos); --stem também gera sfx-stem.wav
   ep.py marca <pasta>                         design.json do cliente (cores, fontes, zonas proibidas); cria o modelo se faltar
   ep.py render <pasta> [--previa] [--forcar]  confere, renderiza a imagem no raea (GPU) e mixa o som: previa.mp4 | final.mp4
+  ep.py hf <pasta> [--checar | --render [--previa]]  motor HyperFrames (em teste): base + legenda do catálogo (ep.py hf estilos)
   ep.py checar <pasta> [--final]              raea check: volume, congelado, área segura, leitura, legenda fora da palavra
   ep.py medir <arquivos> [--ini s --dur s] [--ganho 0.07]
   ep.py sfx [categoria] [--busca termo]       biblioteca de SFX (duração e tempo até o pico)
@@ -1516,13 +1517,20 @@ def conferir(pasta):
     return prob, info
 
 
+def cmd_hf(a):
+    """Motor HyperFrames (em teste): ep.py hf <pasta> [--checar | --render [--previa]] | ep.py hf estilos."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import hf
+    hf.cmd(a, sys.modules[__name__])
+
+
 CMDS = {
     "onde": cmd_onde, "config": cmd_config, "novo": cmd_novo, "status": cmd_status, "ver": cmd_ver, "set": cmd_set,
     "etapa": cmd_etapa, "pendencia": cmd_pendencia, "resolver": cmd_resolver, "inventario": cmd_inventario,
     "converter": cmd_converter, "baixar": cmd_baixar, "folha": cmd_folha, "cor": cmd_cor, "transcrever": cmd_transcrever, "frases": cmd_frases, "muletas": cmd_muletas,
     "voz": cmd_voz, "instalar": cmd_instalar, "projeto": cmd_projeto, "doctor": cmd_doctor, "exemplo": cmd_exemplo, "checar": cmd_checar, "tempos": cmd_tempos, "mixar": cmd_mixar, "marca": cmd_marca, "render": cmd_render, "medir": cmd_medir,
     "sfx": cmd_sfx, "sfx-indice": cmd_sfx_indice, "conferir": cmd_conferir, "historico": cmd_historico,
-    "revisar": cmd_revisar, "alinhar": cmd_alinhar,
+    "revisar": cmd_revisar, "alinhar": cmd_alinhar, "hf": cmd_hf,
 }
 
 if __name__ == "__main__":

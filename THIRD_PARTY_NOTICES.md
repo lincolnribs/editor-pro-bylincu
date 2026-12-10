@@ -37,6 +37,9 @@ O comando `ep.py muletas` é código original deste plugin.
 - [raea](https://github.com/shinyobjectz/raea) (motor de renderização, instalado à parte em `~/.raea`, versão fixa 0.1.11) — FSL-1.1-ALv2: uso livre, exceto produto concorrente; cada versão vira Apache-2.0 dois anos depois.
 - Transcrição local: pacotes `@remotion/install-whisper-cpp` e `@remotion/whisper-webgpu` (instalados à parte em `~/.editor-pro/base`) e [whisper.cpp](https://github.com/ggerganov/whisper.cpp) (MIT).
 
+- [HyperFrames](https://github.com/heygen-com/hyperframes) (motor de renderização em teste, chamado por `npx hyperframes@0.10.30`, telemetria desligada) — Apache-2.0. Os estilos de legenda em `plugins/editor-pro/hyperframes/estilos/` são adaptados dos componentes `caption-pill-karaoke`, `caption-highlight`, `caption-weight-shift` e `per-word-rise` do registro do HyperFrames (Apache-2.0).
+- [GSAP 3.15](https://gsap.com) (cópia em `plugins/editor-pro/hyperframes/assets/js/gsap.min.js`) — licença padrão gratuita da GreenSock (https://gsap.com/standard-license): uso livre, inclusive comercial, desde que o produto final não seja vendido por assinatura para quem usa.
+
 ## Fontes incluídas no template (`plugins/editor-pro/template/media/fontes/`)
 
 Montserrat, Anton e Instrument Serif, sob a SIL Open Font License 1.1 (licenças ao lado de cada arquivo).

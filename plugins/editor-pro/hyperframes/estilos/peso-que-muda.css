@@ -1,0 +1,22 @@
+.P-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: var(--larg-legenda, 800px);
+  padding: 14px 34px 18px;
+  border-radius: 18px;
+  /* tarja escura do tamanho do texto: peso fino em fundo claro some sem ela */
+  background: rgba(0, 0, 0, 0.42);
+}
+.P-linha {
+  display: flex;
+  justify-content: center;
+  gap: 0.22em;
+  flex-wrap: wrap;
+  line-height: 1.16;
+  color: var(--cor-texto, #fff);
+  font-family: var(--fonte-texto);
+  font-size: var(--tam-legenda, 70px);
+  letter-spacing: -0.02em;
+}
+.P-word { display: inline-block; }
