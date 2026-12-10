@@ -24,7 +24,7 @@ Resposta:
 ```
 OBJETIVO: <anúncio | orgânico | institucional> · CTA: <ação> (ou "falta no briefing: <pergunta>")
 IDEIA: <o que o espectador sente ou entende no fim, uma frase>
-GANCHO (0–3 s): <o que se vê e se lê no primeiro quadro, e por que para o dedo>
+GANCHO (0 a 3 s): <o que se vê e se lê no primeiro quadro, e por que para o dedo>
 MELHORES MOMENTOS DA PESSOA: <tempo · o quê>, até 4
 MUNDO VISUAL: <imagens do assunto que o vídeo deve mostrar: B-roll, objetos, lugar, cores>
 ASSINATURA: <a cena que só este vídeo tem, onde cai>
