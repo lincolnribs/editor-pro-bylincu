@@ -277,8 +277,10 @@ def tema_js(rot, nomes):
 def cena_peca(rot, k, p, fcss, nomes, carregar):
     cid = f"peca{k + 1}"
     dur = max(1 / FPS, float(p["fim"]) - float(p["inicio"]))
-    with open(os.path.join(HF, "pecas", "pecas.js"), encoding="utf-8") as f:
+    with open(os.path.join(HF, "pecas", "curvas.js"), encoding="utf-8") as f:
         lib = f.read()
+    with open(os.path.join(HF, "pecas", "pecas.js"), encoding="utf-8") as f:
+        lib += chr(10) + f.read()
     dados = (f"var TEMA = {json.dumps(tema_js(rot, nomes), ensure_ascii=False)};" + chr(10) +
              f"var CARREGAR = {json.dumps(carregar, ensure_ascii=False)};" + chr(10) +
              f"var PECA = {json.dumps({'id': cid, 'nome': p['nome'], 'props': p.get('props') or {}, 'dur': round(dur, 4)}, ensure_ascii=False)};")
@@ -491,6 +493,51 @@ def montar(pasta, ep):
     fcss = fontes(tema, os.path.join(proj, "media"), os.path.join(hf, "assets", "fonts"))
     shutil.rmtree(os.path.join(hf, "assets", "m"), ignore_errors=True)
     camada, tl_img = imagem(rot, proj, hf)
+    shutil.copy2(os.path.join(HF, "assets", "grao.png"), os.path.join(hf, "assets", "grao.png"))
+    trs = list(rot.get("transicoes") or [])
+    trs += [{"t": c["inicio"], "tipo": c["entrada"]} for k, c in enumerate(rot.get("clipes") or []) if k > 0 and c.get("entrada") not in (None, "corte")]
+    if any(t.get("tipo") == "luz" for t in trs):
+        print("aviso: transição \"luz\" (light leak) saiu do Editor Pro: virou corte. Use zoom, camera, flash, blur ou obturador.")
+    trs = [t for t in trs if t.get("tipo") in ("flash", "blur", "obturador", "zoom", "camera")]
+    acab = rot.get("acabamento") or {}
+    fecho = dict(rot["fecho"]) if rot.get("fecho") else None
+    tema = rot.get("tema") or {}
+    camadas = ['      <div id="deriva" style="position:absolute; inset:0; z-index:1; overflow:hidden">',
+               '        <div id="camera" style="position:absolute; inset:0">', camada, '        </div>', '      </div>']
+    if any(t["tipo"] == "flash" for t in trs):
+        camadas.append('      <div id="tr-flash" style="position:absolute; inset:0; z-index:20; background:#fff; opacity:0"></div>')
+    if any(t["tipo"] == "blur" for t in trs):
+        camadas.append('      <div id="tr-blur" style="position:absolute; inset:0; z-index:20"></div>')
+    if any(t["tipo"] == "obturador" for t in trs):
+        camadas.append('      <div id="tr-obt-a" style="position:absolute; left:0; right:0; top:0; height:0; z-index:21; background:#000"></div>')
+        camadas.append('      <div id="tr-obt-b" style="position:absolute; left:0; right:0; bottom:0; height:0; z-index:21; background:#000"></div>')
+    if acab.get("vinheta"):
+        camadas.append(f'      <div id="vinheta" style="position:absolute; inset:0; z-index:30; pointer-events:none; '
+                       f'background:radial-gradient(120% 85% at 50% 45%, transparent 55%, rgba(0,0,0,{min(0.4, acab["vinheta"])}) 100%)"></div>')
+    if acab.get("grao"):
+        camadas.append(f'      <div id="grao" style="position:absolute; inset:0; z-index:31; pointer-events:none; mix-blend-mode:overlay; '
+                       f'background-image:url(assets/grao.png); background-size:256px 256px; opacity:{min(0.12, acab["grao"])}"></div>')
+    if fecho:
+        partes_f = []
+        if fecho.get("tipo") == "logo":
+            partes_f.append('<div id="fecho-blur" style="position:absolute; inset:0"></div>')
+        else:
+            fundo_f = fecho.get("fundo") or ("black" if fecho.get("tipo") == "fade" else tema.get("fundo") or "black")
+            partes_f.append(f'<div id="fecho-fundo" style="position:absolute; inset:0; opacity:0; background:{fundo_f}"></div>')
+        if fecho.get("tipo") == "cartela" and fecho.get("texto"):
+            partes_f.append(f'<div id="fecho-texto" style="position:relative; font-family:var(--fonte-impacto); font-size:120px; line-height:0.98; '
+                            f'text-align:center; padding:0 35px; opacity:0; color:{tema.get("corSobreFundo") or tema.get("cor") or "#fff"}">{html.escape(fecho["texto"])}</div>')
+        if fecho.get("tipo") in ("logo", "cartela") and fecho.get("logo"):
+            fecho["logo"] = ligar(proj, hf, fecho["logo"])
+            partes_f.append(f'<img id="fecho-logo" src="{fecho["logo"]}" style="position:relative; width:{fecho.get("largura", 520)}px; opacity:0" />')
+        camadas.append('      <div id="fecho" style="position:absolute; inset:0; z-index:200; visibility:hidden; display:flex; flex-direction:column; '
+                       'justify-content:center; align-items:center; gap:48px">' + "".join(partes_f) + '</div>')
+    with open(os.path.join(HF, "camera.js"), encoding="utf-8") as f:
+        camera_js = f.read()
+    dados_cam = json.dumps({"fps": rot.get("fps", FPS), "total": dur, "largura": W, "transicoes": trs,
+                            "deriva": bool(acab.get("deriva")), "fecho": fecho}, ensure_ascii=False)
+    camada = chr(10).join(camadas)
+    tl_img += chr(10) + f"      var DADOS = {dados_cam};" + chr(10) + camera_js
 
     hosts = []
     for i, (de, ate, estilo) in enumerate(trechos):
@@ -508,7 +555,7 @@ def montar(pasta, ep):
 
     blocos = blocos_de_texto(rot)
     pecas = rot.get("pecas") or []
-    if blocos or pecas:
+    if True:  # fontes do tema: textos, peças e cartela do fecho
         tcss, nomes, carregar = faces(rot, os.path.join(proj, "media"), os.path.join(hf, "assets", "fonts"))
     with open(os.path.join(HF, "pecas", "pecas.js"), encoding="utf-8") as f:
         conhecidas = set(re.findall(r"^    (\w+): function", f.read(), re.M))
@@ -517,6 +564,8 @@ def montar(pasta, ep):
         if p.get("nome") not in conhecidas:
             puladas.append(p.get("nome"))
             continue
+        if p.get("nome") == "Movimento" and (p.get("props") or {}).get("imagem"):
+            p = dict(p, props=dict(p["props"], imagem=ligar(proj, hf, p["props"]["imagem"])))
         cid, pdur, html_p = cena_peca(rot, k, p, tcss, nomes, carregar)
         with open(os.path.join(hf, "compositions", f"{cid}.html"), "w", encoding="utf-8") as f:
             f.write(html_p)
@@ -543,7 +592,8 @@ def montar(pasta, ep):
     <style>
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}
       html, body {{ width: {W}px; height: {H}px; overflow: hidden; background: #000; }}
-      :root {{ {variaveis(tema)} }}
+{tcss}
+      :root {{ {variaveis(tema)} --fonte-impacto: {tema_js(rot, nomes)['impacto']}; }}
       #root {{ position: relative; width: 100%; height: 100%; }}
       .cam {{ position: absolute; inset: 0; overflow: hidden; }}
       .cam video {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; object-fit: cover; }}

@@ -7,8 +7,10 @@ Ler só quando o vídeo for montado no HyperFrames (pedido do usuário ou `motor
 - **Textos do roteiro** (`textos`): os mesmos 7 estilos e 6 entradas do raea, no tempo de cada palavra (o `ep.py hf` preenche os tempos como o `ep.py tempos`). Motor em `hyperframes/textos/motor.js`.
 - **Legenda contínua** (opcional): só com o bloco `legenda` no roteiro, um estilo do catálogo por trecho. Não use junto com `textos` que já legendam a fala toda.
 - **Fontes:** `tema.fonte` pelo nome do catálogo (`template/media/fontes/catalogo.json`) ou o arquivo do cliente.
-- **Peças padrão** (`pecas`): Pilula, Card, Contador, Lista, Fundo, Comparacao, Ranking, Mito, Checklist, Medidor, Etapas e Busca, com as mesmas props do raea (`hyperframes/pecas/pecas.js`). Sem a "respiração" parada do raea (sinal de IA).
-- Ainda não faz: `Movimento`, peças sob medida do cliente (`extras.tsx`), transições, acabamento e fecho. Peça sem versão HyperFrames fica fora do vídeo, com aviso. Migração em andamento; até lá, esses ficam no raea.
+- **Peças** (`pecas`): Pilula, Card, Contador, Lista, Fundo, Comparacao, Ranking, Mito, Checklist, Medidor, Etapas, Busca e Movimento (com as curvas de `curvas.md`), mesmas props do raea (`hyperframes/pecas/`). Sem a "respiração" parada do raea (sinal de IA).
+- **Transições** (`transicoes`, e `entrada` dos clipes): corte, flash, blur, obturador, zoom e camera, quadro a quadro como no raea (`hyperframes/camera.js`). A **luz (light leak) saiu**: vira corte, com aviso.
+- **Acabamento** (`acabamento`): grão (textura de ruído, sem filtro), vinheta e deriva. **Fecho** (`fecho`): logo, fade e cartela.
+- Ainda não faz: peças sob medida do cliente (`extras.tsx`); peça sem versão HyperFrames fica fora do vídeo, com aviso.
 
 ## Como usar
 1. Base pronta (`media/base.mp4`, com `base.trechos` do `base.cortes.json`) e transcrita (`ep.py transcrever <pasta> _EDITOR-PRO/edicao/media/base.mp4`).

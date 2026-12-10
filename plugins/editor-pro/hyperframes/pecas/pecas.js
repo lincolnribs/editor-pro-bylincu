@@ -61,6 +61,18 @@
     tl.to(l, { opacity: 0, scale: 0.9, duration: DUR - s, ease: SAIDA }, s);
     return l;
   }
+  // grão de filme: imagem de ruído (assets/grao.png) que pula de lugar a cada 2 quadros, em overlay (sem filtro CSS)
+  function grao(pai, forca) {
+    var g = el("div", "position:absolute;inset:-64px;pointer-events:none;mix-blend-mode:overlay;background-image:url(assets/grao.png);background-size:256px 256px;opacity:" + forca, pai);
+    var rel = { t: 0 };
+    var mostra = function () {
+      var k = Math.floor(rel.t / F / 2) % 97;
+      g.style.backgroundPosition = ((k * 73) % 256) + "px " + ((k * 151) % 256) + "px";
+    };
+    mostra();
+    tl.fromTo(rel, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: mostra, immediateRender: false }, 0);
+    return g;
+  }
   var corFundo = T.fundo || "#111", corSobre = T.corSobreFundo || "#fff", sobreDest = T.corSobreDestaque || "#000";
   var borda = "2px solid rgba(255,255,255,0.16)";
   var q = function (n) { return n * F; };
@@ -108,14 +120,69 @@
       });
     },
     Fundo: function () {
-      var f = el("div", "position:absolute;inset:0;background:" + (P.cor || corFundo));
-      if (P.brilho !== false) {
-        var b = el("div", "position:absolute;inset:-20%;background:radial-gradient(60% 45% at 50% 40%, rgba(255,255,255," + (P.brilho || 0.08) + "), transparent 70%)", f);
-        tl.fromTo(b, { x: -40, y: -30 }, { x: 40, y: 30, duration: DUR, ease: "none", immediateRender: true }, 0);
-      }
+      // cor sólida com um brilho (cor de destaque) que anda devagar e grão
+      var f = el("div", "position:absolute;inset:0;overflow:hidden;background:" + (P.cor || T.fundo || "#050607"));
+      var b = el("div", "position:absolute;inset:0", f);
+      var cor = P.brilho || T.destaque;
+      var rel = { t: 0 };
+      var mostra = function () {
+        var x = 70 - 40 * Math.min(1, rel.t / DUR), y = 30 + Math.sin(rel.t / F / 60) * 8;
+        b.style.background = "radial-gradient(55% 40% at " + x + "% " + y + "%, " + cor + "55, transparent 70%)";
+      };
+      mostra();
+      tl.fromTo(rel, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: mostra, immediateRender: false }, 0);
+      grao(f, P.grao != null ? P.grao : 0.06);
       fade(f, 0, U);
       var s = Math.max(0, DUR - U);
       tl.to(f, { opacity: 0, duration: DUR - s, ease: SAIDA }, s);
+    },
+    Movimento: function () {
+      // texto, imagem ou forma andando por poses, cada passo com a sua curva (EP_CURVAS)
+      var BASE = { x: 540, y: T.faixaY || 960, escala: 1, rot: 0, opacidade: 1, blur: 0 }, CH = Object.keys(BASE);
+      var de = Object.assign({}, BASE, P.de || {});
+      var passos = P.passos || [{ ate: P.ate || {}, curva: P.curva, dur: P.tempo || 0.8 }];
+      var atraso = P.atraso || 0;
+      function pose(t) {
+        var atual = Object.assign({}, de), t0 = atraso;
+        for (var i = 0; i < passos.length; i++) {
+          var p = passos[i];
+          t0 += p.espera || 0;
+          var d = Math.max(F, p.dur == null ? 0.8 : p.dur);
+          var alvo = Object.assign({}, atual, p.ate || {});
+          if (t < t0) return atual;
+          if (t < t0 + d) {
+            var k = EP_CURVAS.progresso(p.curva || "pico", (t - t0) / d), out = {};
+            CH.forEach(function (c) { out[c] = atual[c] + (alvo[c] - atual[c]) * k; });
+            out.opacidade = Math.max(0, Math.min(1, out.opacidade));
+            out.escala = Math.max(0, out.escala);
+            return out;
+          }
+          atual = alvo; t0 += d;
+        }
+        return atual;
+      }
+      var tam = P.tamanho || T.tamanho || 96, corpo;
+      var caixa = el("div", "position:absolute;left:0;top:0");
+      if (P.imagem) corpo = el("img", "display:block;width:" + (P.largura || 400) + "px", caixa), corpo.src = P.imagem;
+      else if (P.forma) {
+        var w = P.largura || (P.forma === "barra" ? 600 : tam * 2), h = P.forma === "barra" ? tam * 0.3 : P.forma === "pilula" ? tam : w;
+        corpo = el("div", "width:" + w + "px;height:" + h + "px;border-radius:" + (P.forma === "barra" ? h / 2 : 9999) + "px;background:" + (P.fundo || T.destaque), caixa);
+      } else {
+        corpo = el("div", "white-space:nowrap;line-height:1.05;font-family:" + (P.impacto ? T.impacto : T.familia) + ";font-weight:" + (T.peso || 800) +
+          ";font-size:" + tam + "px;color:" + (P.cor || T.cor || "#fff") +
+          (P.fundo ? ";background:" + P.fundo + ";padding:" + tam * 0.18 + "px " + tam * 0.4 + "px;border-radius:" + tam * 0.3 + "px" : ""), caixa, P.texto);
+      }
+      var rel = { t: 0 };
+      var mostra = function () {
+        var t = rel.t, s = pose(t), blur = s.blur;
+        if (P.rastro) { var a = pose(t - F); blur += Math.min(14, Math.hypot(s.x - a.x, s.y - a.y) * 0.12); }
+        var pr = Math.max(0, Math.min(1, (t - (DUR - U)) / U));
+        caixa.style.opacity = s.opacidade * (P.sai === false ? 1 : 1 - SAIDA(pr));
+        caixa.style.filter = blur > 0.2 ? "blur(" + blur + "px)" : "none";
+        caixa.style.transform = "translate(" + s.x + "px," + s.y + "px) translate(-50%,-50%) scale(" + s.escala + ") rotate(" + s.rot + "deg)";
+      };
+      mostra();
+      tl.fromTo(rel, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: mostra, immediateRender: false }, 0);
     },
     Comparacao: function () {
       var l = lugar();
