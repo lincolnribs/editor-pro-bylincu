@@ -99,7 +99,15 @@ Sim. Tudo no pacote é grátis para uso comercial, complementos e efeitos sonoro
 <details>
 <summary><b>Como atualizo?</b></summary>
 
-`/plugin marketplace update bylincu`
+Cole no Claude: **"atualiza o Editor Pro"**. Ele segue o passo "Para atualizar" das instruções no fim desta página.
+
+Ou rode no terminal:
+```
+claude plugin marketplace update bylincu
+claude plugin update editor-pro@bylincu
+claude plugin update editor-pro-motion@bylincu
+```
+Depois reinicie o Claude. No Antigravity: `git -C ~/.editor-pro/plugin pull` e copie as skills de novo.
 </details>
 
 <details>
@@ -122,6 +130,8 @@ Se o usuário te mandou este link pedindo para instalar, explique cada passo em 
 2. Sem o comando `claude`: peça ao usuário para digitar no chat os mesmos comandos com `/plugin` no lugar de `claude plugin`.
 3. Confira Node.js, Python, ffmpeg e DeepFilterNet. Instale só o que faltar, com permissão (no Windows, prefira `winget`).
 4. Peça para reiniciar o Claude Code e depois mandar o vídeo com **edita esse vídeo**.
+
+**Para atualizar** (o usuário pediu "atualiza o Editor Pro"): rode `claude plugin marketplace update bylincu`, depois `claude plugin update editor-pro@bylincu` e, se ele tiver os complementos, `claude plugin update editor-pro-motion@bylincu`. Diga a versão nova e peça para reiniciar o Claude.
 
 **No Google Antigravity** (sem o comando `claude`): clone o repositório em `~/.editor-pro/plugin` (`git clone https://github.com/lincolnribs/editor-pro-bylincu ~/.editor-pro/plugin`). Copie juntas todas as pastas de `~/.editor-pro/plugin/plugins/editor-pro/skills/` para a pasta de skills globais do Antigravity (confira o caminho na documentação de skills do Antigravity) e, no `editar/SKILL.md` copiado, troque a definição de `EP` ("dois níveis acima desta skill") pelo caminho absoluto `~/.editor-pro/plugin/plugins/editor-pro`. Confira Node.js, Python e ffmpeg como no passo 3. Para atualizar: `git -C ~/.editor-pro/plugin pull` e copie as skills de novo.
 </details>

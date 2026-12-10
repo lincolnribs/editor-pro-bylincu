@@ -1,6 +1,6 @@
 # Novidades
 
-## Não lançado
+## 0.2.2-beta — 10/12/2026
 - **Regras de edição (base do Scott):** notas por take, ASL por formato, tabela de transições, critério de Murch, cor consistente entre planos, ducking explicado.
 - **Muletas e retakes:** `ep.py muletas` lista candidatos (ahn, hum, tipo, né, repetições) sem cortar nada; regras no preparar, plano e montar, com conferência de cada emenda da voz.
 - **Escolha de takes** por frase, folha de aprovação antes do render final, estilos nomeados mapeados nas 6 famílias.
@@ -13,7 +13,8 @@
 - **Margem de baixo do Reels:** 672 px (antes 450).
 - **Fluxo:** todas as etapas na mesma conversa, sem /clear, para não perder a identidade do cliente.
 - **README:** uso no Antigravity (em teste) e selos atualizados.
-- Créditos em `THIRD_PARTY_NOTICES.md`. Sem mudança de versão.
+- Créditos em `THIRD_PARTY_NOTICES.md`.
+- **Atualizar:** peça ao Claude "atualiza o Editor Pro" (passo a passo no README).
 
 ## 0.2.1-beta — 01/12/2026
 - **Correção:** `ep.py conferir` não quebra mais antes do render (calcula os tempos dos textos antes de conferir) e aponta texto sem tempo em vez de dar erro.
