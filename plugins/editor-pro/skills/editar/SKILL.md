@@ -5,7 +5,7 @@ description: "Editor Pro: ponto de entrada para editar vídeo (Reels, talking he
 
 # editar
 
-Fluxo: **preparar → plano → montar → som → entregar**, uma etapa por conversa. Esta skill não edita: lê o estado e abre a etapa.
+Fluxo: **preparar → plano → montar → som → entregar**, uma etapa de cada vez, todas na mesma conversa. Esta skill não edita: lê o estado e abre a etapa.
 
 `EP` = a pasta do plugin (dois níveis acima desta skill). Comandos: `python "<EP>/scripts/ep.py" <comando>`.
 Antes de tudo, leia `regras.md` (nesta pasta), uma vez por sessão.
@@ -17,7 +17,7 @@ Antes de tudo, leia `regras.md` (nesta pasta), uma vez por sessão.
    - Modelos: `talking-head`, `reels-produto` (6–12 s sem fala), `narrado`, `motion`, `comercial`, `aftermovie`, `legenda` (vídeo já editado), `cortes` (vídeo longo → vários Reels). Guia de cada um em `formatos/<modelo>.md`: a etapa lê só o do vídeo.
 3. **Com projeto:** `ep.py status <pasta>`. Mostre curto: modelo, etapas, pendências, aprendizados anotados (`_EDITOR-PRO/aprendizados.md`).
 4. **Próximo passo:** diga qual é e pergunte se segue. Etapa aguardando aprovação → continuar nela. Algo mudou depois de aprovado → avisar antes.
-5. Modelo sugerido por etapa: Sonnet em preparar, som e entregar; Opus em plano e montar. Trocar logo após o `/clear`.
+5. Modelo sugerido por etapa: Sonnet em preparar, som e entregar; Opus em plano e montar.
 
 ## /editar estilo <cliente>
 Monta ou atualiza a ficha de estilo do cliente (`perfil-edicao.md`) a partir de 1–2 referências, seguindo `perfil-modelo.md` (nesta pasta). Cliente sem ficha: sugerir isto antes do primeiro vídeo dele.
@@ -28,4 +28,4 @@ Ler as linhas `- [ ]` do `_EDITOR-PRO/aprendizados.md` do vídeo, propor onde ca
 ## Regras
 - Conferir prévia (folha de quadros, margens, viúva, rosto, som): delegar ao agente `conferente` do plugin, que devolve só a lista do que corrigir; as imagens não entram nesta conversa.
 - Não editar vídeo aqui. Nunca mover, renomear ou apagar brutos.
-- Nunca dar `/clear` (é do usuário).
+- Nunca sugerir nem dar `/clear`: o usuário segue todas as etapas na mesma conversa.

@@ -58,4 +58,4 @@ Só se o plano aprovou. Pela emoção da mensagem, 2–3 opções do Pixabay Mus
 3. Registre tudo no `som.txt`.
 
 ## Fechamento
-Prévia + números (voz, trilha, master). `aguardando_aprovacao`; ajustes por tempo ("o whoosh do 5 s mais baixo"). Aprovado → `concluido`, `/clear` + `/editar`.
+Prévia + números (voz, trilha, master). `aguardando_aprovacao`; ajustes por tempo ("o whoosh do 5 s mais baixo"). Aprovado → `concluido` e seguir com `/editar` nesta conversa.

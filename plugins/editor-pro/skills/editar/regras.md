@@ -16,18 +16,18 @@ Lidas uma vez por sessão por todas as etapas. Depois delas, leia `~/.editor-pro
 - Instalar programa ou baixar arquivo: dizer o quê e esperar o "sim".
 
 ## 2. Fluxo, estado e memória
-- Etapas: preparar → plano → montar → som → entregar. Uma por conversa; nunca encadear sozinho.
+- Etapas: preparar → plano → montar → som → entregar. Uma de cada vez, todas na mesma conversa (o contexto do cliente e do que foi aprovado não se perde); nunca encadear sozinho: cada etapa só começa com o "sim" do usuário.
 - Estado em `_EDITOR-PRO/projeto.json`, lido e mudado só pelo `ep.py` (`status`, `ver`, `set`, `etapa`, `pendencia`, `resolver`).
-- **Memória travada: `_EDITOR-PRO/decisoes.md`** (no máximo 25 linhas): o que já foi decidido e não pode ser desfeito (áreas proibidas para texto, estilo aprovado, trilha escolhida, pedidos do usuário que valem até o fim). Toda etapa lê primeiro e nunca desfaz nada listado ali. É isso que permite o `/clear` entre etapas sem perder nada.
+- **Memória travada: `_EDITOR-PRO/decisoes.md`** (no máximo 25 linhas): o que já foi decidido e não pode ser desfeito (áreas proibidas para texto, estilo aprovado, trilha escolhida, pedidos do usuário que valem até o fim). Toda etapa lê primeiro e nunca desfaz nada listado ali. É isso que garante que nada se perde entre as etapas.
 - Cada etapa parte da anterior aprovada. Se algo aprovado mudar depois, avisar o que precisa refazer.
-- **Ponto salvo:** revisões aplicadas + arquivo gerado. Aí `ep.py etapa <pasta> <etapa>=concluido`, dizer quantos aprendizados ficaram anotados e sugerir `/clear` + `/editar`. Nunca sugerir `/clear` com pedido não aplicado nem anotado (`ep.py pendencia`).
+- **Ponto salvo:** revisões aplicadas + arquivo gerado. Aí `ep.py etapa <pasta> <etapa>=concluido`, dizer quantos aprendizados ficaram anotados e seguir com `/editar` nesta mesma conversa (nunca sugerir `/clear`). Nenhum pedido pode ficar sem aplicar nem anotar (`ep.py pendencia`).
 
 ## 3. Economia de tokens (meta: cada etapa ≤ 30–40 mil)
 - O Claude decide sobre texto; o `ep.py` calcula (tempos, cor, LUFS, render, conferência) e devolve poucas linhas.
 - Transcrição: ler o `.txt` por frase, nunca o JSON. Volume: `ep.py medir`, nunca ebur128 cru. Render: `ep.py render`, nunca o log.
 - Imagens: no máximo uma folha por take e uma da prévia. Quadro isolado só com dúvida real.
 - Render e tarefas longas em segundo plano.
-- Modelo sugerido: Sonnet em preparar, som e entregar; Opus em plano e montar (trocar logo depois do `/clear`).
+- Modelo sugerido: Sonnet em preparar, som e entregar; Opus em plano e montar.
 - Motor: raea (`~/.raea`), na GPU. O `ep.py` chama o raea e devolve poucas linhas; o log fica em `.work/`. Peça sob medida difícil: o manual do raea está em `~/.raea/share/raea/docs` (ler só a página que precisa).
 - **Subagente:** inspeção de imagens, limpeza de voz, render e testes de comando vão para um subagente quando a ferramenta tiver (volta só um resumo de 3–5 linhas + caminhos). Sem subagente, rode direto e nunca cole log longo no chat.
 

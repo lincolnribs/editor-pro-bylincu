@@ -24,4 +24,4 @@ Antes: ler `../editar/regras.md` (uma vez por sessão) e o guia do modelo em `..
 9. Grave as notas: `ep.py set <pasta> takes '[{"take":"C001","tipo":"fala","melhor":"2.0-9.5","cor":"amarelado","obs":"..."}]'`.
 
 ## Fechamento
-Tabela curta: take × tipo × melhor trecho × observação. `ep.py etapa <pasta> preparar=concluido` (sem pedir aprovação, salvo alerta) e sugerir `/clear` + `/editar`.
+Tabela curta: take × tipo × melhor trecho × observação. `ep.py etapa <pasta> preparar=concluido` (sem pedir aprovação, salvo alerta) e seguir com `/editar` nesta conversa.

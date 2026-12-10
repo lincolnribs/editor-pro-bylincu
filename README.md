@@ -39,7 +39,7 @@ Não precisa de conta, login nem chave.
   <img src="assets/readme/etapas.png" alt="1 Organiza: prepara os vídeos brutos. 2 Planeja: monta o roteiro e você aprova. 3 Edita: corta, limpa a voz e anima os textos. 4 Sonoriza: trilha e efeitos no tempo certo. 5 Entrega: revisa e exporta o vídeo pronto." width="100%">
 </p>
 
-Uma etapa por conversa. Se parar no meio, é só chamar `/editar` que ele continua de onde parou.
+Uma etapa de cada vez, todas na mesma conversa: o Claude guarda a identidade do cliente e tudo o que você já aprovou do começo ao fim. Se parar no meio, é só chamar `/editar` que ele continua de onde parou.
 
 ## ✨ O que deixa o vídeo premium
 

@@ -51,4 +51,4 @@ Tabela por cena: `c01`… · take e trecho (s) · duração · texto na tela (es
 Com a direção escolhida, siga `../editar/complementos.md`: só os que servem ao caminho, numerados, e grave a escolha (ou "nenhum").
 
 ## Revisão e aprovação
-Ajustes por id ("c03 mais curta"). Anote aprendizados na hora. Aprovado → grave `plano` no estado, `ep.py etapa <pasta> plano=concluido`; o plano trava. Sugerir `/clear` + `/editar`.
+Ajustes por id ("c03 mais curta"). Anote aprendizados na hora. Aprovado → grave `plano` no estado, `ep.py etapa <pasta> plano=concluido`; o plano trava. Seguir com `/editar` nesta conversa.
