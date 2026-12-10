@@ -11,7 +11,7 @@ Ferramentas para o plano sair pensado, não padrão. Ponto de partida, não regr
 | **Lista / passos** | `Lista`, ou `palavra` trocando item a item | Cada item ganha o próprio momento |
 | **Contraste (antes × depois, X não, Y sim)** | `hierarquia` (o lado certo gigante), ou dois textos em lugares opostos | O tamanho mostra o que importa |
 | **Termo técnico / conceito** | `marca-texto` no termo, ou `caixa` | Destaca sem gritar; parece anotação |
-| **Emoção / história** | `karaoke` lento, pouco texto, `luz` ou `blur` nas trocas | O texto acompanha a voz, não compete com ela |
+| **Emoção / história** | `karaoke` lento, pouco texto, `blur` suave nas trocas | O texto acompanha a voz, não compete com ela |
 | **Virada / revelação** | `palavra` + `impacto` + `flash` ou `zoom`, depois respiro | O maior impacto do vídeo, uma vez só |
 | **Fala com o rosto de lado** | `lateral` do lado livre | Usa o espaço vazio do quadro |
 | **CTA / fecho** | `caixa` ou `cartela` com a ação clara | Precisa ser lido em 1 segundo |
@@ -20,10 +20,10 @@ Ferramentas para o plano sair pensado, não padrão. Ponto de partida, não regr
 ## Famílias de caminho (para montar os 3)
 Misture e renomeie; não use igual em vídeos seguidos do mesmo cliente.
 - **Manchete:** `hierarquia` e `impacto` nos argumentos, `palavra` no gancho, cortes secos com `obturador`/`flash`. Energia alta, jornalística.
-- **Conversa:** `karaoke` e `legenda` discreta, quase sem peças, `blur` e `luz`. Próximo, confiável, calmo.
+- **Conversa:** `karaoke` e `legenda` discreta, quase sem peças, `blur` e corte seco. Próximo, confiável, calmo.
 - **Aula:** `caixa`, `marca-texto` e `Lista`, transições `zoom` para "aproximar o conceito". Didático, organizado.
 - **Pulso:** `palavra` trocando no ritmo da fala, `pop` e `letras`, `camera` (chicote) entre ideias. Rápido, para público jovem.
-- **Editorial:** `lateral` com o rosto de lado, tipografia grande e respiro, poucas trocas, `luz`. Sofisticado, premium.
+- **Editorial:** `lateral` com o rosto de lado, tipografia grande e respiro, poucas trocas, `blur` lento. Sofisticado, premium.
 - **Prova:** `Contador`, `Card` e `Pilula` sustentando números e benefícios, `zoom` no número-chave. Comercial, venda.
 
 ### Estilos nomeados (ghost-editor)
@@ -31,7 +31,7 @@ O nome da família é a forma de conversar ("vai de Conversa"). Equivalência co
 - A energia da pessoa decide mais que o tema: aula calma em Pulso soa errado; lançamento animado em Conversa fica sem graça.
 - Não misture os movimentos-assinatura de duas famílias no mesmo vídeo.
 - Mantendo a casa: troque a cor de destaque e a trilha, a ordem e o tipo das cenas, e traga **um** movimento novo por vídeo; o resto é o que já funcionou.
-- Variação do cliente com nome próprio (ex.: "Conversa da Dra. Ana": karaoke lento + `luz` + serifa): grave no `perfil-edicao.md` (campo Ritmo) e use como ponto de partida; o plano só muda o momento-assinatura.
+- Variação do cliente com nome próprio (ex.: "Conversa da Dra. Ana": karaoke lento + `blur` + serifa): grave no `perfil-edicao.md` (campo Ritmo) e use como ponto de partida; o plano só muda o momento-assinatura.
 
 ## Tipografia que quebra o template
 - **Fontes do pacote** (`template/media/fontes/catalogo.json`, 14 famílias com acento): escolha pelo tom do cliente e use pelo nome em `tema.fonte` (texto), `fonteImpacto` (condensada/título) e `fonteSerifa`. Montserrat e Anton não são obrigatórias: Poppins ou DM Sans para tom acolhedor/sóbrio, Sora ou Space Grotesk para tech, Syne para criativo, Playfair para premium, Bebas Neue no lugar da Anton quando pedir algo mais leve. Fonte do cliente (`design.json`) sempre vence. No máximo 2 famílias por vídeo (3 com a serifa de destaque).

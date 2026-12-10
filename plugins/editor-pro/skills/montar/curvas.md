@@ -1,10 +1,10 @@
 # Curvas de velocidade e modelos de animação
 
-O movimento bonito está na **velocidade**, não no caminho. Mesmo trajeto, curva diferente = sensação diferente. O motor usa o modelo do After Effects (gráfico de velocidade): cada chave tem velocidade (%/s) e influência (0–1) de entrada e de saída, e pode ser hold, linear ou Auto Bézier. Código em `src/curvas.ts`; ver todas lado a lado: `ep.py exemplo --curvas`.
+O movimento bonito está na **velocidade**, não no caminho. Mesmo trajeto, curva diferente = sensação diferente. O motor usa o modelo do After Effects (gráfico de velocidade): cada chave tem velocidade (%/s) e influência (0–1) de entrada e de saída, e pode ser hold, linear ou Auto Bézier. Código em `hyperframes/pecas/curvas.js`; ver todas lado a lado: `ep.py exemplo --curvas`.
 
 ## Como usar
 - **No roteiro, sem código:** peça `Movimento` com `curva` em cada passo (formato em `roteiro.md`).
-- **No código (extras, transições, câmera):** `anima(f, ini, dur, de, ate, "freio")` ou `interpolate(f, [a, b], [x, y], { ...clamp, easing: curva("pico") })`.
+- **No código (`extras.js`):** `ease: function (p) { return EP_CURVAS.progresso("freio", p); }` num tween do `k.tl`, ou `EP_CURVAS.progresso("pico", p)` direto (0..1, pode passar de 1 nas curvas que voltam).
 - **Curva do cliente:** um `cubic-bezier(...)` copiado do Editor de Curvas também vale como nome (`"cubic-bezier(0.8, 0, 0.15, 1)"`). Curva de várias chaves vira um objeto `{D, K:[{t,v,is,ii,os,oi}]}` (o "Copiar chaves" do editor). Uma curva que o cliente aprovou vai para o `perfil-edicao.md` (Ritmo → Motion).
 
 ## Catálogo (o que cada uma sente)

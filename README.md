@@ -66,7 +66,7 @@ Extras do plugin **Editor Pro Motion**. Só entram quando o vídeo pede: [motion
 <details>
 <summary><b>O que o Claude instala na primeira vez?</b></summary>
 
-Com a sua permissão: o motor [raea](https://github.com/shinyobjectz/raea) (cerca de 335 MB, uma vez só) e a transcrição local. O DeepFilterNet é opcional: sem ele, a voz é limpa pelo FFmpeg.
+Com a sua permissão: o motor [HyperFrames](https://github.com/heygen-com/hyperframes) (baixado pelo npx, com o Chrome que ele usa para renderizar, uma vez só; sem telemetria e sem conta) e a transcrição local. O DeepFilterNet é opcional: sem ele, a voz é limpa pelo FFmpeg.
 </details>
 
 <details>
@@ -95,7 +95,7 @@ Para instalar, cole o link deste repositório no agente do Antigravity e escreva
 <details>
 <summary><b>Posso usar em vídeos de clientes?</b></summary>
 
-Sim. Tudo no pacote é grátis para uso comercial, complementos e efeitos sonoros incluídos. O motor raea também é grátis, inclusive para agências (licença FSL: só não pode virar um produto concorrente do raea).
+Sim. Tudo no pacote é grátis para uso comercial, complementos e efeitos sonoros incluídos. O motor HyperFrames também é grátis e de código aberto (Apache-2.0), sem conta e sem custo por render.
 </details>
 
 <details>
@@ -152,7 +152,7 @@ Sem `claude` no PATH (app do Claude no Windows): use o `claude.exe` da versão m
 
 ---
 
-<sub>Em Beta: tudo pode mudar. Motor: <a href="https://github.com/shinyobjectz/raea">raea</a> (FSL-1.1-ALv2). DeepFilterNet: MIT/Apache-2.0. Fluxo de etapas inspirado no <a href="https://github.com/LeiteZ/fluxo-de-edicao">fluxo-de-edicao</a> (MIT).</sub>
+<sub>Em Beta: tudo pode mudar. Motor: <a href="https://github.com/heygen-com/hyperframes">HyperFrames</a> (Apache-2.0). DeepFilterNet: MIT/Apache-2.0. Fluxo de etapas inspirado no <a href="https://github.com/LeiteZ/fluxo-de-edicao">fluxo-de-edicao</a> (MIT).</sub>
 
 ## 📄 Licença e novidades
 

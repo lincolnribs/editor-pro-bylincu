@@ -1,12 +1,12 @@
-"""Motor HyperFrames do Editor Pro (em teste, ao lado do raea).
+"""Motor do Editor Pro: HyperFrames (HTML renderizado em vídeo).
 
-Monta um projeto HyperFrames em _EDITOR-PRO/hf/ a partir do roteiro.json e da transcrição da base:
-o vídeo base com som e a legenda contínua, um estilo do catálogo por trecho. Depois renderiza
-para .work/imagem*.mp4 e o mixar do ep.py põe SFX e trilha por cima, como no raea.
+Monta um projeto HyperFrames em _EDITOR-PRO/hf/ a partir do roteiro.json, do extras.js (peças sob medida)
+e da transcrição da base: imagem (base, clipes, B-roll, câmera), textos, peças, legenda, acabamento e fecho.
+Renderiza para _EDITOR-PRO/imagem*.mp4 e o mixar do ep.py põe SFX e trilha por cima.
 
   ep.py hf <pasta>                  monta (ou remonta) o projeto
   ep.py hf <pasta> --checar         monta e roda o check do HyperFrames
-  ep.py hf <pasta> --render [--previa]   monta, renderiza e mixa
+  ep.py render <pasta> [--previa]   monta, renderiza e mixa (também: ep.py hf <pasta> --render)
   ep.py hf estilos                  lista o catálogo
 
 Roteiro (roteiro.json), bloco novo:
@@ -274,13 +274,25 @@ def tema_js(rot, nomes):
     }
 
 
-def cena_peca(rot, k, p, fcss, nomes, carregar):
+def cena_peca(rot, k, p, fcss, nomes, carregar, extras=""):
     cid = f"peca{k + 1}"
     dur = max(1 / FPS, float(p["fim"]) - float(p["inicio"]))
     with open(os.path.join(HF, "pecas", "curvas.js"), encoding="utf-8") as f:
         lib = f.read()
     with open(os.path.join(HF, "pecas", "pecas.js"), encoding="utf-8") as f:
         lib += chr(10) + f.read()
+    if extras:
+        lib = extras + chr(10) + lib
+    props = p.get("props") or {}
+    # vídeo de uma peça (props.video, ou props.arquivo de vídeo): um <video> com tempo próprio dentro de um molde
+    # que a peça move (kit.video); o vídeo em si nunca é animado
+    vid = props.get("video") or (props.get("arquivo") if str(props.get("arquivo", "")).lower().endswith((".mp4", ".mov", ".webm")) else None)
+    molde = ""
+    if vid:
+        ms = f' data-media-start="{round(float(props.get("desde", 0)), 3)}"' if props.get("desde") else ""
+        molde = (f'<div id="{cid}-molde" style="position:absolute; left:0; top:0; width:100%; height:100%; overflow:hidden">'
+                 f'<video id="{cid}-video" class="clip" data-start="0" data-duration="{round(dur, 3)}"{ms} src="{vid}" muted playsinline '
+                 f'style="width:100%; height:100%; object-fit:cover"></video></div>')
     dados = (f"var TEMA = {json.dumps(tema_js(rot, nomes), ensure_ascii=False)};" + chr(10) +
              f"var CARREGAR = {json.dumps(carregar, ensure_ascii=False)};" + chr(10) +
              f"var PECA = {json.dumps({'id': cid, 'nome': p['nome'], 'props': p.get('props') or {}, 'dur': round(dur, 4)}, ensure_ascii=False)};")
@@ -291,7 +303,7 @@ def cena_peca(rot, k, p, fcss, nomes, carregar):
     #{cid}-palco {{ position: absolute; inset: 0; }}
   </style>
   <div id="root" data-composition-id="{cid}" data-width="{W}" data-height="{H}" data-duration="{round(dur, 3)}">
-    <div id="{cid}-palco" data-layout-allow-overflow></div>
+    <div id="{cid}-palco" data-layout-allow-overflow>{molde}</div>
   </div>
   <script>
 {dados}
@@ -470,8 +482,8 @@ def montar(pasta, ep):
     base = (rot.get("base") or {}).get("arquivo")
     if base and not os.path.exists(os.path.join(proj, "media", base)):
         raise SystemExit(f"base.arquivo não encontrado em media/: {base}")
-    if not base and not rot.get("clipes"):
-        raise SystemExit("o roteiro precisa de base.arquivo (talking head) ou clipes (montagem)")
+    if not base and not rot.get("clipes") and not rot.get("pecas"):
+        raise SystemExit("o roteiro precisa de base.arquivo (talking head), clipes (montagem) ou peças (motion)")
     ws = ep.palavras_da_base(pasta) if base else []
     if base and not ws and (rot.get("legenda") or rot.get("textos")):
         print("aviso: sem transcrição da base, vídeo sai sem legenda (ep.py transcrever <pasta> _EDITOR-PRO/edicao/media/" + base + ")")
@@ -559,6 +571,11 @@ def montar(pasta, ep):
         tcss, nomes, carregar = faces(rot, os.path.join(proj, "media"), os.path.join(hf, "assets", "fonts"))
     with open(os.path.join(HF, "pecas", "pecas.js"), encoding="utf-8") as f:
         conhecidas = set(re.findall(r"^    (\w+): function", f.read(), re.M))
+    extras = ""
+    if os.path.isfile(os.path.join(proj, "extras.js")):
+        with open(os.path.join(proj, "extras.js"), encoding="utf-8") as f:
+            extras = f.read()
+        conhecidas |= set(re.findall(r"^\s{0,4}(\w+): function", extras, re.M))
     feitas, puladas = 0, []
     for k, p in enumerate(pecas):
         if p.get("nome") not in conhecidas:
@@ -566,7 +583,11 @@ def montar(pasta, ep):
             continue
         if p.get("nome") == "Movimento" and (p.get("props") or {}).get("imagem"):
             p = dict(p, props=dict(p["props"], imagem=ligar(proj, hf, p["props"]["imagem"])))
-        cid, pdur, html_p = cena_peca(rot, k, p, tcss, nomes, carregar)
+        pr = p.get("props") or {}
+        for chave in ("video", "arquivo"):
+            if str(pr.get(chave, "")).lower().endswith((".mp4", ".mov", ".webm")):
+                p = dict(p, props=dict(pr, **{chave: ligar(proj, hf, pr[chave])}))
+        cid, pdur, html_p = cena_peca(rot, k, p, tcss, nomes, carregar, extras)
         with open(os.path.join(hf, "compositions", f"{cid}.html"), "w", encoding="utf-8") as f:
             f.write(html_p)
         hosts.append(f'      <div id="{cid}" class="peca" style="z-index:{40 if p["nome"] == "Fundo" else 41 + k}" data-composition-id="{cid}" '
@@ -574,7 +595,7 @@ def montar(pasta, ep):
                      f'data-track-index="{4 + k % 3}" data-track-kind="graphics" data-width="{W}" data-height="{H}"></div>  <!-- {p["nome"]} -->')
         feitas += 1
     if puladas:
-        print(f"aviso: peça(s) ainda sem versão HyperFrames, fora do vídeo: {', '.join(sorted(set(puladas)))}")
+        print(f"aviso: peça(s) sem versão HyperFrames (nem em extras.js), fora do vídeo: {', '.join(sorted(set(puladas)))}")
     if blocos:
         with open(os.path.join(hf, "compositions", "textos.html"), "w", encoding="utf-8") as f:
             f.write(cena_textos(rot, blocos, tcss, nomes, carregar))

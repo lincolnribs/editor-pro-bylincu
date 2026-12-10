@@ -1,7 +1,15 @@
 # Novidades
 
+## 0.4.0-beta — 10/12/2026
+- **Motor único: HyperFrames.** O raea saiu. O `ep.py render` monta o vídeo no HyperFrames a partir do mesmo `roteiro.json`: base com punch-in, clipes, B-roll, textos do roteiro (7 estilos, 6 entradas), as 13 peças (com Movimento), transições, grão, vinheta, deriva, fecho e legenda contínua do catálogo. Sem GPU, sem conta e sem telemetria.
+- **Peças sob medida em `extras.js`** (no lugar do `extras.tsx`), com o mesmo kit de curvas e tempos das peças padrão; vídeo dentro da peça pelo `props.video`.
+- **`ep.py checar`** agora roda o check do HyperFrames (contrato, área segura das redes, texto sobre o rosto, contraste) e mede o volume do vídeo.
+- **`ep.py instalar motor`** prepara o HyperFrames e o Chrome de render (antes: baixava o raea, ~335 MB).
+- A transição `luz` (light leak) saiu: vira corte, com aviso.
+- Projetos antigos do raea: o `roteiro.json` continua valendo; peças do `extras.tsx` precisam ser reescritas em `extras.js` (o Claude faz, pelo guia em `skills/montar/hyperframes.md`).
+
 ## 0.3.0-beta — 10/12/2026
-- **Motor HyperFrames (em teste, ganhando o lugar do raea):** além da legenda, já faz punch-in nos cortes, clipes, B-roll, os textos do roteiro (7 estilos, 6 entradas) e as 12 peças padrão. Faltam transições, acabamento, fecho e peças sob medida; o raea segue como padrão.
+- **Motor HyperFrames (em teste):** além da legenda, punch-in nos cortes, clipes, B-roll, os textos do roteiro (7 estilos, 6 entradas) e as 12 peças padrão.
 - **Navegador (Playwright):** o plugin traz o servidor do Playwright. No plano, o Claude abre perfil, site ou referência, tira prints e puxa cores e fontes para a identidade do cliente.
 - **Fontes:** pacote com 14 famílias (Poppins, DM Sans, Roboto, Roboto Condensed, Sora, Space Grotesk, Syne, Bebas Neue, Bangers, Playfair Display, Libre Caslon Condensed, além de Montserrat, Anton e Instrument Serif), com catálogo de quando usar cada uma. Use pelo nome no tema; funciona no raea e no HyperFrames.
 

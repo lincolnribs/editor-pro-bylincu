@@ -57,14 +57,13 @@ Tabela por cena: `c01`… · take e trecho (s) · duração · texto na tela (es
 | `corte` | Padrão: continuidade, troca de frase, ritmo rápido | Se cai no mesmo ângulo, vira jump cut; o punch-in alternado disfarça |
 | `flash` | Momentos fortes: gancho, virada, revelação, drop da música | Rápido e raro; várias seguidas cansam e podem incomodar quem é sensível a flash |
 | `blur` | Troca suave entre ideias ou cenas, clima calmo, esconder uma emenda | Não usar em ritmo rápido; conferir que nenhum texto atravessa o desfoque |
-| `luz` (light leak) | Emoção, memória, clima quente e sofisticado (Editorial, Conversa) | Clareia a imagem: confira o contraste do texto por cima |
 | `zoom` (zoom-in) | Aproximar um conceito, número ou produto; dar energia à troca | Acelera para dentro e assenta; não exagerar a `forca` a ponto de perder qualidade |
 | `obturador` | Corte seco com energia alta, cara de jornal (Manchete) | Fecha em preto: rápido, para não parecer buraco entre cenas |
 | `camera` (chicote) | Mudança de lugar, ideia ou ritmo; público jovem (Pulso) | Direção (`direcao`) coerente entre a saída e a entrada; curto (0,25–0,5 s) |
 
 - **Trilha** pela emoção: 2–3 opções (Pixabay Music, Mixkit). **SFX** só nas ações visíveis.
 - **Acabamento** faz parte da direção: grão, vinheta neutra, deriva da câmera, `Fundo` vivo nas telas de motion, destaque em serifa itálica (elegante) ou na condensada (força). Escolha o que serve ao caminho; não ligue tudo sempre.
-- Peça sob medida (`extras.tsx`) quando nenhum componente expressa a ideia: descreva o que ela faz.
+- Peça sob medida (`extras.js`) quando nenhum componente expressa a ideia: descreva o que ela faz.
 
 ## Componentes do template (pelo nome)
 - **Estilos de texto:** `linha` · `karaoke` · `palavra` · `hierarquia` · `marca-texto` · `caixa` · `lateral`. **Entradas:** `blur` · `pop` · `deslizar` · `onda` · `maquina` · `letras`. Tipos: `lettering` · `legenda` · `impacto`. Mais `tamanho`, `y`, `centro`, `caixaAlta`, `cor`.

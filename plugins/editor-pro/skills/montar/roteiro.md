@@ -1,6 +1,6 @@
 # roteiro.json (campos)
 
-Arquivo `_EDITOR-PRO/edicao/roteiro.json`. Tempos em **segundos** na linha do tempo final. Arquivos com caminho relativo a `media/`. Tipos completos em `src/tipos.ts`.
+Arquivo `_EDITOR-PRO/edicao/roteiro.json`. Tempos em **segundos** na linha do tempo final. Arquivos com caminho relativo a `media/`. Peças sob medida: `hyperframes.md`.
 
 **Textos não levam tempo:** escreva `texto`, `estilo`, `entrada`, `destaque`. O `ep.py render` (ou `ep.py tempos`) acha a frase na fala da base e preenche `inicio`, `tempos` e `fim`. Frase repetida: `"perto": <segundo>`.
 
@@ -15,7 +15,7 @@ Arquivo `_EDITOR-PRO/edicao/roteiro.json`. Tempos em **segundos** na linha do te
   "base": {"arquivo": "base.mp4", "trechos": [/* base.cortes.json */], "punchIn": true},
   "clipes": [{"arquivo": "reel/c01.mp4", "inicio": 0, "fim": 2.2, "entrada": "flash", "zoom": [1, 1.06], "mudo": true}],
   "broll": [{"arquivo": "midia/obra.mp4", "inicio": 5.2, "fim": 7.8, "desde": 1.0}],
-  "transicoes": [{"t": 5.2, "tipo": "luz"}, {"t": 9.0, "tipo": "camera", "direcao": "esquerda"}],
+  "transicoes": [{"t": 5.2, "tipo": "blur"}, {"t": 9.0, "tipo": "camera", "direcao": "esquerda"}],
   "textos": [{"texto": "Isso muda | tudo no seu negócio", "estilo": "hierarquia", "entrada": "blur", "destaque": ["tudo"]}],
   "pecas": [{"nome": "Contador", "inicio": 10.4, "fim": 13.6, "props": {"ate": 1200, "prefixo": "+", "y": 1100}}],
   "fecho": {"tipo": "logo", "inicio": 22.0, "logo": "marca/logo.png", "largura": 520},
@@ -31,7 +31,7 @@ Arquivo `_EDITOR-PRO/edicao/roteiro.json`. Tempos em **segundos** na linha do te
 - **clipes:** montagem sem fala; `entrada` vira transição no início do clipe. Sem buraco entre clipes.
 - **textos:** `estilo` (`linha` · `karaoke` · `palavra` · `hierarquia` · `marca-texto` · `caixa` · `lateral` + `lado`) e `entrada` vêm do plano, cena a cena: não preencha com padrão. `caixaAlta: true` quando o caminho pedir. `texto` com ` | ` para quebrar linha (sem viúva; em `palavra` cada ` | ` é um bloco que troca o anterior; em `hierarquia` o destaque fica gigante). `tempos` só se quiser forçar (o script preenche). `tipo`: `lettering` | `legenda` | `impacto`. `centro: true` centraliza na tela. `y` muda a faixa só daquele texto.
 - **acabamento:** só se a direção pediu. `grao` 0–0,12, `vinheta` 0–0,4 (neutra), `deriva` true. `tema.adiantar`: quadros que o texto entra antes da fala (padrão 3). `destaqueFonte` por texto: `serifa` | `impacto`.
-- **pecas:** `Fundo` {cor, brilho, grao} (tela de motion viva; primeiro da lista) · `Pilula` {texto, x, y, cor} · `Card` {titulo, texto, x, y, largura} · `Contador` {de, ate, prefixo, sufixo, y} · `Lista` {itens, tempos, x, y} · `Movimento` {texto|imagem|forma, de, passos:[{ate, dur, curva, espera}], atraso, rastro} (anima qualquer coisa com as curvas de velocidade: catálogo e modelos em `curvas.md`) · ou o nome de uma peça de `src/extras.tsx`. Início e fim em múltiplos de 4 quadros quando der (0,133 s).
+- **pecas:** `Fundo` {cor, brilho, grao} (tela de motion viva; primeiro da lista) · `Pilula` {texto, x, y, cor} · `Card` {titulo, texto, x, y, largura} · `Contador` {de, ate, prefixo, sufixo, y} · `Lista` {itens, tempos, x, y} · `Movimento` {texto|imagem|forma, de, passos:[{ate, dur, curva, espera}], atraso, rastro} (anima qualquer coisa com as curvas de velocidade: catálogo e modelos em `curvas.md`) · ou o nome de uma peça do `extras.js`. Início e fim em múltiplos de 4 quadros quando der (0,133 s).
   Argumento: `Comparacao` {esquerda:{titulo,texto}, direita:{titulo,texto}, certo, meio} · `Ranking` {itens, tempos, desc} · `Mito` {mito, verdade, riscaEm} · `Checklist` {itens, tempos, nao} · `Medidor` {valor, rotulo, sufixo, mostrarNumero} · `Etapas` {itens, tempos} · `Busca` {texto, vel}. `tempos`/`riscaEm` em quadros locais da peça; todas aceitam x, y.
 - **sfx:** só `t` (o momento da ação) e `arquivo`. O `ep.py mixar` mede o pico e o nível de cada som sozinho; `volume` 0.5 = padrão, 1 = +6 dB. SFX e trilha não passam pelo motor (mixados por FFmpeg depois da imagem).
 - **trilha:** volume medido (`ep.py medir trilha.mp3 --ganho <volume>` ≈ -24 LUFS sob voz a -14). Fade automático; sobe sozinha nos respiros da voz. Trocas de trilha, pausas de efeito e ajustes finos: formato completo na etapa `som`.

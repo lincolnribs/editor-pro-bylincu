@@ -20,14 +20,14 @@ Editor Pro: um comando para tudo o que é conta (tempo, volume, cor, render). Im
   ep.py voz <args do limpar_voz.py>           limpeza de voz + corte de silêncios (DeepFilterNet)
   ep.py doctor                                confere em segundos o que falta no computador
   ep.py exemplo [pasta] [--curvas]            vídeo de demonstração sem bruto (--curvas: as 17 curvas lado a lado)
-  ep.py instalar [motor|transcricao]          instala o motor raea (fixo, checksum) e a transcrição local
-  ep.py projeto <pasta> [--atualizar]         cria _EDITOR-PRO/edicao (projeto raea) a partir do template e liga a mídia
+  ep.py instalar [motor|transcricao]          prepara o motor HyperFrames (versão fixa, sem telemetria) e a transcrição local
+  ep.py projeto <pasta> [--atualizar]         cria _EDITOR-PRO/edicao (roteiro.json + media/) e liga a mídia
   ep.py tempos <pasta>                        acha cada texto do roteiro na fala e preenche inicio, tempos e fim
   ep.py mixar <pasta> [--final] [--stem]      voz + SFX + trilha só com FFmpeg (segundos); --stem também gera sfx-stem.wav
   ep.py marca <pasta>                         design.json do cliente (cores, fontes, zonas proibidas); cria o modelo se faltar
-  ep.py render <pasta> [--previa] [--forcar]  confere, renderiza a imagem no raea (GPU) e mixa o som: previa.mp4 | final.mp4
-  ep.py hf <pasta> [--checar | --render [--previa]]  motor HyperFrames (em teste): base + legenda do catálogo (ep.py hf estilos)
-  ep.py checar <pasta> [--final]              raea check: volume, congelado, área segura, leitura, legenda fora da palavra
+  ep.py render <pasta> [--previa] [--forcar]  confere, renderiza a imagem no HyperFrames e mixa o som: previa.mp4 | final.mp4
+  ep.py hf <pasta> [--checar]                 só monta (e checa) o projeto HyperFrames em _EDITOR-PRO/hf; ep.py hf estilos
+  ep.py checar <pasta> [--final]              check do HyperFrames (contrato, área segura, rosto, contraste) + volume do vídeo
   ep.py medir <arquivos> [--ini s --dur s] [--ganho 0.07]
   ep.py sfx [categoria] [--busca termo]       biblioteca de SFX (duração e tempo até o pico)
   ep.py sfx-indice <pasta>                    (manutenção) gera o indice.json de uma pasta de SFX
@@ -116,7 +116,7 @@ def cmd_onde(_):
     print(f"template: {TEMPLATE}")
     print(f"config: {CONFIG} ({'ok' if c else 'ainda não existe'})")
     print(f"clientes: {c.get('clientes', '(não definido)')}")
-    print(f"motor raea: {raea_exe() or 'falta: ep.py instalar motor'}")
+    print(f"motor: HyperFrames {HF_VERSAO} (npx, sem telemetria)")
     print(f"transcrição: {BASE} ({'instalada' if os.path.isdir(os.path.join(BASE, 'node_modules')) else 'falta: ep.py instalar transcricao'})")
 
 
@@ -611,43 +611,20 @@ def cmd_muletas(a):
     print("só candidatos: quem decide o corte é o plano (por frase). O Whisper costuma omitir 'ahn' e 'hum': na dúvida, ouça o trecho.")
 
 
-# ---------------- motor (raea) e transcrição ----------------
-RAEA_VERSAO = "0.1.11"  # fixa: só subir depois de testar o template na versão nova
-RAEA_SHA256 = {"windows-x86_64": "1ae7a26d092f0a49252a50875d841e547064bd5935092e01ed848039b01eea5c"}
+# ---------------- motor (HyperFrames) e transcrição ----------------
 PACOTE_TRANSCRICAO = {
     "name": "editor-pro-transcricao", "private": True, "type": "module",
     "dependencies": {"@remotion/install-whisper-cpp": "4.0.536", "@remotion/whisper-webgpu": "4.0.536", "@huggingface/transformers": "4.2.0"},
 }
 
 
-def raea_exe():
-    """Onde está o raea: config > ~/.raea > PATH."""
-    c = config().get("raea")
-    if c and os.path.exists(c):
-        return c
-    exe = os.path.join(os.path.expanduser("~"), ".raea", "bin", "raea.exe" if os.name == "nt" else "raea")
-    if os.path.exists(exe):
-        return exe
-    return shutil.which("raea")
+def hf_mod():
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import hf
+    return hf
 
 
-def precisa_raea():
-    exe = raea_exe()
-    if not exe:
-        raise SystemExit("O motor raea não está instalado. Rode: ep.py instalar motor (uma vez, ~335 MB)")
-    return exe
-
-
-def raea(args, cwd, log, timeout=None):
-    """Roda o raea com o log em arquivo (nunca no chat). Devolve (código, linhas úteis do log)."""
-    env = dict(os.environ, RAEA_OFFLINE="1", NO_COLOR="1")
-    os.makedirs(os.path.dirname(log), exist_ok=True)
-    with open(log, "w", encoding="utf-8", errors="replace") as f:
-        r = subprocess.run([precisa_raea()] + args, cwd=cwd, stdout=f, stderr=subprocess.STDOUT, env=env, timeout=timeout)
-    with open(log, encoding="utf-8", errors="replace") as f:
-        ruido = ("OpenH264", "Vello bump", "symphonia", "the rule ", "[WARN")
-        linhas = [l.rstrip() for l in f if l.strip() and not any(x in l for x in ruido)]
-    return r.returncode, linhas
+HF_VERSAO = "0.10.30"  # o mesmo de hf.VERSAO
 
 
 def precisa_transcricao():
@@ -701,38 +678,17 @@ def instalar_transcricao():
 
 
 def instalar_motor():
-    """Baixa o raea fixo (RAEA_VERSAO) do GitHub, confere o SHA-256 e extrai em ~/.raea (sem script e sem skill automática)."""
-    import hashlib, urllib.request, zipfile, tempfile
-    if os.name != "nt":
-        raise SystemExit("Fora do Windows, instale pelo site oficial: curl -fsSL https://raea.io/install | RAEA_NO_SKILLS=1 sh")
-    alvo = os.path.join(os.path.expanduser("~"), ".raea")
-    if os.path.exists(os.path.join(alvo, "bin", "raea.exe")):
-        r = run([os.path.join(alvo, "bin", "raea.exe"), "--version"])
-        print(f"já instalado: raea {r.stdout.strip()} em {alvo}")
-        return
-    nome = f"raea-{RAEA_VERSAO}-windows-x86_64.zip"
-    url = f"https://github.com/shinyobjectz/raea/releases/download/v{RAEA_VERSAO}/{nome}"
-    tmp = tempfile.mkdtemp(prefix="raea-")
-    zipp = os.path.join(tmp, nome)
-    print(f"baixando {nome} (~335 MB)...", flush=True)
-    for tentativa in range(4):
-        try:
-            urllib.request.urlretrieve(url, zipp)
-            break
-        except Exception as e:
-            if tentativa == 3:
-                raise SystemExit(f"download falhou: {e}")
-    h = hashlib.sha256()
-    with open(zipp, "rb") as f:
-        for bloco in iter(lambda: f.read(1 << 20), b""):
-            h.update(bloco)
-    if h.hexdigest() != RAEA_SHA256["windows-x86_64"]:
-        raise SystemExit("o arquivo baixado não confere (SHA-256 diferente): nada foi instalado")
-    with zipfile.ZipFile(zipp) as z:
-        z.extractall(tmp)
-    shutil.move(os.path.join(tmp, "raea"), alvo)
-    shutil.rmtree(tmp, ignore_errors=True)
-    print(f"ok: raea {RAEA_VERSAO} em {alvo} (checksum conferido)")
+    """HyperFrames na versão fixa pelo npx (cache do npm) e o Chrome que ele usa para renderizar. Telemetria desligada."""
+    if not shutil.which("npx"):
+        raise SystemExit("Falta o Node.js: winget install OpenJS.NodeJS.LTS")
+    hf = hf_mod()
+    r = hf.npx(["--version"], PLUGIN)
+    if r.returncode != 0:
+        raise SystemExit("não consegui baixar o HyperFrames pelo npx: " + (r.stderr or r.stdout)[-600:])
+    r = hf.npx(["browser", "ensure"], PLUGIN)
+    if r.returncode != 0:
+        raise SystemExit("não consegui preparar o Chrome do HyperFrames: " + (r.stderr or r.stdout)[-600:])
+    print(f"ok: HyperFrames {hf.VERSAO} e o Chrome de render prontos (telemetria desligada)")
 
 
 def cmd_instalar(a):
@@ -746,8 +702,10 @@ def cmd_instalar(a):
 def cmd_doctor(_):
     """Confere em segundos o que o Editor Pro precisa. Uma linha por item."""
     import platform
-    exe = raea_exe()
-    rv = run([exe, "--version"]).stdout.strip() if exe else ""
+    hfv = ""
+    if shutil.which("npx"):
+        r = hf_mod().npx(["browser", "path"], PLUGIN)
+        hfv = HF_VERSAO if r.returncode == 0 and r.stdout.strip() else ""
     node = run(["node", "--version"]).stdout.strip() if shutil.which("node") else ""
     sys.path.insert(0, os.path.join(PLUGIN, "scripts"))
     try:
@@ -762,7 +720,7 @@ def cmd_doctor(_):
         (sys.version_info >= (3, 10), f"Python {sys.version.split()[0]}"),
         (bool(node), f"Node.js {node or '(falta: winget install OpenJS.NodeJS.LTS)'}"),
         (bool(shutil.which('ffmpeg')), "ffmpeg" + ("" if shutil.which("ffmpeg") else " (falta: winget install Gyan.FFmpeg)")),
-        (bool(rv), f"motor raea {rv or '(falta: ep.py instalar motor)'}"),
+        (bool(hfv), f"motor HyperFrames {hfv or '(falta: ep.py instalar motor)'}"),
         (transc, "transcrição Whisper local" + ("" if transc else " (falta: ep.py instalar transcricao)")),
         (True, "limpeza de voz: " + ("DeepFilterNet" if df else "FFmpeg (DeepFilterNet não achado: funciona, qualidade um pouco menor)")),
         (livre > 5, f"disco livre: {livre:.0f} GB"),
@@ -777,26 +735,21 @@ def projeto(pasta):
 
 
 def cmd_projeto(a):
-    """Cria _EDITOR-PRO/edicao/ (projeto raea) a partir do template e liga a mídia em media/midia/ (hardlink, sem gastar disco)."""
+    """Cria _EDITOR-PRO/edicao/ (roteiro.json + media/ com as fontes) e liga a mídia em media/midia/ (hardlink, sem gastar disco).
+    O projeto HyperFrames (_EDITOR-PRO/hf) é gerado a partir dele a cada render."""
     pasta = a[0]
     dest = projeto(pasta)
-    novo = not os.path.isdir(os.path.join(dest, "src"))
+    novo = not os.path.exists(os.path.join(dest, "roteiro.json"))
+    os.makedirs(os.path.join(dest, "media"), exist_ok=True)
     if novo:
-        shutil.copytree(TEMPLATE, dest, ignore=shutil.ignore_patterns(".work", "exemplo"))
-    elif "--atualizar" in a:
-        for raiz, _, fs in os.walk(os.path.join(TEMPLATE, "src")):
-            for f in fs:
-                if f == "extras.tsx":
-                    continue
-                rel = os.path.relpath(os.path.join(raiz, f), TEMPLATE)
-                os.makedirs(os.path.dirname(os.path.join(dest, rel)), exist_ok=True)
-                shutil.copy2(os.path.join(TEMPLATE, rel), os.path.join(dest, rel))
-        fdest = os.path.join(dest, "media", "fontes")
-        os.makedirs(fdest, exist_ok=True)
-        for f in os.listdir(os.path.join(TEMPLATE, "media", "fontes")):
-            if not os.path.exists(os.path.join(fdest, f)) or f == "catalogo.json":
-                shutil.copy2(os.path.join(TEMPLATE, "media", "fontes", f), os.path.join(fdest, f))
-        print("componentes e fontes atualizados (extras.tsx e roteiro.json mantidos)")
+        shutil.copy2(os.path.join(TEMPLATE, "roteiro.json"), os.path.join(dest, "roteiro.json"))
+    fdest = os.path.join(dest, "media", "fontes")
+    os.makedirs(fdest, exist_ok=True)
+    for f in os.listdir(os.path.join(TEMPLATE, "media", "fontes")):
+        if not os.path.exists(os.path.join(fdest, f)) or f == "catalogo.json":
+            shutil.copy2(os.path.join(TEMPLATE, "media", "fontes", f), os.path.join(fdest, f))
+    if "--atualizar" in a:
+        print("fontes atualizadas (roteiro.json e extras.js mantidos)")
     midia, pub = trabalho(pasta, "midia"), os.path.join(dest, "media", "midia")
     n = 0
     if os.path.isdir(midia):
@@ -841,21 +794,7 @@ def cmd_render(a):
         for p in prob[:8]:
             print("  ✗", p)
         sys.exit(1)
-    imagem = trabalho(pasta, "imagem-previa.mp4" if previa else "imagem.mp4")  # cache da imagem: o som muda sem re-renderizar
-    args = ["render", "edit.tsx", "-o", imagem, "--manifest", os.path.join(proj, ".work", "render.json")]
-    args += ["--scale", "0.5", "--quality", "draft"] if previa else ["--quality", "high"]
-    t0 = time.time()
-    cod, linhas = raea(args, proj, os.path.join(proj, ".work", "render.log"))
-    seg = time.time() - t0
-    if cod != 0 or not os.path.exists(imagem):
-        print(f"ERRO no render ({seg:.0f}s). Últimas linhas (log em .work/render.log):")
-        print("\n".join(linhas[-10:]))
-        sys.exit(1)
-    avisos = [l for l in linhas if l.lstrip().startswith(("warn", "error", "NOTE", "REFUSED"))]
-    print(f"imagem: {os.path.basename(imagem)} em {seg:.0f}s")
-    for l in avisos[:6]:
-        print("  " + l.strip()[:200])
-    mixar(pasta, final=not previa)
+    hf_mod().render(pasta, sys.modules[__name__], previa=previa)  # imagem no HyperFrames + mixagem (FFmpeg)
 
 
 def _alvo_sfx_lufs():
@@ -1078,39 +1017,24 @@ def cmd_marca(a):
 
 
 def cmd_checar(a):
-    """raea check no vídeo pronto: volume, pico, trilha sob a voz, congelado, flash, área segura, leitura, legenda fora da palavra."""
+    """Check do HyperFrames no projeto (contrato, área segura, texto no rosto, contraste) e volume do vídeo pronto."""
     pasta = a[0]
-    proj = projeto(pasta)
+    hf = hf_mod()
+    cod = hf.checar(hf.montar(pasta, sys.modules[__name__]))
     video = trabalho(pasta, "final.mp4" if "--final" in a else "previa.mp4")
-    if not os.path.exists(video):
-        raise SystemExit(f"sem vídeo: {video}")
-    args = ["check", video, "--platform", config().get("plataforma", "instagram"), "-o", os.path.join(proj, ".work", "check.json")]
-    man = os.path.join(proj, ".work", "render.json")
-    if os.path.exists(man):
-        args += ["--manifest", man]
-    pal = os.path.join(proj, "words.json")
-    if os.path.exists(pal):
-        args += ["--words", pal]
-    cod, linhas = raea(args, proj, os.path.join(proj, ".work", "check.log"))
-    ruins = [l for l in linhas if l.lstrip().startswith(("error", "warn"))]
-    # Karaokê mostra a frase apagada antes de cada palavra acender: "cue" adiantado nessas palavras é o estilo, não erro.
-    rot = ler_json(os.path.join(proj, "roteiro.json"), {}) or {}
-    karaoke = {_norm(p) for t in rot.get("textos") or [] if t.get("estilo") == "karaoke" for p in t["texto"].replace("|", " ").split()}
-    esperados = [l for l in ruins if " cue " in f" {l} " and any(f"“{w}”" in l or _norm(re.sub(r'.*?“([^”]+)”.*', r'\1', l)) == w for w in karaoke)]
-    ruins = [l for l in ruins if l not in esperados]
-    if esperados:
-        print(f"  ({len(esperados)} aviso(s) de legenda adiantada no karaokê: esperado, a frase aparece apagada antes)")
-    fim = next((l for l in reversed(linhas) if l.startswith("raea check:")), "")
-    if esperados and not ruins:
-        fim = "raea check: ok (o único aviso era o karaokê)"
-    print(fim or f"raea check terminou com código {cod}")
-    for l in ruins[:10]:
-        print("  " + l.strip()[:220])
-    if not ruins:
-        print("  tudo ok nos itens medidos")
+    if os.path.exists(video):
+        r = run(["ffmpeg", "-hide_banner", "-nostats", "-i", video, "-af", "ebur128=peak=true", "-f", "null", "-"])
+        resumo = r.stderr[r.stderr.rfind("Summary:"):]
+        i = re.search(r"I:\s*(-?[\d.]+) LUFS", resumo)
+        pk = re.search(r"Peak:\s*(-?[\d.]+) dBFS", resumo)
+        if i:
+            lufs, pico = float(i.group(1)), float(pk.group(1)) if pk else None
+            ok = -15.5 <= lufs <= -12.5 and (pico is None or pico <= -1.0)
+            print(f"volume de {os.path.basename(video)}: {lufs:.1f} LUFS, pico {pico if pico is not None else '?'} dBTP "
+                  f"({'ok' if ok else 'fora do alvo: -14 LUFS e pico até -1 dBTP'})")
+    sys.exit(cod)
 
 
-# ---------------- tempos das legendas (o Claude não escreve tempos) ----------------
 def _norm(p):
     import unicodedata
     p = unicodedata.normalize("NFD", p.lower())
@@ -1128,7 +1052,7 @@ def palavras_da_base(pasta):
 def preencher_tempos(pasta):
     """Para cada texto sem `tempos`: acha a frase na transcrição da base (a partir de `perto`, se dado, ou da frase anterior)
     e preenche inicio, tempos de cada palavra e fim (segura ~1 s depois da última palavra, sem passar do próximo texto).
-    Também grava words.json no projeto para o raea check medir legenda fora da palavra."""
+    Também grava words.json (palavras com tempo) no projeto."""
     proj = projeto(pasta)
     arq = os.path.join(proj, "roteiro.json")
     rot = ler_json(arq)
@@ -1523,10 +1447,8 @@ def conferir(pasta):
 
 
 def cmd_hf(a):
-    """Motor HyperFrames (em teste): ep.py hf <pasta> [--checar | --render [--previa]] | ep.py hf estilos."""
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import hf
-    hf.cmd(a, sys.modules[__name__])
+    """Projeto HyperFrames: ep.py hf <pasta> [--checar] | ep.py hf estilos. O render é o ep.py render."""
+    hf_mod().cmd(a, sys.modules[__name__])
 
 
 CMDS = {

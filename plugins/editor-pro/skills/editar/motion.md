@@ -1,6 +1,6 @@
 # Motion: o que a gente não vê, mas sente
 
-Medido em 2.390 movimentos de projetos profissionais (1080x1920, 30 fps). Já está nas constantes do template (`src/motion.ts`); use-as em toda peça sob medida.
+Medido em 2.390 movimentos de projetos profissionais (1080x1920, 30 fps). Já está nas constantes do motor (`U`, `EASE`, `SOFT`, `SAIDA`, `CHEGADA`, `POP`, `POP_LEVE`, `FORMA` no kit do `extras.js`); use-as em toda peça sob medida.
 
 ## Relógio
 - **U = 8 quadros (0,27 s)** é a unidade. Todo tempo é `U`, `U*2`, `U*3` ou `U/2`. Nada de duração solta.

@@ -1,5 +1,6 @@
 // Peças do Editor Pro no HyperFrames (porta de Pecas.tsx e Pecas2.tsx do raea).
-// Pilula · Card · Contador · Lista · Fundo · Comparacao · Ranking · Mito · Checklist · Medidor · Etapas · Busca
+// Pilula · Card · Contador · Lista · Fundo · Comparacao · Ranking · Mito · Checklist · Medidor · Etapas · Busca · Movimento
+// + peças sob medida do cliente (edicao/extras.js, ver skills/montar/hyperframes.md)
 // Cada peça é uma cena: PECA = {nome, props, dur}, TEMA = cores e fontes do cliente. Tempos em segundos locais;
 // `tempos`/`riscaEm` das props vêm em quadros locais, como no raea.
 // Passam do ponto e assentam, fade na entrada e na saída, saem acelerando. Sem "respiração" parada (sinal de IA).
@@ -23,7 +24,7 @@
       return curva(t, y1, y2);
     };
   }
-  var EASE = bezier(0.65, 0, 0.35, 1), SOFT = bezier(0.4, 0, 0.6, 1), SAIDA = bezier(0.55, 0, 1, 0.45);
+  var EASE = bezier(0.65, 0, 0.35, 1), SOFT = bezier(0.4, 0, 0.6, 1), SAIDA = bezier(0.55, 0, 1, 0.45), CHEGADA = bezier(0.16, 1, 0.3, 1);
   var POP = [0, 1.25, 0.9, 1.05, 1], POP_LEVE = [0.6, 1.05, 0.99, 1], FORMA = [0.02, 1.03, 0.985, 1];
   var T = TEMA, P = PECA.props || {}, DUR = PECA.dur;
   var tl = gsap.timeline({ paused: true });
@@ -302,6 +303,13 @@
       tl.fromTo(relogio, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: mostra, immediateRender: false }, 0);
     },
   };
+  // peças sob medida do cliente: edicao/extras.js define EP_EXTRAS = { Nome: function (kit) {...} }
+  if (typeof EP_EXTRAS !== "undefined") {
+    var kit = { tl: tl, root: root, el: el, fade: fade, desfoca: desfoca, entra: entra, corrente: corrente, lugar: lugar, grao: grao,
+      bezier: bezier, EASE: EASE, SOFT: SOFT, SAIDA: SAIDA, CHEGADA: CHEGADA, POP: POP, POP_LEVE: POP_LEVE, FORMA: FORMA,
+      U: U, F: F, T: T, P: P, DUR: DUR, q: q, video: document.getElementById(PECA.id + "-molde") };
+    Object.keys(EP_EXTRAS).forEach(function (n) { PECAS[n] = function () { EP_EXTRAS[n](kit); }; });
+  }
   if (!PECAS[PECA.nome]) throw new Error("Peça desconhecida no roteiro: " + PECA.nome);
   Promise.all((CARREGAR || []).map(function (f) { return document.fonts.load(f).catch(function () {}); })).then(function () {
     PECAS[PECA.nome]();

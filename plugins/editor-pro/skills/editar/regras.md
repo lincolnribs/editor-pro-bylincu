@@ -3,7 +3,7 @@
 Lidas uma vez por sessão por todas as etapas. Depois delas, leia `~/.editor-pro/regras-locais.md` se existir (regras do usuário; valem por cima destas).
 
 ## 0. Onde fica cada coisa
-- **Plugin** (`EP` = pasta dois níveis acima desta skill): `scripts/ep.py` (todos os comandos), `template/` (projeto do motor raea), `sfx/` (biblioteca), `skills/editar/` (estas regras, `motion.md`, `complementos.md`, `formatos/`).
+- **Plugin** (`EP` = pasta dois níveis acima desta skill): `scripts/ep.py` (todos os comandos), `hyperframes/` (motor: legendas, textos, peças, câmera), `template/` (roteiro vazio, fontes e exemplos), `sfx/` (biblioteca), `skills/editar/` (estas regras, `motion.md`, `complementos.md`, `formatos/`).
 - **Config local** `~/.editor-pro/config.json` (`ep.py config`): `clientes` = pasta com uma subpasta por cliente. Nada de cliente vai para o plugin.
 - **Cliente:** `<clientes>/<Cliente>/` com `design.json` (identidade: cores, fontes, tamanhos, zonas proibidas, logo; o `ep.py projeto` aplica sozinho, zero token; `ep.py marca <pasta>` cria o modelo), `perfil-edicao.md` (gosto: ritmo, trilha, estilo), kit (`kit-codigo/`, logo, fontes) e `Finalizados/`. Identidade de um cliente nunca vai para outro.
 - **Vídeo:** `<clientes>/<Cliente>/videos/AAAA-MM-DD_tema/` com `_EDITOR-PRO/` dentro (tudo o que a IA gera; projetos antigos em `_CLAUDE/` continuam funcionando). Brutos ficam onde estão: só se aponta para eles. Sem pasta de clientes: `_EDITOR-PRO/` ao lado dos brutos.
@@ -28,7 +28,7 @@ Lidas uma vez por sessão por todas as etapas. Depois delas, leia `~/.editor-pro
 - Imagens: no máximo uma folha por take e uma da prévia. Quadro isolado só com dúvida real.
 - Render e tarefas longas em segundo plano.
 - Modelo sugerido: Sonnet em preparar, som e entregar; Opus em plano e montar.
-- Motor: raea (`~/.raea`), na GPU. O `ep.py` chama o raea e devolve poucas linhas; o log fica em `.work/`. Peça sob medida difícil: o manual do raea está em `~/.raea/share/raea/docs` (ler só a página que precisa).
+- Motor: HyperFrames (HTML renderizado em vídeo, versão fixa pelo npx, telemetria desligada). O `ep.py` gera `_EDITOR-PRO/hf/` a partir do `roteiro.json` a cada render e devolve poucas linhas; os logs ficam em `_EDITOR-PRO/hf/`. Nunca ligue conta HeyGen nem use recurso pago do HyperFrames sem a pessoa pedir. Peça sob medida: `../montar/hyperframes.md`.
 - **Subagente:** inspeção de imagens, limpeza de voz, render e testes de comando vão para um subagente quando a ferramenta tiver (volta só um resumo de 3–5 linhas + caminhos). Sem subagente, rode direto e nunca cole log longo no chat.
 
 ## 4. Gosto separado do ofício
