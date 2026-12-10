@@ -31,6 +31,8 @@ Para testar sem vídeo nenhum, peça ao Claude: **"roda o exemplo do Editor Pro"
 https://github.com/lincolnribs/editor-pro-bylincu
 ```
 
+**Já tem o Editor Pro?** Para atualizar, mande o mesmo link e escreva **atualiza isso**.
+
 Não precisa de conta, login nem chave.
 
 ## 🎬 Como funciona
@@ -99,9 +101,9 @@ Sim. Tudo no pacote é grátis para uso comercial, complementos e efeitos sonoro
 <details>
 <summary><b>Como atualizo?</b></summary>
 
-No Windows, o jeito mais fácil: baixe o [atualizar-editor-pro.bat](https://github.com/lincolnribs/editor-pro-bylincu/raw/main/atualizar-editor-pro.bat), dê dois cliques e reinicie o Claude.
+Mande o link deste repositório para o Claude (ou o Antigravity) e escreva **atualiza isso**. Ele vê que você já tem, atualiza e pede para reiniciar.
 
-Ou cole no Claude: **"atualiza o Editor Pro"**. Ele segue o passo "Para atualizar" das instruções no fim desta página.
+No Windows também dá com dois cliques: [atualizar-editor-pro.bat](https://github.com/lincolnribs/editor-pro-bylincu/raw/main/atualizar-editor-pro.bat).
 
 Ou rode no terminal:
 ```
@@ -124,16 +126,26 @@ No terminal, troque `/plugin` por `claude plugin`. O segundo é opcional. Para c
 </details>
 
 <details>
-<summary><b>Instruções para o Claude (instalação automática)</b></summary>
+<summary><b>Instruções para o Claude (instalar ou atualizar)</b></summary>
 
-Se o usuário te mandou este link pedindo para instalar, explique cada passo em uma linha e peça permissão antes de baixar ou instalar programas.
+Se o usuário te mandou este link pedindo para instalar ou atualizar, explique cada passo em uma linha e peça permissão antes de baixar ou instalar programas.
+
+**Primeiro, veja se já está instalado:** `claude plugin list` (ou procure `editor-pro@bylincu` em `~/.claude/plugins/installed_plugins.json`). No Antigravity, veja se existe `~/.editor-pro/plugin`.
+
+Sem `claude` no PATH (app do Claude no Windows): use o `claude.exe` da versão mais nova em `%LOCALAPPDATA%\Claude-Data\*\claude-code\<versão>\*\claude.exe`, ou rode o `atualizar-editor-pro.bat` deste repositório, que já faz essa busca.
+
+**Já instalado → atualize** (mesmo que ele tenha escrito "instala"):
+1. Se o marketplace `bylincu` aponta para uma pasta do computador (`"source": "directory"` em `~/.claude/plugins/known_marketplaces.json`), rode antes `git -C <essa pasta> pull --ff-only`.
+2. `claude plugin marketplace update bylincu`, `claude plugin update editor-pro@bylincu` e, se ele tiver os complementos, `claude plugin update editor-pro-motion@bylincu`.
+3. Diga a versão nova (o que mudou está no `CHANGELOG.md`) e peça para reiniciar o Claude. Não reinstale do zero nem mexa nas pastas de clientes.
+4. No Antigravity: `git -C ~/.editor-pro/plugin pull` e copie as skills de novo, como na instalação.
+
+**Não instalado → instale:**
 
 1. Rode no terminal: `claude plugin marketplace add lincolnribs/editor-pro-bylincu` e `claude plugin install editor-pro@bylincu`. Pergunte se ele quer também os complementos (`claude plugin install editor-pro-motion@bylincu`).
 2. Sem o comando `claude`: peça ao usuário para digitar no chat os mesmos comandos com `/plugin` no lugar de `claude plugin`.
 3. Confira Node.js, Python, ffmpeg e DeepFilterNet. Instale só o que faltar, com permissão (no Windows, prefira `winget`).
 4. Peça para reiniciar o Claude Code e depois mandar o vídeo com **edita esse vídeo**.
-
-**Para atualizar** (o usuário pediu "atualiza o Editor Pro"): rode `claude plugin marketplace update bylincu`, depois `claude plugin update editor-pro@bylincu` e, se ele tiver os complementos, `claude plugin update editor-pro-motion@bylincu`. Diga a versão nova e peça para reiniciar o Claude.
 
 **No Google Antigravity** (sem o comando `claude`): clone o repositório em `~/.editor-pro/plugin` (`git clone https://github.com/lincolnribs/editor-pro-bylincu ~/.editor-pro/plugin`). Copie juntas todas as pastas de `~/.editor-pro/plugin/plugins/editor-pro/skills/` para a pasta de skills globais do Antigravity (confira o caminho na documentação de skills do Antigravity) e, no `editar/SKILL.md` copiado, troque a definição de `EP` ("dois níveis acima desta skill") pelo caminho absoluto `~/.editor-pro/plugin/plugins/editor-pro`. Confira Node.js, Python e ffmpeg como no passo 3. Para atualizar: `git -C ~/.editor-pro/plugin pull` e copie as skills de novo.
 </details>
