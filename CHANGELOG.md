@@ -1,6 +1,7 @@
 # Novidades
 
 ## Não lançado
+- **Navegador (Playwright):** o plugin traz o servidor do Playwright. No plano, o Claude abre perfil, site ou referência, tira prints e puxa cores e fontes para a identidade do cliente.
 - **Fontes:** pacote com 14 famílias (Poppins, DM Sans, Roboto, Roboto Condensed, Sora, Space Grotesk, Syne, Bebas Neue, Bangers, Playfair Display, Libre Caslon Condensed, além de Montserrat, Anton e Instrument Serif), com catálogo de quando usar cada uma. Use pelo nome no tema; funciona no raea e no HyperFrames.
 
 ## 0.2.2-beta — 10/12/2026

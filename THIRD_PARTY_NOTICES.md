@@ -40,6 +40,8 @@ O comando `ep.py muletas` é código original deste plugin.
 - [HyperFrames](https://github.com/heygen-com/hyperframes) (motor de renderização em teste, chamado por `npx hyperframes@0.10.30`, telemetria desligada) — Apache-2.0. Os estilos de legenda em `plugins/editor-pro/hyperframes/estilos/` são adaptados dos componentes `caption-pill-karaoke`, `caption-highlight`, `caption-weight-shift` e `per-word-rise` do registro do HyperFrames (Apache-2.0).
 - [GSAP 3.15](https://gsap.com) (cópia em `plugins/editor-pro/hyperframes/assets/js/gsap.min.js`) — licença padrão gratuita da GreenSock (https://gsap.com/standard-license): uso livre, inclusive comercial, desde que o produto final não seja vendido por assinatura para quem usa.
 
+- [Playwright MCP](https://github.com/microsoft/playwright-mcp) (navegador do plugin, chamado por `npx @playwright/mcp`) — Apache-2.0.
+
 ## Fontes incluídas no template (`plugins/editor-pro/template/media/fontes/`)
 
 Montserrat, Anton, Instrument Serif, Poppins, DM Sans, Roboto, Roboto Condensed, Sora, Space Grotesk, Syne, Bebas Neue, Bangers, Playfair Display e Libre Caslon Condensed (Google Fonts), sob a SIL Open Font License 1.1 (licenças `OFL-*.txt` ao lado de cada arquivo).

@@ -18,6 +18,13 @@ Não existe estilo padrão. Todo texto, transição e peça tem um **porquê** l
 ## Sem identidade do cliente
 Sem `design.json`: `ep.py marca <pasta>` cria o modelo; pergunte em UMA mensagem cores (ou logo), fontes e áreas onde não pode ter texto (logo, bordado) e preencha. Sem `perfil-edicao.md`: monte a ficha com `../editar/perfil-modelo.md` (de preferência a partir de 1–2 referências) e grave só com o "sim". Com ficha, siga-a: não reinvente o estilo a cada vídeo.
 
+## Navegador (Playwright)
+O plugin traz um navegador (ferramentas do Playwright: `browser_navigate`, `browser_take_screenshot`, `browser_resize`...). Use para:
+- **Identidade do cliente:** abrir o perfil ou o site dele, tirar print do feed, dos destaques e do logo, e tirar cores e fontes para o `design.json` (confirme com o usuário antes de gravar).
+- **Referências:** abrir o link de vídeo ou perfil que o usuário mandou e tirar prints dos quadros-chave para a ficha (`perfil-edicao.md`) ou para os 3 caminhos.
+- **Print do produto ou da página** que vai aparecer no vídeo: salve em `media/broll/` com o nome do que é, em 1080 de largura (`browser_resize` 1080x1920 para tela de celular).
+Só páginas públicas ou as que o usuário pediu; nunca faça login nem digite senha por ele. Print de terceiros só como referência, nunca no vídeo sem permissão.
+
 ## 1. Entender (antes de qualquer escolha)
 - Leia a transcrição inteira. Escreva para você: **o que o espectador tem que sentir ou entender no fim?** Qual é a frase-chave? Onde está a virada? Há número, lista, contraste, pergunta, emoção?
 - **Decupagem (com fala):** ler e decidir por frase. Take: o último completo costuma ser o melhor; se tropeçou e um anterior está limpo, o anterior. **Critério de escolha (Murch):** emoção > história > ritmo. Se a regra do último take completo conflitar com um take de emoção mais genuína (olhar, pausa, riso), a emoção decide. Use as notas do preparar (`gancho_potencial`, `reacao`, `nota`). Nunca cortar no meio da frase; nome da marca nunca cortado. Na dúvida, não corta e marca. `takes.txt`: `"<caminho em _EDITOR-PRO/midia>" inicio fim`.
