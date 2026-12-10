@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/readme/selos.png" alt="Beta · Plugin do Claude Code · Motor raea na GPU · Em português · Ferramentas grátis" width="100%">
+  <img src="assets/readme/selos.png" alt="Beta · Claude Code e Antigravity · Render na sua GPU · Em português · Ferramentas grátis" width="100%">
 </p>
 
 ---
@@ -15,7 +15,7 @@ https://github.com/user-attachments/assets/...
 
 ## ✅ O que você precisa ter
 
-- **Claude Code** (qualquer plano pago do Claude).
+- **Claude Code** (qualquer plano pago do Claude) ou **Google Antigravity** (em teste, veja abaixo).
 - **Computador** Windows, macOS ou Linux, com placa de vídeo que tenha DirectX 12 ou Vulkan (quase todas de 2016 para cá) e uns 5 GB livres.
 - **Node.js 18+, Python 3.10+ e ffmpeg.** Não sabe se tem? Na primeira vez o Editor Pro confere sozinho (`ep.py doctor`), diz o que falta e instala com a sua permissão.
 
@@ -24,7 +24,7 @@ Para testar sem vídeo nenhum, peça ao Claude: **"roda o exemplo do Editor Pro"
 ## ⚡ Instale em 1 passo
 
 <p align="center">
-  <img src="assets/readme/instalar.png" alt="1 Copie o link deste repositório. 2 Cole no Claude e escreva instala isso. 3 Reinicie e mande o vídeo: edita esse vídeo." width="100%">
+  <img src="assets/readme/instalar.png" alt="1 Copie o link deste repositório. 2 Cole no Claude ou no Antigravity e escreva instala isso. 3 Reinicie e mande o vídeo: edita esse vídeo." width="100%">
 </p>
 
 ```
@@ -80,6 +80,17 @@ Sim. Foi feito e testado no Windows, e também roda em macOS e Linux.
 </details>
 
 <details>
+<summary><b>Funciona no Antigravity?</b></summary>
+
+Em teste: ainda não fechamos um vídeo inteiro lá. O Antigravity usa o mesmo formato de skill do Claude Code (`SKILL.md`), então as etapas (`editar`, `preparar`, `plano`, `montar`, `som`, `entregar`) e o `ep.py` funcionam igual. Duas coisas do Claude Code não existem lá:
+
+- **Ativação automática:** o Editor Pro não abre sozinho quando você manda um vídeo. Peça direto: **"usa a skill editar"**.
+- **Agente conferente:** a conferência da prévia roda na própria conversa (gasta um pouco mais).
+
+Para instalar, cole o link deste repositório no agente do Antigravity e escreva **instala isso**. Ele segue as instruções do fim desta página.
+</details>
+
+<details>
 <summary><b>Posso usar em vídeos de clientes?</b></summary>
 
 Sim. Tudo no pacote é grátis para uso comercial, complementos e efeitos sonoros incluídos. O motor raea também é grátis, inclusive para agências (licença FSL: só não pode virar um produto concorrente do raea).
@@ -111,6 +122,8 @@ Se o usuário te mandou este link pedindo para instalar, explique cada passo em 
 2. Sem o comando `claude`: peça ao usuário para digitar no chat os mesmos comandos com `/plugin` no lugar de `claude plugin`.
 3. Confira Node.js, Python, ffmpeg e DeepFilterNet. Instale só o que faltar, com permissão (no Windows, prefira `winget`).
 4. Peça para reiniciar o Claude Code e depois mandar o vídeo com **edita esse vídeo**.
+
+**No Google Antigravity** (sem o comando `claude`): clone o repositório em `~/.editor-pro/plugin` (`git clone https://github.com/lincolnribs/editor-pro-bylincu ~/.editor-pro/plugin`). Copie juntas todas as pastas de `~/.editor-pro/plugin/plugins/editor-pro/skills/` para a pasta de skills globais do Antigravity (confira o caminho na documentação de skills do Antigravity) e, no `editar/SKILL.md` copiado, troque a definição de `EP` ("dois níveis acima desta skill") pelo caminho absoluto `~/.editor-pro/plugin/plugins/editor-pro`. Confira Node.js, Python e ffmpeg como no passo 3. Para atualizar: `git -C ~/.editor-pro/plugin pull` e copie as skills de novo.
 </details>
 
 ---
