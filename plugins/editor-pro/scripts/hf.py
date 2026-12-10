@@ -174,6 +174,128 @@ def cena(cid, estilo, grupos, ini, dur, fontes_css):
 """
 
 
+# ---------------- textos do roteiro (motor.js) ----------------
+MARGEM_X, TOPO_SEGURO = 35, 220
+
+
+def faces(rot, proj_media, destino):
+    """@font-face com prefixo "EP " (o HyperFrames traz fontes embutidas com os mesmos nomes) para as famílias do tema
+    e as padrão. Devolve (css, {familia: nome_css}, lista para document.fonts.load)."""
+    tema = rot.get("tema") or {}
+    cat = catalogo_fontes()
+    pedidos = [(tema.get("fonte") or "Montserrat", tema.get("arquivoFonte")),
+               (tema.get("fonteImpacto") or "Anton", tema.get("arquivoFonteImpacto")),
+               (tema.get("fonteSerifa") or "Instrument Serif", tema.get("arquivoFonteSerifa")),
+               ("Montserrat", None), ("Anton", None), ("Instrument Serif", None)]
+    css, nomes, carregar = [], {}, []
+    os.makedirs(destino, exist_ok=True)
+    for fam, arq in pedidos:
+        if fam in nomes:
+            continue
+        nome = "EP " + fam
+        arquivos = []
+        if arq and os.path.exists(os.path.join(proj_media, arq)):
+            arquivos = [(os.path.join(proj_media, arq), "italic" if fam == tema.get("fonteSerifa") else "normal", "100 900")]
+        elif fam in cat:
+            e = cat[fam]
+            lo, hi = e["pesos"]
+            arquivos = [(os.path.join(FONTES, n), "italic" if ch == "italic" else "normal", ch if ch.isdigit() else f"{lo} {hi}")
+                        for ch, n in e["arquivos"].items()]
+        if not arquivos:
+            print(f"aviso: fonte {fam} sem arquivo (nem no catálogo, nem do cliente): cai na Montserrat")
+            continue
+        nomes[fam] = nome
+        for origem, estilo, peso in arquivos:
+            alvo = os.path.join(destino, os.path.basename(origem))
+            if not os.path.exists(alvo):
+                shutil.copy2(origem, alvo)
+            css.append(f'    @font-face {{ font-family: "{nome}"; src: url("assets/fonts/{os.path.basename(origem)}"); '
+                       f'font-weight: {peso}; font-style: {estilo}; }}')
+            p0 = peso.split()[0]
+            carregar.append(f'{estilo} {p0} 100px "{nome}"')
+            if " " in peso:
+                carregar.append(f'{estilo} {peso.split()[1]} 100px "{nome}"')
+    return "\n".join(css), nomes, carregar
+
+
+def blocos_de_texto(rot):
+    """Tempo de entrada de cada palavra (segundos no vídeo), com as mesmas regras do Texto.tsx."""
+    fps = rot.get("fps", FPS)
+    q = lambda s: round(s * fps)
+    tema = rot.get("tema") or {}
+    A = tema.get("adiantar", 3)
+    normal = lambda p: re.sub(r'[.,!?;:"“”()…]', "", p).lower()
+    out = []
+    for t in rot.get("textos") or []:
+        if "inicio" not in t or "fim" not in t:
+            continue
+        estilo, entrada = t.get("estilo", "linha"), t.get("entrada", "blur")
+        de = max(0, q(t["inicio"]) - A)
+        dur = max(1, q(t["fim"]) - de)
+        deslocar = q(t["inicio"]) - de - A
+        linhas = [l.strip().split() for l in t["texto"].split("|")]
+        linhas = [l for l in linhas if l]
+        if estilo == "palavra" and len(linhas) == 1:
+            linhas = [[p] for p in linhas[0]]
+        alvo = {normal(d) for d in t.get("destaque") or []}
+        pal = [{"p": p, "linha": li, "destaque": normal(p) in alvo} for li, ps in enumerate(linhas) for p in ps]
+        tempos = t.get("tempos") or []
+        ini = [q(tempos[k] - t["inicio"]) if k < len(tempos) and tempos[k] is not None else k * 4 for k in range(len(pal))]
+        if entrada == "maquina" and not tempos:
+            acc, ini = 0.0, []
+            for w in pal:
+                ini.append(round(acc))
+                acc += (len(w["p"]) + 1) * 1.3
+        if entrada == "deslizar":
+            primeiro = {}
+            for k, w in enumerate(pal):
+                primeiro.setdefault(w["linha"], ini[k])
+            ini = [primeiro[w["linha"]] for w in pal]
+        for k, w in enumerate(pal):
+            w["ini"] = round((de + max(0, ini[k] + deslocar)) / fps, 4)
+        b = {k: t[k] for k in ("texto", "tipo", "caixaAlta", "destaqueFonte", "lado", "y", "centro", "tamanho", "cor") if k in t}
+        b.update({"estilo": estilo, "entrada": entrada, "de": round(de / fps, 4), "fim": round((de + dur) / fps, 4), "palavras": pal})
+        out.append(b)
+    return out
+
+
+def cena_textos(rot, blocos, fcss, nomes, carregar):
+    tema = rot.get("tema") or {}
+    dur = float(rot["duracao"])
+    fam = lambda f, padrao: f'"{nomes.get(f, nomes.get(padrao, "EP Montserrat"))}", "EP Montserrat", sans-serif'
+    T = {
+        "familia": fam(tema.get("fonte") or "Montserrat", "Montserrat"),
+        "impacto": fam(tema.get("fonteImpacto") or "Anton", "Anton"),
+        "serifa": fam(tema.get("fonteSerifa") or "Instrument Serif", "Instrument Serif"),
+        "peso": tema.get("peso", 800), "cor": tema.get("cor", "#FFFFFF"), "destaque": tema.get("destaque", "#B8E351"),
+        "fundo": tema.get("fundo"), "corSobreFundo": tema.get("corSobreFundo"), "sobreDestaque": tema.get("corSobreDestaque", "#050607"),
+        "tamanho": tema.get("tamanho", 92), "tamanhoLegenda": tema.get("tamanhoLegenda", 48), "sombra": bool(tema.get("sombra")),
+        "faixaY": rot.get("faixaY", 1120), "altura": H, "largura": W, "topo": TOPO_SEGURO, "baseSegura": BASE_SEGURA, "margemX": MARGEM_X,
+    }
+    with open(os.path.join(HF, "textos", "motor.js"), encoding="utf-8") as f:
+        motor = f.read()
+    dados = (f"var CENA = \"textos\";\nvar TEMA = {json.dumps(T, ensure_ascii=False)};\n"
+             f"var CARREGAR = {json.dumps(carregar, ensure_ascii=False)};\nvar TEXTOS = {json.dumps(blocos, ensure_ascii=False)};")
+    return f"""<template>
+  <style>
+{fcss}
+    #root {{ position: absolute; inset: 0; pointer-events: none; }}
+    #txt-palco {{ position: absolute; inset: 0; }}
+    #txt-medidor {{ position: absolute; visibility: hidden; top: 0; left: 0; white-space: pre; }}
+    .txt-bloco {{ position: absolute; display: flex; visibility: hidden; }}
+  </style>
+  <div id="root" data-composition-id="textos" data-width="{W}" data-height="{H}" data-duration="{round(dur, 3)}">
+    <div id="txt-medidor"></div>
+    <div id="txt-palco" data-layout-allow-overflow></div>
+  </div>
+  <script>
+{dados}
+{motor}
+  </script>
+</template>
+"""
+
+
 # ---------------- projeto ----------------
 def catalogo_fontes():
     with open(os.path.join(FONTES, "catalogo.json"), encoding="utf-8") as f:
@@ -306,6 +428,9 @@ def imagem(rot, proj, hf):
 def montar(pasta, ep):
     """ep = módulo ep.py (para caminhos, roteiro e transcrição)."""
     proj = ep.projeto(pasta)
+    rot0 = ep.ler_json(os.path.join(proj, "roteiro.json"))
+    if rot0 and rot0.get("textos") and ep.palavras_da_base(pasta):
+        ep.preencher_tempos(pasta)
     rot = ep.ler_json(os.path.join(proj, "roteiro.json"))
     if not rot:
         raise SystemExit("sem roteiro.json. Rode: ep.py projeto <pasta>")
@@ -316,11 +441,11 @@ def montar(pasta, ep):
     if not base and not rot.get("clipes"):
         raise SystemExit("o roteiro precisa de base.arquivo (talking head) ou clipes (montagem)")
     ws = ep.palavras_da_base(pasta) if base else []
-    if base and not ws and rot.get("legenda") is not False:
+    if base and not ws and (rot.get("legenda") or rot.get("textos")):
         print("aviso: sem transcrição da base, vídeo sai sem legenda (ep.py transcrever <pasta> _EDITOR-PRO/edicao/media/" + base + ")")
     cat = catalogo()
     leg = rot.get("legenda") or {}
-    trechos = trechos_de(leg, dur) if ws and rot.get("legenda") is not False else []
+    trechos = trechos_de(leg, dur) if ws and rot.get("legenda") else []
     for _, _, e in trechos:
         if e not in cat:
             raise SystemExit(f"estilo de legenda desconhecido: {e} (ep.py hf estilos)")
@@ -351,6 +476,15 @@ def montar(pasta, ep):
                      f'data-start="{round(de, 3)}" data-duration="{round(ate - de, 3)}" data-track-index="1" '
                      f'data-track-kind="captions" data-width="{W}" data-height="{H}"></div>  <!-- {estilo} -->')
 
+    blocos = blocos_de_texto(rot)
+    if blocos:
+        tcss, nomes, carregar = faces(rot, os.path.join(proj, "media"), os.path.join(hf, "assets", "fonts"))
+        with open(os.path.join(hf, "compositions", "textos.html"), "w", encoding="utf-8") as f:
+            f.write(cena_textos(rot, blocos, tcss, nomes, carregar))
+        hosts.insert(0, f'      <div id="textos" class="txt" data-composition-id="textos" data-composition-src="compositions/textos.html" '
+                        f'data-start="0" data-duration="{round(dur, 3)}" data-track-index="3" data-track-kind="graphics" '
+                        f'data-width="{W}" data-height="{H}"></div>  <!-- {len(blocos)} texto(s) do roteiro -->')
+
     indice = f"""<!doctype html>
 <html lang="pt-BR">
   <head>
@@ -365,6 +499,7 @@ def montar(pasta, ep):
       #root {{ position: relative; width: 100%; height: 100%; }}
       .cam {{ position: absolute; inset: 0; overflow: hidden; }}
       .cam video {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; object-fit: cover; }}
+      .txt {{ z-index: 50; }}
       .leg {{ z-index: 100; }}
     </style>
   </head>
@@ -385,8 +520,12 @@ def montar(pasta, ep):
     with open(os.path.join(hf, "index.html"), "w", encoding="utf-8") as f:
         f.write(indice)
     ep.gravar_json(os.path.join(hf, "hyperframes.json"), {"paths": {"blocks": "compositions", "components": "compositions/components", "assets": "assets"}})
-    resumo = ", ".join(f"{de:.1f}-{ate:.1f}s {e}" for de, ate, e in trechos)
-    print(f"ok: projeto HyperFrames em {hf} ({len(hosts)} trecho(s) de legenda: {resumo})")
+    partes = []
+    if blocos:
+        partes.append(f"{len(blocos)} texto(s) do roteiro")
+    if trechos:
+        partes.append("legenda: " + ", ".join(f"{de:.1f}-{ate:.1f}s {e}" for de, ate, e in trechos))
+    print(f"ok: projeto HyperFrames em {hf} ({'; '.join(partes) or 'só imagem'})")
     return hf
 
 

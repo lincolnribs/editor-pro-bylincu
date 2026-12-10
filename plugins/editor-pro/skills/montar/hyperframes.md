@@ -4,9 +4,10 @@ Ler só quando o vídeo for montado no HyperFrames (pedido do usuário ou `motor
 
 ## O que ele faz hoje
 - **Imagem:** base com som e punch-in alternado 1,0 ↔ 1,1 a cada corte (`base.trechos`, plano com menos de 20 quadros não troca, deriva leve de 1,5% no plano), `clipes` (montagem sem fala, zoom alternado, `desde`, `mudo`) e `broll` por cima (fade de 4 quadros, `zoom`, `desde`). Mesmos campos do roteiro do raea.
-- **Legenda contínua** a partir da transcrição da base, um estilo do catálogo por trecho (`"legenda": false` desliga).
+- **Textos do roteiro** (`textos`): os mesmos 7 estilos e 6 entradas do raea, no tempo de cada palavra (o `ep.py hf` preenche os tempos como o `ep.py tempos`). Motor em `hyperframes/textos/motor.js`.
+- **Legenda contínua** (opcional): só com o bloco `legenda` no roteiro, um estilo do catálogo por trecho. Não use junto com `textos` que já legendam a fala toda.
 - **Fontes:** `tema.fonte` pelo nome do catálogo (`template/media/fontes/catalogo.json`) ou o arquivo do cliente.
-- Ainda não faz: textos do roteiro (`textos`), peças, transições, acabamento e fecho. Migração em andamento; até lá, esses ficam no raea.
+- Ainda não faz: peças, transições, acabamento e fecho. Migração em andamento; até lá, esses ficam no raea.
 
 ## Como usar
 1. Base pronta (`media/base.mp4`, com `base.trechos` do `base.cortes.json`) e transcrita (`ep.py transcrever <pasta> _EDITOR-PRO/edicao/media/base.mp4`).
