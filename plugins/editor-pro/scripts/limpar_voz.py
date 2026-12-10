@@ -109,7 +109,8 @@ def ilhas_de_fala(wav, a, b, args):
         cur = max(cur, e)
     if cur < b:
         ilhas.append([cur, b])
-    pre, pos = args.respiro * 0.43, args.respiro * 0.57
+    # fim de frase cai de volume ("s" arrastado, voz que baixa) e fica abaixo do limiar: a cauda nunca é menor que --cauda
+    pre, pos = args.respiro * 0.43, max(args.respiro * 0.57, args.cauda)
     ilhas = [[max(a, s - pre), min(b, e + pos)] for s, e in ilhas]
     juntas = []
     for x in ilhas:
@@ -133,6 +134,7 @@ def main():
     ap.add_argument("-o", "--saida", required=True)
     ap.add_argument("--cortar-silencios", action="store_true", help="encurta as pausas entre frases")
     ap.add_argument("--respiro", type=float, default=0.14, help="pausa que fica entre frases (s)")
+    ap.add_argument("--cauda", type=float, default=0.22, help="folga mínima depois do fim da fala, antes do corte (s)")
     ap.add_argument("--limiar", type=float, default=-35, help="dB abaixo disso = pausa (na voz limpa)")
     ap.add_argument("--minimo", type=float, default=0.18, help="pausa mínima detectada (s)")
     ap.add_argument("--corte-minimo", type=float, default=0.10, help="não corta se ganhar menos que isso (s)")
