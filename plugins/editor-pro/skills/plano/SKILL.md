@@ -6,7 +6,7 @@ description: "Editor Pro, etapa 2: direção criativa (3 caminhos para escolher)
 # plano
 Olha o vídeo inteiro, pensa e decide. Não renderiza nada. Erro aqui custa uma rodada inteira: pensar bem (Opus).
 
-Antes: ler `../editar/regras.md`, `../editar/motion.md`, `direcao.md` (nesta pasta) e o guia do modelo em `../editar/formatos/`. Se `preparar` não estiver `concluido` (ou `nao_precisa`), parar.
+Antes: ler `../editar/regras.md`, `../editar/estudo.md` (como um editor pensa), `../editar/sinais-de-ia.md`, `../editar/motion.md`, `direcao.md` (nesta pasta) e o guia do modelo em `../editar/formatos/`. Se `preparar` não estiver `concluido` (ou `nao_precisa`), parar.
 
 - **Lê:** `ep.py status <pasta>`, `ep.py marca <pasta>` (identidade do cliente em uma linha), `ep.py ver <pasta> takes`, `_EDITOR-PRO/inventario.txt`, `transcricao/*.txt`, `perfil-edicao.md`, **`ep.py historico <pasta>`** (o que os últimos vídeos do cliente já usaram).
 - **Escreve:** `_EDITOR-PRO/plano.md` (o que o usuário aprova), bloco `plano` no estado (com `plano.direcao`), `_EDITOR-PRO/takes.txt` quando há fala.
@@ -25,6 +25,13 @@ O plugin traz um navegador (ferramentas do Playwright: `browser_navigate`, `brow
 - **Print do produto ou da página** que vai aparecer no vídeo: salve em `media/broll/` com o nome do que é, em 1080 de largura (`browser_resize` 1080x1920 para tela de celular).
 Só páginas públicas ou as que o usuário pediu; nunca faça login nem digite senha por ele. Print de terceiros só como referência, nunca no vídeo sem permissão.
 
+## 0. Briefing (antes de tudo)
+O objetivo muda o vídeo inteiro (`../editar/estudo.md`, seção 2). Tire do `CLIENTES.md`, do `perfil-edicao.md` e do pedido o que der; o que faltar, pergunte em UMA mensagem, já com a sua sugestão:
+- **Objetivo:** anúncio de tráfego, orgânico ou institucional.
+- **Público** e a **única ação no fim** (CTA: o quê, onde, até quando).
+- **Referência:** 1 a 3 vídeos ou perfis com que este compete (abra pelo navegador e tire prints dos quadros-chave para `_EDITOR-PRO/referencias/`).
+Grave: `ep.py set <pasta> briefing.objetivo "<...>"`, `briefing.cta`, `briefing.publico`, `briefing.referencias`.
+
 ## 1. Entender (antes de qualquer escolha)
 - Leia a transcrição inteira. Escreva para você: **o que o espectador tem que sentir ou entender no fim?** Qual é a frase-chave? Onde está a virada? Há número, lista, contraste, pergunta, emoção?
 - **Decupagem (com fala):** ler e decidir por frase. Take: o último completo costuma ser o melhor; se tropeçou e um anterior está limpo, o anterior. **Critério de escolha (Murch):** emoção > história > ritmo. Se a regra do último take completo conflitar com um take de emoção mais genuína (olhar, pausa, riso), a emoção decide. Use as notas do preparar (`gancho_potencial`, `reacao`, `nota`). Nunca cortar no meio da frase; nome da marca nunca cortado. Na dúvida, não corta e marca. `takes.txt`: `"<caminho em _EDITOR-PRO/midia>" inicio fim`.
@@ -32,6 +39,7 @@ Só páginas públicas ou as que o usuário pediu; nunca faça login nem digite 
 - **Muletas e retakes** (lista do `ep.py muletas`): decida por frase, no `takes.txt`. Hesitação (`ahn`, `hum`, `ééé`) sai sempre. `tipo`, `né`, `então`, `é...` saem só se estão soltos numa pausa ou repetidos; quando carregam o sentido ("tipo de", "então, resumindo") ficam. Falsa partida e retake: fica a versão completa e mais firme, o resto sai inteiro (nunca meia palavra). Para tirar uma muleta no meio da frase, divida a linha do `takes.txt` em duas. Em famílias de fala natural (Conversa), deixe uma ou duas: tirar todas deixa a fala seca demais. Pausas dentro do take acima de ~1 s podem sair; abaixo de ~0,5 s ficam, são o ritmo da pessoa.
 
 ## 2. Direção criativa: 3 caminhos (o usuário escolhe)
+**Chame o agente `diretor` do plugin no modo `conceito`** (pasta do vídeo + "conceito"). Ele lê o briefing, a fala, os quadros do bruto, o histórico e as referências e devolve a ideia, o gancho, o mundo visual e 3 caminhos. Parta da resposta dele; se discordar, diga por quê ao usuário. Sem subagente, siga o modo `conceito` de `../../agents/diretor.md` você mesmo.
 Monte **3 caminhos realmente diferentes** entre si e diferentes dos 2 últimos vídeos do histórico, todos dentro da identidade do cliente. Cada caminho em 4–5 linhas:
 - **Nome e ideia** (ex.: "Manchete": cada argumento entra como título de jornal).
 - **Linguagem do texto:** quais estilos e entradas, quanto texto (muito / pontual / quase nenhum), onde fica na tela.
@@ -50,7 +58,7 @@ Tabela por cena: `c01`… · take e trecho (s) · duração · texto na tela (es
 - **Em talking head, três tratamentos por trecho:** A = a pessoa sozinha; B = a pessoa com apoio em cima (peça, texto ou b-roll pequeno na faixa livre ou nas bordas); C = cobertura inteira (`broll` ou `Fundo`). Alterne; não deixe mais de ~2 trechos seguidos no mesmo tratamento.
 - **Transição em toda troca**, escolhida pela energia do momento, sem repetir em sequência.
 
-**Qual transição (as 7 do template):**
+**Qual transição (as 6 do motor):**
 
 | Transição | Quando usar | Cuidado |
 |---|---|---|
@@ -68,10 +76,13 @@ Tabela por cena: `c01`… · take e trecho (s) · duração · texto na tela (es
 ## Componentes do template (pelo nome)
 - **Estilos de texto:** `linha` · `karaoke` · `palavra` · `hierarquia` · `marca-texto` · `caixa` · `lateral`. **Entradas:** `blur` · `pop` · `deslizar` · `onda` · `maquina` · `letras`. Tipos: `lettering` · `legenda` · `impacto`. Mais `tamanho`, `y`, `centro`, `caixaAlta`, `cor`.
 - **Destaque:** `destaqueFonte` `serifa` (itálico) ou `impacto` (condensada). **Acabamento:** `grao` · `vinheta` · `deriva`.
-- **Peças:** `Pilula` · `Card` · `Contador` · `Lista` · `Fundo` · argumento: `Comparacao` (antes × depois) · `Ranking` · `Mito` (riscado + verdade) · `Checklist` · `Medidor` · `Etapas` (linha do tempo) · `Busca` (pergunta digitando) · `Movimento` (qualquer elemento animado por um modelo de `montar/curvas.md`: entra da lateral, carimbo, pop, degraus, suspense...). No plano, diga a curva principal do vídeo (ex.: `pico`) e o modelo de cada movimento. Peça pronta antes de peça sob medida: só crie uma nova se nenhuma servir. **Transições:** `corte` · `flash` · `blur` · `luz` · `zoom` · `obturador` · `camera`. **Fechos:** `logo` · `fade` · `cartela`.
+- **Peças:** `Pilula` · `Card` · `Contador` · `Lista` · `Fundo` · argumento: `Comparacao` (antes × depois) · `Ranking` · `Mito` (riscado + verdade) · `Checklist` · `Medidor` · `Etapas` (linha do tempo) · `Busca` (pergunta digitando) · `Movimento` (qualquer elemento animado por um modelo de `montar/curvas.md`: entra da lateral, carimbo, pop, degraus, suspense...). No plano, diga a curva principal do vídeo (ex.: `pico`) e o modelo de cada movimento. Peça pronta antes de peça sob medida: só crie uma nova se nenhuma servir. **Transições:** `corte` · `flash` · `blur` · `zoom` · `obturador` · `camera`. **Fechos:** `logo` · `fade` · `cartela`.
 
 ## Menu de complementos
 Com a direção escolhida, siga `../editar/complementos.md`: só os que servem ao caminho, numerados, e grave a escolha (ou "nenhum").
+
+## Crítica do diretor (antes de mostrar o plano)
+Com o `plano.md` escrito, **chame o `diretor` no modo `mapa`**. Aplique as trocas dele (ou anote por que não) e reescreva os letterings pelos sinais de IA. Só então mostre ao usuário. Gancho sem storyboard (conceito, camadas, câmera, batidas, saída) não vai para aprovação.
 
 ## Revisão e aprovação
 Ajustes por id ("c03 mais curta"). Anote aprendizados na hora. Aprovado → grave `plano` no estado, `ep.py etapa <pasta> plano=concluido`; o plano trava. Seguir com `/editar` nesta conversa.

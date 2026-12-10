@@ -12,7 +12,7 @@ Nada chega e para seco. Correntes de passos de U (`corrente()` no template):
 - Escala forte `POP` 0 → 1,25 → 0,90 → 1,05 → 1. Leve `POP_LEVE` 0,6 → 1,05 → 0,99 → 1.
 - Posição: passa 3–5% do destino e volta em 2 passos. Entrada lateral: 1% depois do destino, volta 0,5%.
 - Rotação `BALANCO` 3° → -2° → 1,5° → 0°. Formas (pílula, card) crescem de quase zero, passam ~3% e assentam (`FORMA`).
-- **Respiração:** parado, o elemento oscila 0,99 ↔ 1,01 (`respira()`). Nunca 100% estático.
+- **Parado é parado:** depois de pousar, o elemento fica quieto até sair. Oscilar parado ("respiração") é sinal de IA (`sinais-de-ia.md`); movimento secundário só com propósito (fluxo, dado, energia).
 
 ## Curvas
 - Movimento principal (entrada, câmera, transição): **65/65 = `Easing.bezier(0.65, 0, 0.35, 1)`** (`EASE`).
@@ -58,7 +58,7 @@ Escolha pelo clima da frase, com os estilos que o template já tem: calmo → `l
 - [ ] Tempos em múltiplos de U (ou U/2).
 - [ ] Toda entrada passa do ponto e assenta; nenhuma para seco.
 - [ ] Toda entrada e saída com fade.
-- [ ] Parado respira.
+- [ ] Nada se mexe à toa depois de pousar.
 - [ ] Grupos em cascata de 1–2 f.
 - [ ] Texto palavra a palavra, no tempo da fala, sem máscara cortando acento.
 - [ ] Sombra só onde precisa, no bloco, sem fantasma no blur.

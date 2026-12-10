@@ -29,6 +29,7 @@ Regras de ofício dos guias do Editor Pro (`skills/preparar`, `plano`, `montar`,
 | [browser-use/video-use](https://github.com/browser-use/video-use) | MIT (© 2026 Browser Use) | Margens de corte, silêncios como pontos de corte, conferência de cada emenda, limite de 3 rodadas de correção. |
 | [WyattBlue/auto-editor](https://github.com/WyattBlue/auto-editor) | Unlicense (domínio público) | Margem em volta dos cortes por silêncio (`--margin`), base da conversa sobre respiro. |
 | [iart-ai/motion-skills](https://github.com/iart-ai/motion-skills) | MIT (© 2026 iart.ai) | Camadas de movimento, regra de 1/3, antecipação, receitas de lower third e tipografia cinética. |
+| [blader/humanizer](https://github.com/blader/humanizer) | MIT | Os sinais de texto escrito por IA, adaptados para o português em `plugins/editor-pro/skills/editar/sinais-de-ia.md`. |
 
 O comando `ep.py muletas` é código original deste plugin.
 
