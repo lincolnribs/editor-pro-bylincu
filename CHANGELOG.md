@@ -1,5 +1,10 @@
 # Novidades
 
+## 0.4.1-beta — 10/12/2026
+- **Agente diretor:** propõe o conceito e o gancho a partir do briefing, da fala e da imagem, critica o plano antes da montagem e assiste à prévia como espectador.
+- **Estudo do editor** (`skills/editar/estudo.md`) e **sinais de IA em português** (`sinais-de-ia.md`, com os padrões do Humanizer).
+- O plano começa por um briefing: objetivo, público, CTA e referências.
+
 ## 0.4.0-beta — 10/12/2026
 - **Motor único: HyperFrames.** O raea saiu. O `ep.py render` monta o vídeo no HyperFrames a partir do mesmo `roteiro.json`: base com punch-in, clipes, B-roll, textos do roteiro (7 estilos, 6 entradas), as 13 peças (com Movimento), transições, grão, vinheta, deriva, fecho e legenda contínua do catálogo. Sem GPU, sem conta e sem telemetria.
 - **Peças sob medida em `extras.js`** (no lugar do `extras.tsx`), com o mesmo kit de curvas e tempos das peças padrão; vídeo dentro da peça pelo `props.video`.
