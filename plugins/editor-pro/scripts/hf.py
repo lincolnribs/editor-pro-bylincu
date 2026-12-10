@@ -175,21 +175,40 @@ def cena(cid, estilo, grupos, ini, dur, fontes_css):
 
 
 # ---------------- projeto ----------------
+def catalogo_fontes():
+    with open(os.path.join(FONTES, "catalogo.json"), encoding="utf-8") as f:
+        return {e["familia"]: e for e in json.load(f)["fontes"]}
+
+
 def fontes(tema, proj_media, destino):
-    """Copia a fonte do texto (do cliente ou a Montserrat do plugin) e devolve o @font-face."""
+    """Copia a fonte do texto (arquivo do cliente, ou a do catálogo pelo nome, ou Montserrat) e devolve o @font-face."""
     os.makedirs(destino, exist_ok=True)
     arq = tema.get("arquivoFonte")
-    origem = os.path.join(proj_media, arq) if arq else os.path.join(FONTES, "Montserrat.ttf")
-    if not os.path.exists(origem):
-        origem = os.path.join(FONTES, "Montserrat.ttf")
-    nome = os.path.basename(origem)
-    shutil.copy2(origem, os.path.join(destino, nome))
-    lic = os.path.join(os.path.dirname(origem), "OFL-" + nome.split("-")[0].split(".")[0] + ".txt")
+    origem = os.path.join(proj_media, arq) if arq else None
+    faces = []
+    if origem and os.path.exists(origem):
+        faces.append((os.path.basename(origem), "normal", "100 900"))
+        pasta = os.path.dirname(origem)
+    else:
+        cat = catalogo_fontes()
+        e = cat.get(tema.get("fonte") or "") or cat["Montserrat"]
+        pasta = FONTES
+        lo, hi = e["pesos"]
+        for chave, nome in e["arquivos"].items():
+            estilo = "italic" if chave == "italic" else "normal"
+            peso = chave if chave.isdigit() else f"{lo} {hi}"
+            faces.append((nome, estilo, peso))
+    css = []
+    for nome, estilo, peso in faces:
+        shutil.copy2(os.path.join(pasta, nome), os.path.join(destino, nome))
+        css.append(f'    @font-face {{ font-family: "EPTexto"; src: url("assets/fonts/{nome}"); '
+                   f'font-weight: {peso}; font-style: {estilo}; }}')
+    base = faces[0][0].split("-")[0].split(".")[0]
+    lic = os.path.join(pasta, f"OFL-{base}.txt")
     if os.path.exists(lic):
         shutil.copy2(lic, destino)
     # nome próprio: o HyperFrames traz fontes embutidas e um nome igual cairia nelas
-    return (f'    @font-face {{ font-family: "EPTexto"; src: url("assets/fonts/{nome}"); '
-            f'font-weight: 100 900; font-style: normal; }}')
+    return chr(10).join(css)
 
 
 def variaveis(tema):
@@ -241,6 +260,7 @@ def montar(pasta, ep):
     os.makedirs(os.path.join(hf, "assets", "js"), exist_ok=True)
     shutil.copy2(os.path.join(HF, "assets", "js", "gsap.min.js"), os.path.join(hf, "assets", "js", "gsap.min.js"))
     tema = rot.get("tema") or {}
+    shutil.rmtree(os.path.join(hf, "assets", "fonts"), ignore_errors=True)
     fcss = fontes(tema, os.path.join(proj, "media"), os.path.join(hf, "assets", "fonts"))
     # vídeo: link (sem copiar centenas de MB); se o sistema não deixar, copia
     destino_video = os.path.join(hf, "assets", "base" + os.path.splitext(base)[1])

@@ -42,6 +42,6 @@ O comando `ep.py muletas` é código original deste plugin.
 
 ## Fontes incluídas no template (`plugins/editor-pro/template/media/fontes/`)
 
-Montserrat, Anton e Instrument Serif, sob a SIL Open Font License 1.1 (licenças ao lado de cada arquivo).
+Montserrat, Anton, Instrument Serif, Poppins, DM Sans, Roboto, Roboto Condensed, Sora, Space Grotesk, Syne, Bebas Neue, Bangers, Playfair Display e Libre Caslon Condensed (Google Fonts), sob a SIL Open Font License 1.1 (licenças `OFL-*.txt` ao lado de cada arquivo).
 - [DeepFilterNet](https://github.com/Rikorose/DeepFilterNet) — MIT/Apache-2.0.
 - [whisper.cpp](https://github.com/ggerganov/whisper.cpp) — MIT.

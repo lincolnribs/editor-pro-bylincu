@@ -34,6 +34,7 @@ O nome da família é a forma de conversar ("vai de Conversa"). Equivalência co
 - Variação do cliente com nome próprio (ex.: "Conversa da Dra. Ana": karaoke lento + `luz` + serifa): grave no `perfil-edicao.md` (campo Ritmo) e use como ponto de partida; o plano só muda o momento-assinatura.
 
 ## Tipografia que quebra o template
+- **Fontes do pacote** (`template/media/fontes/catalogo.json`, 14 famílias com acento): escolha pelo tom do cliente e use pelo nome em `tema.fonte` (texto), `fonteImpacto` (condensada/título) e `fonteSerifa`. Montserrat e Anton não são obrigatórias: Poppins ou DM Sans para tom acolhedor/sóbrio, Sora ou Space Grotesk para tech, Syne para criativo, Playfair para premium, Bebas Neue no lugar da Anton quando pedir algo mais leve. Fonte do cliente (`design.json`) sempre vence. No máximo 2 famílias por vídeo (3 com a serifa de destaque).
 - Misture famílias com intenção: frase na sans, **palavra-chave em serifa itálica** (`destaqueFonte: "serifa"`) para elegância, emoção, sofisticação; na **condensada** (`"impacto"`) para força, número, urgência.
 - Mude a escala de propósito: uma palavra 2× maior diz mais que uma frase inteira em negrito.
 - Mude o lugar: topo, centro, lateral, embaixo; o olho acompanha o que se move.

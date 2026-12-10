@@ -1,5 +1,8 @@
 # Novidades
 
+## Não lançado
+- **Fontes:** pacote com 14 famílias (Poppins, DM Sans, Roboto, Roboto Condensed, Sora, Space Grotesk, Syne, Bebas Neue, Bangers, Playfair Display, Libre Caslon Condensed, além de Montserrat, Anton e Instrument Serif), com catálogo de quando usar cada uma. Use pelo nome no tema; funciona no raea e no HyperFrames.
+
 ## 0.2.2-beta — 10/12/2026
 - **Regras de edição (base do Scott):** notas por take, ASL por formato, tabela de transições, critério de Murch, cor consistente entre planos, ducking explicado.
 - **Muletas e retakes:** `ep.py muletas` lista candidatos (ahn, hum, tipo, né, repetições) sem cortar nada; regras no preparar, plano e montar, com conferência de cada emenda da voz.

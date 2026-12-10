@@ -791,7 +791,12 @@ def cmd_projeto(a):
                 rel = os.path.relpath(os.path.join(raiz, f), TEMPLATE)
                 os.makedirs(os.path.dirname(os.path.join(dest, rel)), exist_ok=True)
                 shutil.copy2(os.path.join(TEMPLATE, rel), os.path.join(dest, rel))
-        print("componentes atualizados (extras.tsx e roteiro.json mantidos)")
+        fdest = os.path.join(dest, "media", "fontes")
+        os.makedirs(fdest, exist_ok=True)
+        for f in os.listdir(os.path.join(TEMPLATE, "media", "fontes")):
+            if not os.path.exists(os.path.join(fdest, f)) or f == "catalogo.json":
+                shutil.copy2(os.path.join(TEMPLATE, "media", "fontes", f), os.path.join(fdest, f))
+        print("componentes e fontes atualizados (extras.tsx e roteiro.json mantidos)")
     midia, pub = trabalho(pasta, "midia"), os.path.join(dest, "media", "midia")
     n = 0
     if os.path.isdir(midia):

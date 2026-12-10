@@ -1,0 +1,19 @@
+{
+  "_leia": "Fontes que vêm com o Editor Pro (todas OFL, uso comercial livre, com acentos do português). Use pelo nome em tema.fonte / fonteImpacto / fonteSerifa; não precisa de arquivoFonte. pesos: faixa disponível. Escolha pelo tom do cliente, nunca a mesma fonte de título em todos os clientes.",
+  "fontes": [
+    {"familia": "Montserrat", "arquivos": {"normal": "Montserrat.ttf"}, "pesos": [100, 900], "papel": "texto", "tom": "neutra, forte, legível", "quando": "Padrão de legenda e texto; combina com quase tudo."},
+    {"familia": "Poppins", "arquivos": {"400": "Poppins-Regular.ttf", "500": "Poppins-Medium.ttf", "600": "Poppins-SemiBold.ttf", "700": "Poppins-Bold.ttf", "800": "Poppins-ExtraBold.ttf", "900": "Poppins-Black.ttf"}, "pesos": [400, 900], "papel": "texto", "tom": "geométrica, amigável, redonda", "quando": "Saúde, educação, marca acolhedora; legenda e títulos."},
+    {"familia": "DM Sans", "arquivos": {"normal": "DMSans.ttf"}, "pesos": [100, 1000], "papel": "texto", "tom": "limpa, moderna, discreta", "quando": "Marca sóbria ou tech; legenda discreta (peso-que-muda)."},
+    {"familia": "Roboto", "arquivos": {"normal": "Roboto.ttf"}, "pesos": [100, 900], "papel": "texto", "tom": "neutra, informativa", "quando": "Conteúdo técnico, dados, legenda longa. Sem personalidade: não use para título."},
+    {"familia": "Roboto Condensed", "arquivos": {"normal": "RobotoCondensed.ttf"}, "pesos": [100, 900], "papel": "texto", "tom": "estreita, direta", "quando": "Cabe mais palavras por linha: lower third, número, lista, legenda em tela cheia de informação."},
+    {"familia": "Sora", "arquivos": {"normal": "Sora.ttf"}, "pesos": [100, 800], "papel": "texto", "tom": "tech, moderna, larga", "quando": "Tecnologia, finanças, startup; títulos curtos e números."},
+    {"familia": "Space Grotesk", "arquivos": {"normal": "SpaceGrotesk.ttf"}, "pesos": [300, 700], "papel": "texto", "tom": "tech com personalidade, editorial", "quando": "Números, dados, marca criativa; peso máximo 700."},
+    {"familia": "Syne", "arquivos": {"normal": "Syne.ttf"}, "pesos": [400, 800], "papel": "impacto", "tom": "criativa, editorial, larga no 800", "quando": "Moda, arte, agência, design; título grande de 1 a 3 palavras."},
+    {"familia": "Anton", "arquivos": {"normal": "Anton-Regular.ttf"}, "pesos": [400, 400], "papel": "impacto", "tom": "condensada, pesada, gritada", "quando": "Palavra de impacto em caixa alta; energia alta."},
+    {"familia": "Bebas Neue", "arquivos": {"normal": "BebasNeue-Regular.ttf"}, "pesos": [400, 400], "papel": "impacto", "tom": "condensada, limpa, só maiúsculas", "quando": "Título em caixa alta mais leve que a Anton; esporte, lifestyle, lista."},
+    {"familia": "Bangers", "arquivos": {"normal": "Bangers-Regular.ttf"}, "pesos": [400, 400], "papel": "impacto", "tom": "quadrinho, humor", "quando": "Humor, infantil, meme; uso pontual. Nunca em saúde, jurídico ou marca premium."},
+    {"familia": "Playfair Display", "arquivos": {"normal": "PlayfairDisplay.ttf", "italic": "PlayfairDisplay-Italic.ttf"}, "pesos": [400, 900], "papel": "serifa", "tom": "elegante, premium, contraste alto", "quando": "Marca premium, estética, imóveis; frase de destaque e citação (itálico)."},
+    {"familia": "Instrument Serif", "arquivos": {"italic": "InstrumentSerif-Italic.ttf"}, "pesos": [400, 400], "papel": "serifa", "tom": "editorial, delicada, só itálico", "quando": "Uma palavra em itálico no meio de um título sem serifa."},
+    {"familia": "Libre Caslon Condensed", "arquivos": {"normal": "LibreCaslonCondensed.ttf"}, "pesos": [400, 700], "papel": "serifa", "tom": "jornal, manchete clássica", "quando": "Manchete com cara de jornal; tema sério, opinião, notícia."}
+  ]
+}
