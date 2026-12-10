@@ -20,7 +20,7 @@ Sem `design.json`: `ep.py marca <pasta>` cria o modelo; pergunte em UMA mensagem
 
 ## 1. Entender (antes de qualquer escolha)
 - Leia a transcrição inteira. Escreva para você: **o que o espectador tem que sentir ou entender no fim?** Qual é a frase-chave? Onde está a virada? Há número, lista, contraste, pergunta, emoção?
-- **Decupagem (com fala):** ler e decidir por frase. Take: o último completo costuma ser o melhor; se tropeçou e um anterior está limpo, o anterior. Nunca cortar no meio da frase; nome da marca nunca cortado. Na dúvida, não corta e marca. `takes.txt`: `"<caminho em _EDITOR-PRO/midia>" inicio fim`.
+- **Decupagem (com fala):** ler e decidir por frase. Take: o último completo costuma ser o melhor; se tropeçou e um anterior está limpo, o anterior. **Critério de escolha (Murch):** emoção > história > ritmo. Se a regra do último take completo conflitar com um take de emoção mais genuína (olhar, pausa, riso), a emoção decide. Use as notas do preparar (`gancho_potencial`, `reacao`, `nota`). Nunca cortar no meio da frase; nome da marca nunca cortado. Na dúvida, não corta e marca. `takes.txt`: `"<caminho em _EDITOR-PRO/midia>" inicio fim`.
 
 ## 2. Direção criativa: 3 caminhos (o usuário escolhe)
 Monte **3 caminhos realmente diferentes** entre si e diferentes dos 2 últimos vídeos do histórico, todos dentro da identidade do cliente. Cada caminho em 4–5 linhas:
@@ -38,6 +38,19 @@ Tabela por cena: `c01`… · take e trecho (s) · duração · texto na tela (es
 - **Variar dentro do vídeo:** nenhuma combinação estilo+entrada em mais de 60% dos textos; mude também tamanho e lugar. O gancho e o clímax têm desenho próprio.
 - **Ritmo:** gancho com movimento em 1–2 s; algo novo a cada 2–4 s; b-roll nos argumentos; um protagonista por vez.
 - **Transição em toda troca**, escolhida pela energia do momento, sem repetir em sequência.
+
+**Qual transição (as 7 do template):**
+
+| Transição | Quando usar | Cuidado |
+|---|---|---|
+| `corte` | Padrão: continuidade, troca de frase, ritmo rápido | Se cai no mesmo ângulo, vira jump cut; o punch-in alternado disfarça |
+| `flash` | Momentos fortes: gancho, virada, revelação, drop da música | Rápido e raro; várias seguidas cansam e podem incomodar quem é sensível a flash |
+| `blur` | Troca suave entre ideias ou cenas, clima calmo, esconder uma emenda | Não usar em ritmo rápido; conferir que nenhum texto atravessa o desfoque |
+| `luz` (light leak) | Emoção, memória, clima quente e sofisticado (Editorial, Conversa) | Clareia a imagem: confira o contraste do texto por cima |
+| `zoom` (zoom-in) | Aproximar um conceito, número ou produto; dar energia à troca | Acelera para dentro e assenta; não exagerar a `forca` a ponto de perder qualidade |
+| `obturador` | Corte seco com energia alta, cara de jornal (Manchete) | Fecha em preto: rápido, para não parecer buraco entre cenas |
+| `camera` (chicote) | Mudança de lugar, ideia ou ritmo; público jovem (Pulso) | Direção (`direcao`) coerente entre a saída e a entrada; curto (0,25–0,5 s) |
+
 - **Trilha** pela emoção: 2–3 opções (Pixabay Music, Mixkit). **SFX** só nas ações visíveis.
 - **Acabamento** faz parte da direção: grão, vinheta neutra, deriva da câmera, `Fundo` vivo nas telas de motion, destaque em serifa itálica (elegante) ou na condensada (força). Escolha o que serve ao caminho; não ligue tudo sempre.
 - Peça sob medida (`extras.tsx`) quando nenhum componente expressa a ideia: descreva o que ela faz.

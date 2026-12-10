@@ -52,7 +52,7 @@ Lidas uma vez por sessão por todas as etapas. Depois delas, leia `~/.editor-pro
 
 ## 6. Som
 - Voz final ≈ -14 LUFS. SFX no mesmo nível entre si, nos respiros e nas ações da tela.
-- Trilha escolhida pela emoção da mensagem; mostrar 2–3 opções antes (Pixabay Music e Mixkit, sem direitos autorais). Medida isolada com o mesmo ganho: ≈10 dB abaixo da voz (≈ -24 LUFS), nunca abaixo de -30. Instituição de ensino ou saúde: calma (piano, ambient).
+- Trilha escolhida pela emoção da mensagem; mostrar 2–3 opções antes (Pixabay Music e Mixkit, sem direitos autorais). Medida isolada com o mesmo ganho: ≈10 dB abaixo da voz (≈ -24 LUFS), nunca abaixo de -30. Ducking: a trilha fica nesse nível sob a fala e sobe 4 dB nos respiros da voz (o `mixar` faz sozinho). Instituição de ensino ou saúde: calma (piano, ambient).
 - Sem voz: master ≈ -14 LUFS.
 
 ## 7. Caderno de aprendizados (`_EDITOR-PRO/aprendizados.md`)

@@ -1,6 +1,7 @@
 # reels-produto (6–12 s, sem fala: comida, produto, loja)
 
 **Etapas:** preparar → plano → montar (com o som junto) → entregar. A etapa som fica `nao_precisa`.
+**ASL alvo (duração média de plano, convenção):** 1–3 s, cortado no beat da trilha (vídeo de produto).
 
 - **Preparar:** sem transcrição. Anotar se o som original vale (ASMR: selagem, fritura) ou é descartável.
 - **Plano:** cada take 1,5–3 s no melhor momento; abrir com o take mais apetitoso; cortes no beat da trilha. Uma frase na tela, **centralizada** (`centro: true`) e sempre em movimento, com a entrada de texto de um estilo por vídeo (`letras`, `pop`, `deslizar`, `onda`, `maquina`): numa série, cada vídeo usa uma diferente. Nada de doodle, sublinhado ou círculo.

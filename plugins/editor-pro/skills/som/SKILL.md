@@ -29,7 +29,7 @@ Antes: ler `../editar/regras.md` (§6). Se `montar` não estiver `concluido`, pa
 ## Trilha
 Só se o plano aprovou. Pela emoção da mensagem, 2–3 opções do Pixabay Music ou Mixkit (perguntar antes de baixar). Ensino e saúde: calma (piano, ambient).
 
-**O que o `mixar` já faz sozinho:** fade de entrada e saída; a trilha fica no `volume` sob a fala e **sobe `subida` dB (padrão 4) em cada respiro da voz** (≥0,6 s), com rampas de 0,25 s. Não precisa automatizar volume à mão.
+**O que o `mixar` já faz sozinho:** fade de entrada e saída; a trilha fica **mais baixa sob a fala** (no `volume`) e **volta a subir `subida` dB (padrão 4) em cada respiro da voz** (≥0,6 s), com rampas de 0,25 s: é o ducking, abaixar a música sob a voz e devolver nas pausas. Não precisa automatizar volume à mão.
 
 **Ofício da trilha**
 1. **Uma trilha só é o padrão.** A variação vem do volume (sobe nos respiros, some na pausa), não de trocar a música.
@@ -50,7 +50,7 @@ Só se o plano aprovou. Pela emoção da mensagem, 2–3 opções do Pixabay Mus
   "abaixar": true
 }
 ```
-`de` = segundo em que a seção entra (vai até a próxima); `desde` = de onde tocar a música; `pausas` = silêncio de efeito em `t` por `dur`; `abaixar: false` desliga a subida nos respiros.
+`de` = segundo em que a seção entra (vai até a próxima); `desde` = de onde tocar a música; `pausas` = silêncio de efeito em `t` por `dur`; `abaixar: false` desliga a subida nos respiros (a trilha fica sempre no `volume`).
 
 ## Medição (sempre medir, nunca chutar)
 1. Cada trilha isolada com o mesmo ganho: `ep.py medir _EDITOR-PRO/edicao/media/<trilha>.mp3 --ganho <volume>` → ≈ -24 LUFS (≈10 dB abaixo da voz), nunca abaixo de -30. Duas seções: a mesma loudness, para a troca não pular de volume.

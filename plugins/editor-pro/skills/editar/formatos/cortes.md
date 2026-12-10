@@ -1,6 +1,7 @@
 # cortes (vídeo longo → vários Reels)
 
 Live, podcast, aula ou entrevista que vira 3–5 Reels de 20–60 s. Cada corte é um talking head curto; o que muda é achar os trechos.
+**ASL alvo (duração média de plano, convenção):** 2–4 s, como talking head curto. Aqui o plano conta também a troca visual (punch-in, b-roll, texto novo), não só o corte de imagem.
 
 **Etapas:** todas, mas o `preparar` e o `plano` acontecem UMA vez para o vídeo longo; depois cada corte vira uma pasta própria e segue `montar → som → entregar` como `talking-head`.
 
