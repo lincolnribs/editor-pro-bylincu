@@ -99,7 +99,9 @@ Sim. Tudo no pacote é grátis para uso comercial, complementos e efeitos sonoro
 <details>
 <summary><b>Como atualizo?</b></summary>
 
-Cole no Claude: **"atualiza o Editor Pro"**. Ele segue o passo "Para atualizar" das instruções no fim desta página.
+No Windows, o jeito mais fácil: baixe o [atualizar-editor-pro.bat](https://github.com/lincolnribs/editor-pro-bylincu/raw/main/atualizar-editor-pro.bat), dê dois cliques e reinicie o Claude.
+
+Ou cole no Claude: **"atualiza o Editor Pro"**. Ele segue o passo "Para atualizar" das instruções no fim desta página.
 
 Ou rode no terminal:
 ```
