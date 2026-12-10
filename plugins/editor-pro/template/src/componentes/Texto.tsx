@@ -95,7 +95,13 @@ export const Texto: React.FC<TTexto & { dur: number; deslocar?: number }> = (t) 
     };
   };
   const tamDe = (w: Pal) => fonteDe(w).fontSize as number;
-  const lh = legenda ? 1.05 : 0.98; // entrelinha quase zero
+  // entrelinha quase zero; com maiúscula acentuada (É, Á, Ç) a linha de cima não pode encostar no acento da de baixo
+  const acentoAlto = /[ÁÀÂÃÉÊÍÓÔÕÚ]/.test(t.caixaAlta || t.estilo === "hierarquia" ? t.texto.toUpperCase() : t.texto);
+  const lh = legenda ? 1.05 : acentoAlto ? 1.12 : 0.98;
+  // Espaço entre palavras: ~o espaço real da fonte (0,24 do corpo ficava largo demais em caixa alta).
+  const ESPACO = 0.2;
+  // Folga para acento em maiúscula (Á, Ç, Ê) e para a última letra/itálico: a caixa do glifo cresce, o layout não.
+  const folga: React.CSSProperties = { padding: "0.22em 0.1em 0.08em", margin: "-0.22em -0.1em -0.08em" };
 
   // Tempo de entrada de cada palavra (quadro local).
   let inicioDe = palavras.map((_, k) => (t.tempos?.[k] !== undefined ? q(t.tempos[k] - t.inicio) : k * (U / 2)));
@@ -155,7 +161,7 @@ export const Texto: React.FC<TTexto & { dur: number; deslocar?: number }> = (t) 
   const palavra = (k: number, pi: number, li: number, w: number) => {
     const pal = palavras[k];
     const lf = frame - inicioDe[k];
-    const gap = tamDe(pal) * 0.24;
+    const gap = tamDe(pal) * ESPACO;
     const largura = larguraFixa || lf >= 0 ? w + (pi > 0 ? gap : 0) : 0;
     let css: React.CSSProperties;
     let letra: Visual["letra"];
@@ -181,7 +187,7 @@ export const Texto: React.FC<TTexto & { dur: number; deslocar?: number }> = (t) 
     }
     return (
       <div key={k} style={{ width: largura, flex: "none", boxSizing: "border-box", paddingLeft: pi > 0 ? gap : 0 }}>
-        <span style={{ position: "relative", display: "inline-block", whiteSpace: "pre", ...fonteDe(pal), lineHeight: lh, color: cor, ...css }}>
+        <span style={{ position: "relative", display: "inline-block", whiteSpace: "pre", ...fonteDe(pal), lineHeight: lh, color: cor, ...folga, ...css }}>
           {barra}
           <span style={{ position: "relative" }}>
             {letra && !(lf < 0)
@@ -200,7 +206,7 @@ export const Texto: React.FC<TTexto & { dur: number; deslocar?: number }> = (t) 
     if (!larguraFixa && entrada !== "deslizar") {
       ps.forEach((k, pi) => {
         const lf = frame - inicioDe[k];
-        const w = larg![k] + (pi > 0 ? tamDe(palavras[k]) * 0.24 : 0);
+        const w = larg![k] + (pi > 0 ? tamDe(palavras[k]) * ESPACO : 0);
         if (lf >= 0) desloca += w * alinha * (1 - interpolate(lf, [0, U], [0, 1], { ...clamp, easing: SOFT }));
       });
     }
