@@ -20,7 +20,10 @@ Antes: ler `../editar/regras.md` (§6). Se `montar` não estiver `concluido`, pa
 3. **Sincronia:** impacto no quadro do evento; whoosh com o **pico** no quadro da troca (use `pico` no roteiro); pop, clique e plim começam no evento.
 4. **Respiro:** nada nos ~0,5 s antes do maior impacto. O maior impacto do vídeo vai no gancho.
 5. **Combina com o movimento:** grande e lento → whoosh grave e longo; pequeno e rápido → curto e agudo; número → contador/plim; dinheiro → caixa; foto → obturador.
-6. **Variar:** não repetir o mesmo arquivo em ~20 s.
+6. **Variar:** não repetir o mesmo arquivo em ~20 s. Exceção: sequência rápida (itens de lista, contagem): alterne dois arquivos e desça o `volume` em degraus (ex.: 0.5 → 0.4 → 0.3); o aviso do `conferir` é só informativo, aceitável se justificado.
+6b. **Som real da ação:** ação com som próprio (clique, digitação, obturador, passos) leva o som daquela ação, não um whoosh genérico; sem o arquivo na biblioteca, use `sfx_extra` ou deixe sem som. `beep` e `notificacao` soam como alerta de sistema: só quando o vídeo trata de alerta ou app.
+6c. **Imagem mudou depois do som?** O `t` dos SFX e das `pausas` é segundo absoluto e não acompanha a cena: reconfira todos antes de mixar.
+6d. **Fecho com logo ou cartela** (só se o plano pediu): `riser` opcional até o quadro da marca, `impacto` quando ela assenta e um `sucesso-plim` leve depois.
 7. **Nível:** todos os SFX no mesmo nível entre si, bem abaixo da voz.
 
 ## Biblioteca

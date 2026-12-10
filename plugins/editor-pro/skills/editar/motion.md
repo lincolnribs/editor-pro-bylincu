@@ -42,6 +42,17 @@ Nada chega e para seco. Correntes de passos de U (`corrente()` no template):
 ## Visual
 - Um protagonista por vez. Fundo sólido e limpo quando é tela de motion; interface simulada (cursor, toggle, chip) quando explica produto.
 - Efeitos (glow, raios de luz, 3D, lag) com moderação: 1 ou 2 por peça, nos destaques.
+- **Três camadas** (motion-skills): herói (o que o olho segue), apoio (reage 1–2 f depois: sombra, rótulo) e textura (fundo lento, sem pedir atenção). No máximo ~1/3 dos elementos em movimento ao mesmo tempo; o resto segura.
+- **O que carrega o sentido assenta:** número, nome, preço e marca ficam parados ≥ 2U (contador: 3U; marca no fecho: ≥ 1 s) antes da troca.
+
+## Receita: lower third (nome e cargo)
+Com a peça `Card` (opaca; título 64 px, texto 40 px; posicionada pelo centro `x,y` e `largura`):
+- Ancorada à esquerda: `x = 35 + largura/2`; `y` acima da margem de baixo (450 px no Reels), fora do rosto e da zona proibida do cliente (`conferir` avisa).
+- Entra por `Movimento` "Entra da lateral" (`freio`) com fade; sai com `arranque`. Dura 3–5 s e aparece só 1 vez por pessoa.
+- Não aparece junto de lettering na mesma faixa. Nome em 1 linha, cargo em 1 linha.
+
+## Receita: tipografia cinética (granularidade)
+Escolha pelo clima da frase, com os estilos que o template já tem: calmo → `linha`; energético → `palavra` ou `karaoke`; `letras` só em texto curto (máscara/revelação por letra arrisca cortar acento). Uma palavra por camada, no tempo da fala. Uma granularidade por trecho; mude só na virada.
 
 ## Checklist de motion (entra na conferência)
 - [ ] Tempos em múltiplos de U (ou U/2).

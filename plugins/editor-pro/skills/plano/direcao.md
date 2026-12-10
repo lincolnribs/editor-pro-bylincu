@@ -26,6 +26,13 @@ Misture e renomeie; não use igual em vídeos seguidos do mesmo cliente.
 - **Editorial:** `lateral` com o rosto de lado, tipografia grande e respiro, poucas trocas, `luz`. Sofisticado, premium.
 - **Prova:** `Contador`, `Card` e `Pilula` sustentando números e benefícios, `zoom` no número-chave. Comercial, venda.
 
+### Estilos nomeados (ghost-editor)
+O nome da família é a forma de conversar ("vai de Conversa"). Equivalência com os estilos do ghost-editor: `clean` → Conversa · `editorial`/`cinematic` → Editorial · `meme`/`kinetic`/`pop` → Pulso · `launch`/product-page → Prova · caption-news/news-package → Manchete · explainer/step-deck → Aula.
+- A energia da pessoa decide mais que o tema: aula calma em Pulso soa errado; lançamento animado em Conversa fica sem graça.
+- Não misture os movimentos-assinatura de duas famílias no mesmo vídeo.
+- Mantendo a casa: troque a cor de destaque e a trilha, a ordem e o tipo das cenas, e traga **um** movimento novo por vídeo; o resto é o que já funcionou.
+- Variação do cliente com nome próprio (ex.: "Conversa da Dra. Ana": karaoke lento + `luz` + serifa): grave no `perfil-edicao.md` (campo Ritmo) e use como ponto de partida; o plano só muda o momento-assinatura.
+
 ## Tipografia que quebra o template
 - Misture famílias com intenção: frase na sans, **palavra-chave em serifa itálica** (`destaqueFonte: "serifa"`) para elegância, emoção, sofisticação; na **condensada** (`"impacto"`) para força, número, urgência.
 - Mude a escala de propósito: uma palavra 2× maior diz mais que uma frase inteira em negrito.

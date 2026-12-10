@@ -16,6 +16,7 @@ Editor Pro: um comando para tudo o que é conta (tempo, volume, cor, render). Im
   ep.py cor <videos...>                       mede brilho, temperatura e saturação; sugere a correção
   ep.py transcrever <pasta> [videos...]       Whisper local -> _EDITOR-PRO/transcricao/<nome>.txt (por frase)
   ep.py frases <captions.json>                JSON de palavras -> .txt por frase
+  ep.py muletas <pasta|captions.json...>      só lista candidatos a muleta, repetição e retake (tempo + contexto); não corta nada
   ep.py voz <args do limpar_voz.py>           limpeza de voz + corte de silêncios (DeepFilterNet)
   ep.py doctor                                confere em segundos o que falta no computador
   ep.py exemplo [pasta] [--curvas]            vídeo de demonstração sem bruto (--curvas: as 17 curvas lado a lado)
@@ -533,6 +534,80 @@ def cmd_alinhar(a):
 def cmd_frases(a):
     s, n, l = frases(a[0])
     print(f"ok: {s} ({n} palavras, {l} frases)")
+
+
+# Muletas de fala (pt-BR). Só LISTA candidatos para o Claude decidir; nunca corta nem grava nada.
+_HESITACAO = re.compile(r"^(?:a+h+m*|a+h*n+|ã+h*|hã+|e+h+|é+h+|éé+|h+u?m+|u+h*m+)$")  # ahn, ahm, hum, hmm, ééé, eh, hã...
+_CONTEXTO = {"né", "tipo", "então", "assim", "aí", "sabe", "bom"}  # palavras de verdade: só entram se encostadas em pausa ou repetidas
+_PAUSA_MULETA = 0.25  # s de silêncio antes ou depois que faz uma dessas palavras parecer muleta
+
+
+def _norm_fala(t):
+    return re.sub(r"[^\w]+", "", t.lower(), flags=re.UNICODE)
+
+
+def muletas(arq_json):
+    """Candidatos em um JSON de palavras: [(início, fim, tipo, texto, contexto)]. Palavras como 'é' e 'então' só
+    entram com pausa ao lado; hesitações (ahn, hum, ééé) entram sempre; palavra ou frase repetida em seguida = retake."""
+    ws = palavras(ler_json(arq_json, []))
+    nm = [_norm_fala(w[2]) for w in ws]
+    achados = []
+
+    def contexto(i, n=1):
+        return " ".join(w[2] for w in ws[max(0, i - 3):i]) + " [" + " ".join(w[2] for w in ws[i:i + n]) + "] " + " ".join(w[2] for w in ws[i + n:i + n + 3])
+
+    for i, w in enumerate(ws):
+        n = nm[i]
+        if not n:
+            continue
+        antes = w[0] - ws[i - 1][1] if i else 0  # início e fim do arquivo não contam como pausa
+        depois = ws[i + 1][0] - w[1] if i + 1 < len(ws) else 0
+        colado = antes >= _PAUSA_MULETA or depois >= _PAUSA_MULETA
+        if _HESITACAO.match(n):
+            achados.append((w[0], w[1], "muleta", w[2], contexto(i)))
+        elif n == "é" and (colado or "..." in w[2] or "…" in w[2]):
+            achados.append((w[0], w[1], "muleta?", w[2], contexto(i)))
+        elif n in _CONTEXTO and colado:
+            achados.append((w[0], w[1], "muleta?", w[2], contexto(i)))
+    for i in range(len(ws)):  # repetição imediata: "a gente a gente", "eu eu" (2 a 4 palavras seguidas)
+        for k in (4, 3, 2, 1):
+            if i + 2 * k <= len(ws) and all(nm[i + j] and nm[i + j] == nm[i + k + j] for j in range(k)):
+                achados.append((ws[i][0], ws[i + k - 1][1], "repetição", " ".join(w[2] for w in ws[i:i + k]), contexto(i, 2 * k)))
+                break
+    i = 0
+    while i < len(ws) - 3:  # trecho de 3 palavras que volta logo depois = possível retake
+        trio = nm[i:i + 3]
+        achou = False
+        if all(trio) and len(set(trio)) == 3:
+            for j in range(i + 3, len(ws) - 2):
+                if ws[j][0] - ws[i][0] > 20:
+                    break
+                if nm[j:j + 3] == trio:
+                    achados.append((ws[i][0], ws[i + 2][1], "retake?", " ".join(w[2] for w in ws[i:i + 3]), f"volta em {ws[j][0]:.2f}s: " + contexto(j, 3)))
+                    achou = True
+                    break
+        i += 3 if achou else 1  # não repete o mesmo trecho deslocado de uma palavra
+    return sorted(achados)
+
+
+def cmd_muletas(a):
+    arqs = []
+    for item in a:
+        if os.path.isdir(item):
+            pasta_tr = trabalho(item, "transcricao")
+            base = pasta_tr if os.path.isdir(pasta_tr) else item
+            arqs += sorted(os.path.join(base, f) for f in os.listdir(base) if f.lower().endswith(".json"))
+        elif os.path.isfile(item):
+            arqs.append(item)
+    if not arqs:
+        raise SystemExit("uso: ep.py muletas <pasta do vídeo | captions.json ...>  (precisa de ep.py transcrever antes)")
+    mmss = lambda t: f"{int(t // 60):02d}:{t % 60:05.2f}"
+    for arq in arqs:
+        achados = muletas(arq)
+        print(f"{os.path.basename(arq)}: {len(achados)} candidato(s)")
+        for ini, fim, tipo, texto, ctx in achados:
+            print(f"  {mmss(ini)}-{mmss(fim)}  {tipo:<9} {texto}   ...{ctx}")
+    print("só candidatos: quem decide o corte é o plano (por frase). O Whisper costuma omitir 'ahn' e 'hum': na dúvida, ouça o trecho.")
 
 
 # ---------------- motor (raea) e transcrição ----------------
@@ -1444,7 +1519,7 @@ def conferir(pasta):
 CMDS = {
     "onde": cmd_onde, "config": cmd_config, "novo": cmd_novo, "status": cmd_status, "ver": cmd_ver, "set": cmd_set,
     "etapa": cmd_etapa, "pendencia": cmd_pendencia, "resolver": cmd_resolver, "inventario": cmd_inventario,
-    "converter": cmd_converter, "baixar": cmd_baixar, "folha": cmd_folha, "cor": cmd_cor, "transcrever": cmd_transcrever, "frases": cmd_frases,
+    "converter": cmd_converter, "baixar": cmd_baixar, "folha": cmd_folha, "cor": cmd_cor, "transcrever": cmd_transcrever, "frases": cmd_frases, "muletas": cmd_muletas,
     "voz": cmd_voz, "instalar": cmd_instalar, "projeto": cmd_projeto, "doctor": cmd_doctor, "exemplo": cmd_exemplo, "checar": cmd_checar, "tempos": cmd_tempos, "mixar": cmd_mixar, "marca": cmd_marca, "render": cmd_render, "medir": cmd_medir,
     "sfx": cmd_sfx, "sfx-indice": cmd_sfx_indice, "conferir": cmd_conferir, "historico": cmd_historico,
     "revisar": cmd_revisar, "alinhar": cmd_alinhar,

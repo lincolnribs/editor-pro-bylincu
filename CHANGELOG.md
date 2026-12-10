@@ -1,5 +1,14 @@
 # Novidades
 
+## Não lançado
+- **Regras de edição (base do Scott):** notas por take, ASL por formato, tabela de transições, critério de Murch, cor consistente entre planos, ducking explicado.
+- **Muletas e retakes:** `ep.py muletas` lista candidatos (ahn, hum, tipo, né, repetições) sem cortar nada; regras no preparar, plano e montar, com conferência de cada emenda da voz.
+- **Escolha de takes** por frase, folha de aprovação antes do render final, estilos nomeados mapeados nas 6 famílias.
+- **Motion:** receitas de lower third e tipografia cinética, regra de 1/3, camadas de movimento, B-roll A/B/C em talking head.
+- **Som:** som real da ação, sequências rápidas, reconferir o `t` se a imagem mudou, fecho com riser/impacto/plim.
+- **Entregar:** checklist ampliado (um só), com revisão final embutida.
+- Créditos em `THIRD_PARTY_NOTICES.md`. Sem mudança de versão.
+
 ## 0.2.1-beta — 01/12/2026
 - **Correção:** `ep.py conferir` não quebra mais antes do render (calcula os tempos dos textos antes de conferir) e aponta texto sem tempo em vez de dar erro.
 - **Correção:** vídeo com troca de trilha (`trilha.secoes`) voltou a renderizar; o formato antigo `trilhas` também é conferido.

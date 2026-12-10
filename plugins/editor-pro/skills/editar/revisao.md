@@ -18,4 +18,4 @@ Feita na prévia (montar) e no final (entregar), com duas imagens: a folha (`ep.
 - **Cara de template:** se este quadro coubesse em qualquer vídeo de qualquer cliente, é genérico. Aponte o quê e proponha a troca.
 
 ## Como relatar
-Até 5 pontos, do mais grave para o menos: o que está errado, em que tempo, e a correção concreta (componente, valor). Sem elogio genérico e sem "ficou ótimo": descreva o que foi conferido. Corrija os graves antes de mostrar a prévia ao usuário.
+Até 5 pontos, do mais grave para o menos: o que está errado, em que tempo, e a correção concreta (componente, valor). Sem elogio genérico e sem "ficou ótimo": descreva o que foi conferido. Corrija os graves antes de mostrar a prévia ao usuário (no máximo 3 rodadas; o que sobrar vai ao usuário). O que não deu para verificar (ex.: o som, que você não escuta) vai como "não verificado", não como aprovado.

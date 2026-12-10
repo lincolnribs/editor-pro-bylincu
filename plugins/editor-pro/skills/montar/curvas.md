@@ -32,6 +32,7 @@ O movimento bonito está na **velocidade**, não no caminho. Mesmo trajeto, curv
 - **Duração pela distância:** atravessar a tela 0,6–1 s; deslocamento curto 0,25–0,4 s; escala/pop 0,3 s. Múltiplos de U (8 quadros) quando der.
 - **Curvas que voltam** (`passa_volta`, `estalo`) passam do valor final: em opacidade e escala o `Movimento` já limita; em posição, deixe margem até a borda.
 - **Rastro** (`rastro: true`) só em movimentos rápidos (`pico`, `estalo`, `arranque`): o desfoque segue a velocidade, como o motion blur da câmera.
+- **Regra de 1/3** (motion-skills): nenhum elemento atravessa mais de ~1/3 da tela sem uma chave intermediária ou mudança de escala/opacidade; com 3+ elementos, no máximo ~1/3 em movimento ao mesmo tempo. Cascata de lista: 0,04–0,08 s por item, o grupo todo em menos de ~0,7 s (o `atraso` de 0,05–0,1 s abaixo vale para poucos itens).
 - **Cascata:** vários elementos com a mesma curva e `atraso` de 0,05–0,1 s entre eles parecem um grupo; com curvas diferentes parecem acidente.
 
 ## Modelos de animação (receitas de `passos` para a peça `Movimento`)
@@ -46,6 +47,8 @@ O movimento bonito está na **velocidade**, não no caminho. Mesmo trajeto, curv
 | **Suspense** | `{escala:0.6,opacidade:0}` → `[{ate:{escala:1,opacidade:1},dur:1.4,curva:"segura_meio"}]` |
 | **Atravessa e sai** | `{x:-300}` → `[{ate:{x:540},dur:0.6,curva:"freio"},{ate:{x:1400},dur:0.5,curva:"arranque",espera:1}]` |
 | **Fecho de logo** | `{escala:0.85,opacidade:0}` → `[{ate:{escala:1,opacidade:1},dur:2,curva:"freia_deriva"}]` |
+| **Antecipa e salta** (botão, ícone; não testado em render) | `{escala:1}` → `[{ate:{escala:0.92},dur:0.1,curva:"ease_out"},{ate:{escala:1.12},dur:0.25,curva:"estalo"},{ate:{escala:1},dur:0.2,curva:"suave"}]` |
+| **Lower third** | `{x:-300,opacidade:0}` → `[{ate:{x:<35+largura/2>,opacidade:1},dur:0.5,curva:"freio"},{ate:{x:-300,opacidade:0},dur:0.35,curva:"arranque",espera:3}]` (peça `Card`) |
 | **Balanço** | `{rot:-8}` → `[{ate:{rot:4},dur:0.3,curva:"pico_suave"},{ate:{rot:0},dur:0.3,curva:"suave"}]` |
 
 Varie o modelo entre vídeos do mesmo cliente (o histórico evita repetir); a curva principal fica a mesma, é a assinatura dele.
