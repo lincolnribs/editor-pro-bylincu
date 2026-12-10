@@ -259,19 +259,49 @@ def blocos_de_texto(rot):
     return out
 
 
-def cena_textos(rot, blocos, fcss, nomes, carregar):
+def tema_js(rot, nomes):
     tema = rot.get("tema") or {}
-    dur = float(rot["duracao"])
     fam = lambda f, padrao: f'"{nomes.get(f, nomes.get(padrao, "EP Montserrat"))}", "EP Montserrat", sans-serif'
-    T = {
+    return {
         "familia": fam(tema.get("fonte") or "Montserrat", "Montserrat"),
         "impacto": fam(tema.get("fonteImpacto") or "Anton", "Anton"),
         "serifa": fam(tema.get("fonteSerifa") or "Instrument Serif", "Instrument Serif"),
         "peso": tema.get("peso", 800), "cor": tema.get("cor", "#FFFFFF"), "destaque": tema.get("destaque", "#B8E351"),
         "fundo": tema.get("fundo"), "corSobreFundo": tema.get("corSobreFundo"), "sobreDestaque": tema.get("corSobreDestaque", "#050607"),
+        "corSobreDestaque": tema.get("corSobreDestaque", "#050607"),
         "tamanho": tema.get("tamanho", 92), "tamanhoLegenda": tema.get("tamanhoLegenda", 48), "sombra": bool(tema.get("sombra")),
         "faixaY": rot.get("faixaY", 1120), "altura": H, "largura": W, "topo": TOPO_SEGURO, "baseSegura": BASE_SEGURA, "margemX": MARGEM_X,
     }
+
+
+def cena_peca(rot, k, p, fcss, nomes, carregar):
+    cid = f"peca{k + 1}"
+    dur = max(1 / FPS, float(p["fim"]) - float(p["inicio"]))
+    with open(os.path.join(HF, "pecas", "pecas.js"), encoding="utf-8") as f:
+        lib = f.read()
+    dados = (f"var TEMA = {json.dumps(tema_js(rot, nomes), ensure_ascii=False)};" + chr(10) +
+             f"var CARREGAR = {json.dumps(carregar, ensure_ascii=False)};" + chr(10) +
+             f"var PECA = {json.dumps({'id': cid, 'nome': p['nome'], 'props': p.get('props') or {}, 'dur': round(dur, 4)}, ensure_ascii=False)};")
+    return cid, dur, f"""<template>
+  <style>
+{fcss}
+    #root {{ position: absolute; inset: 0; pointer-events: none; }}
+    #{cid}-palco {{ position: absolute; inset: 0; }}
+  </style>
+  <div id="root" data-composition-id="{cid}" data-width="{W}" data-height="{H}" data-duration="{round(dur, 3)}">
+    <div id="{cid}-palco" data-layout-allow-overflow></div>
+  </div>
+  <script>
+{dados}
+{lib}
+  </script>
+</template>
+"""
+
+
+def cena_textos(rot, blocos, fcss, nomes, carregar):
+    dur = float(rot["duracao"])
+    T = tema_js(rot, nomes)
     with open(os.path.join(HF, "textos", "motor.js"), encoding="utf-8") as f:
         motor = f.read()
     dados = (f"var CENA = \"textos\";\nvar TEMA = {json.dumps(T, ensure_ascii=False)};\n"
@@ -477,8 +507,26 @@ def montar(pasta, ep):
                      f'data-track-kind="captions" data-width="{W}" data-height="{H}"></div>  <!-- {estilo} -->')
 
     blocos = blocos_de_texto(rot)
-    if blocos:
+    pecas = rot.get("pecas") or []
+    if blocos or pecas:
         tcss, nomes, carregar = faces(rot, os.path.join(proj, "media"), os.path.join(hf, "assets", "fonts"))
+    with open(os.path.join(HF, "pecas", "pecas.js"), encoding="utf-8") as f:
+        conhecidas = set(re.findall(r"^    (\w+): function", f.read(), re.M))
+    feitas, puladas = 0, []
+    for k, p in enumerate(pecas):
+        if p.get("nome") not in conhecidas:
+            puladas.append(p.get("nome"))
+            continue
+        cid, pdur, html_p = cena_peca(rot, k, p, tcss, nomes, carregar)
+        with open(os.path.join(hf, "compositions", f"{cid}.html"), "w", encoding="utf-8") as f:
+            f.write(html_p)
+        hosts.append(f'      <div id="{cid}" class="peca" style="z-index:{40 if p["nome"] == "Fundo" else 41 + k}" data-composition-id="{cid}" '
+                     f'data-composition-src="compositions/{cid}.html" data-start="{round(float(p["inicio"]), 3)}" data-duration="{round(pdur, 3)}" '
+                     f'data-track-index="{4 + k % 3}" data-track-kind="graphics" data-width="{W}" data-height="{H}"></div>  <!-- {p["nome"]} -->')
+        feitas += 1
+    if puladas:
+        print(f"aviso: peça(s) ainda sem versão HyperFrames, fora do vídeo: {', '.join(sorted(set(puladas)))}")
+    if blocos:
         with open(os.path.join(hf, "compositions", "textos.html"), "w", encoding="utf-8") as f:
             f.write(cena_textos(rot, blocos, tcss, nomes, carregar))
         hosts.insert(0, f'      <div id="textos" class="txt" data-composition-id="textos" data-composition-src="compositions/textos.html" '
@@ -523,6 +571,8 @@ def montar(pasta, ep):
     partes = []
     if blocos:
         partes.append(f"{len(blocos)} texto(s) do roteiro")
+    if feitas:
+        partes.append(f"{feitas} peça(s)")
     if trechos:
         partes.append("legenda: " + ", ".join(f"{de:.1f}-{ate:.1f}s {e}" for de, ate, e in trechos))
     print(f"ok: projeto HyperFrames em {hf} ({'; '.join(partes) or 'só imagem'})")
