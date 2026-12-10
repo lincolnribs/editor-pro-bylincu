@@ -1,6 +1,7 @@
 # Novidades
 
-## Não lançado
+## 0.3.0-beta — 10/12/2026
+- **Motor HyperFrames (em teste, ganhando o lugar do raea):** além da legenda, já faz punch-in nos cortes, clipes, B-roll, os textos do roteiro (7 estilos, 6 entradas) e as 12 peças padrão. Faltam transições, acabamento, fecho e peças sob medida; o raea segue como padrão.
 - **Navegador (Playwright):** o plugin traz o servidor do Playwright. No plano, o Claude abre perfil, site ou referência, tira prints e puxa cores e fontes para a identidade do cliente.
 - **Fontes:** pacote com 14 famílias (Poppins, DM Sans, Roboto, Roboto Condensed, Sora, Space Grotesk, Syne, Bebas Neue, Bangers, Playfair Display, Libre Caslon Condensed, além de Montserrat, Anton e Instrument Serif), com catálogo de quando usar cada uma. Use pelo nome no tema; funciona no raea e no HyperFrames.
 
