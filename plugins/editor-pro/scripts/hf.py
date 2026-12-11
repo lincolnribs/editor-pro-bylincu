@@ -566,9 +566,11 @@ def montar(pasta, ep):
     shutil.copy2(os.path.join(HF, "assets", "grao.png"), os.path.join(hf, "assets", "grao.png"))
     trs = list(rot.get("transicoes") or [])
     trs += [{"t": c["inicio"], "tipo": c["entrada"]} for k, c in enumerate(rot.get("clipes") or []) if k > 0 and c.get("entrada") not in (None, "corte")]
-    if any(t.get("tipo") == "luz" for t in trs):
-        print("aviso: transição \"luz\" (light leak) saiu do Editor Pro: virou corte. Use zoom, camera, flash, blur ou obturador.")
-    trs = [t for t in trs if t.get("tipo") in ("flash", "blur", "obturador", "zoom", "camera")]
+    TIPOS = ("flash", "blur", "obturador", "zoom", "camera", "chicote", "luz", "mergulho")
+    for t in trs:
+        if t.get("tipo") not in TIPOS + ("corte", None):
+            print(f"aviso: transição desconhecida \"{t.get('tipo')}\" em {t.get('t')}s virou corte ({', '.join(TIPOS)})")
+    trs = [t for t in trs if t.get("tipo") in TIPOS]
     acab = rot.get("acabamento") or {}
     fecho = dict(rot["fecho"]) if rot.get("fecho") else None
     tema = rot.get("tema") or {}
@@ -576,6 +578,16 @@ def montar(pasta, ep):
                '        <div id="camera" style="position:absolute; inset:0">', camada, '        </div>', '      </div>']
     if any(t["tipo"] == "flash" for t in trs):
         camadas.append('      <div id="tr-flash" style="position:absolute; inset:0; z-index:20; background:#fff; opacity:0"></div>')
+    if any(t["tipo"] == "chicote" for t in trs):  # borrão só num eixo (o CSS blur() é igual nos dois)
+        camadas.append('      <svg width="0" height="0" style="position:absolute"><filter id="ep-chicote" x="-10%" y="-10%" width="120%" height="120%">'
+                       '<feGaussianBlur id="ep-chicote-b" stdDeviation="0 0" edgeMode="duplicate"/></filter></svg>')
+    if any(t["tipo"] == "luz" for t in trs):
+        camadas.append('      <div id="tr-luz-a" style="position:absolute; inset:0; z-index:22; pointer-events:none; mix-blend-mode:screen; opacity:0"></div>')
+        camadas.append('      <div id="tr-luz-b" style="position:absolute; left:-30%; right:-30%; top:6%; height:7%; z-index:22; pointer-events:none; mix-blend-mode:screen; opacity:0; '
+                       'filter:blur(28px); background:linear-gradient(90deg, rgba(255,170,90,0), rgba(255,210,150,0.9) 50%, rgba(255,170,90,0))"></div>')
+    if any(t["tipo"] == "mergulho" for t in trs):
+        camadas.append('      <div id="tr-radial" style="position:absolute; inset:0; z-index:20; pointer-events:none; '
+                       '-webkit-mask-image:radial-gradient(circle at 50% 42%, transparent 16%, #000 60%); mask-image:radial-gradient(circle at 50% 42%, transparent 16%, #000 60%)"></div>')
     if any(t["tipo"] == "blur" for t in trs):
         camadas.append('      <div id="tr-blur" style="position:absolute; inset:0; z-index:20"></div>')
     if any(t["tipo"] == "obturador" for t in trs):

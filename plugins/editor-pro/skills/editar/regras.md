@@ -54,7 +54,7 @@ Lidas uma vez por sessão por todas as etapas. Depois delas, leia `~/.editor-pro
   10. **Cor de celular:** toda base passa por um `cor` (estilo do motor) escolhido para o cliente; nunca a cor crua do bruto.
 - **Sombra:** só quando ajuda (fundo de vídeo que não deixa ler); no bloco, nunca palavra a palavra; entra depois da entrada, com fade. Sem gradiente nem sombra colorida sobre o vídeo.
 - **Animação fluida:** curva 65/65, nada para seco, nada congela, nada "dobrado" (fantasma do mesmo texto). Conferir quadro a quadro entradas e saídas de números e cards. Detalhes em `motion.md`.
-- **Transições sempre**, escolhidas pelo contexto (corte, blur, flash, flash só no personagem, zoom, obturador, câmera), rápidas e com a cara do cliente; não repetir a mesma em sequência.
+- **Transições sempre**, escolhidas pelo contexto (corte, blur, flash, flash só no personagem, zoom, obturador, câmera, chicote, luz, mergulho), rápidas e com a cara do cliente; não repetir a mesma em sequência.
 - **Sem buraco entre cenas:** a fala da cena seguinte entra junto com a transição.
 - **Ritmo:** gancho com movimento em 1–2 s; algo novo a cada 2–4 s (≈1,3 s nos trechos de motion); b-roll ilustrando a fala.
 - **Não afirmar dado não confirmado** pelo cliente (preço, prazo, duração, números). Na dúvida, só o que a pessoa fala.

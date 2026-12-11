@@ -52,7 +52,7 @@ Tabela por cena: `c01`… · take e trecho (s) · duração · texto na tela (es
 - **Em talking head, três tratamentos por trecho:** A = a pessoa sozinha; B = a pessoa com apoio em cima (peça, texto ou b-roll pequeno na faixa livre ou nas bordas); C = cobertura inteira (`broll` ou `Fundo`). Alterne; não deixe mais de ~2 trechos seguidos no mesmo tratamento.
 - **Transição em toda troca**, escolhida pela energia do momento, sem repetir em sequência.
 
-**Qual transição (as 6 do motor):**
+**Qual transição (as 9 do motor):**
 
 | Transição | Quando usar | Cuidado |
 |---|---|---|
@@ -61,7 +61,10 @@ Tabela por cena: `c01`… · take e trecho (s) · duração · texto na tela (es
 | `blur` | Troca suave entre ideias ou cenas, clima calmo, esconder uma emenda | Não usar em ritmo rápido; conferir que nenhum texto atravessa o desfoque |
 | `zoom` (zoom-in) | Aproximar um conceito, número ou produto; dar energia à troca | Acelera para dentro e assenta; não exagerar a `forca` a ponto de perder qualidade |
 | `obturador` | Corte seco com energia alta, cara de jornal (Manchete) | Fecha em preto: rápido, para não parecer buraco entre cenas |
-| `camera` (chicote) | Mudança de lugar, ideia ou ritmo; público jovem (Pulso) | Direção (`direcao`) coerente entre a saída e a entrada; curto (0,25–0,5 s) |
+| `chicote` (whip pan) | Mudança de lugar ou de assunto com energia; varejo, evento, fitness | Borrão só na direção (`direcao`); a fala não pode estar no meio de uma palavra no corte |
+| `luz` (light leak) | Memória, emoção, virada quente, evento, aftermovie; abre ou fecha um bloco | Aparece mais em cena escura; no máximo 2 por vídeo |
+| `mergulho` | Entrar num detalhe, número ou produto; gancho e revelação | Uma vez por vídeo; texto fora do centro desfoca junto |
+| `camera` (deslize) | Mudança de ideia ou ritmo, mais suave que o `chicote`; público jovem (Pulso) | Direção (`direcao`) coerente entre a saída e a entrada; curto (0,25–0,5 s) |
 
 - **Trilha** pela emoção: escolha uma (`../editar/bancos.md`) e ponha o nome e o link no plano; o "sim" do plano vale para baixar. **SFX** só nas ações visíveis.
 - **Cor e enquadramento:** um `cor` do motor para o cliente (preset pelo segmento, `../montar/roteiro.md`) e o punch por intenção com `enquadrar` se a pessoa está pequena; a palavra-gatilho de cada bloco ganha `punchEm`.
@@ -71,7 +74,7 @@ Tabela por cena: `c01`… · take e trecho (s) · duração · texto na tela (es
 ## Componentes do template (pelo nome)
 - **Estilos de texto:** `linha` · `karaoke` · `palavra` · `hierarquia` · `marca-texto` · `caixa` · `lateral`. **Entradas:** `corte` (padrão) · `pop` · `mascara` · `tracking` · `deslizar` · `onda` · `maquina` · `letras` · `blur` (raro). Tipos: `lettering` · `legenda` · `impacto`. Mais `tamanho`, `y`, `centro`, `caixaAlta`, `cor`.
 - **Destaque:** `destaqueFonte` `serifa` (itálico) ou `impacto` (condensada). **Acabamento:** `grao` · `vinheta` · `deriva`.
-- **Peças:** `Pilula` · `Card` · `Vidro` (glassmorphism sobre vídeo) · `Contador` · `Lista` · `Fundo` · argumento: `Comparacao` (antes × depois) · `Ranking` · `Mito` (riscado + verdade) · `Checklist` · `Medidor` · `Etapas` (linha do tempo) · `Busca` (pergunta digitando) · `Movimento` (qualquer elemento animado por um modelo de `montar/curvas.md`: entra da lateral, carimbo, pop, degraus, suspense...). No plano, diga a curva principal do vídeo (ex.: `pico`) e o modelo de cada movimento. Peça pronta antes de peça sob medida: só crie uma nova se nenhuma servir. **Transições:** `corte` · `flash` · `blur` · `zoom` · `obturador` · `camera`. **Fechos:** `logo` · `fade` · `cartela`.
+- **Peças:** `Pilula` · `Card` · `Vidro` (glassmorphism sobre vídeo) · `Contador` · `Lista` · `Fundo` · argumento: `Comparacao` (antes × depois) · `Ranking` · `Mito` (riscado + verdade) · `Checklist` · `Medidor` · `Etapas` (linha do tempo) · `Busca` (pergunta digitando) · `Movimento` (qualquer elemento animado por um modelo de `montar/curvas.md`: entra da lateral, carimbo, pop, degraus, suspense...). No plano, diga a curva principal do vídeo (ex.: `pico`) e o modelo de cada movimento. Peça pronta antes de peça sob medida: só crie uma nova se nenhuma servir. **Transições:** `corte` · `flash` · `blur` · `zoom` · `obturador` · `camera` · `chicote` · `luz` · `mergulho`. **Fechos:** `logo` · `fade` · `cartela`.
 
 ## Complementos
 Com a direção decidida, siga `../editar/complementos.md`: escolha você os que servem a ela (ou nenhum), grave e diga no plano em que cena entram.

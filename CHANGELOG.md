@@ -1,5 +1,12 @@
 # Novidades
 
+## 0.4.3-beta — 11/12/2026
+- **Três transições novas**, feitas em CSS e SVG (sem WebGL, sem nada da internet), a partir do visual dos blocos do catálogo do HyperFrames:
+  - `chicote`: whip pan com borrão só na direção do movimento;
+  - `luz`: light leak quente vindo do canto, cobrindo o corte (o light leak volta);
+  - `mergulho`: zoom que acelera com as bordas borradas e o centro nítido.
+- Transição desconhecida vira corte com aviso.
+
 ## 0.4.2-beta — 11/12/2026
 - **Repertório do autor** (`skills/editar/repertorio.md`): análise crítica de 60 artes, 8 motions e 15 vídeos do portfólio do autor, virada em técnicas com nome (texto atrás do produto, repetição em pilha, objeto que sai da moldura, interface como moldura, carro anotado, P&B → cor...), sistema de marca em 5 elementos, receitas por segmento para quando o cliente não tem identidade, ritmo medido por formato e a lista dos erros a evitar. O diretor, o plano e o conferente leem.
 - **Sem identidade não é mais estilo neutro:** o diretor parte do conceito que o nome ou o assunto sugerem e da receita do segmento.

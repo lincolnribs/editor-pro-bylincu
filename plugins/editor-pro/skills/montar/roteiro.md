@@ -15,7 +15,7 @@ Arquivo `_EDITOR-PRO/edicao/roteiro.json`. Tempos em **segundos** na linha do te
   "base": {"arquivo": "base.mp4", "trechos": [/* base.cortes.json */], "punchIn": true},
   "clipes": [{"arquivo": "reel/c01.mp4", "inicio": 0, "fim": 2.2, "entrada": "flash", "zoom": [1, 1.06], "mudo": true}],
   "broll": [{"arquivo": "midia/obra.mp4", "inicio": 5.2, "fim": 7.8, "desde": 1.0}],
-  "transicoes": [{"t": 5.2, "tipo": "blur"}, {"t": 9.0, "tipo": "camera", "direcao": "esquerda"}],
+  "transicoes": [{"t": 5.2, "tipo": "luz"}, {"t": 9.0, "tipo": "chicote", "direcao": "esquerda"}, {"t": 14.1, "tipo": "mergulho", "forca": 0.8}],
   "textos": [{"texto": "Isso muda | tudo no seu negócio", "estilo": "hierarquia", "entrada": "corte", "destaque": ["tudo"]}],
   "cor": {"preset": "bright-pop", "intensidade": 0.6, "grao": 0.12, "vinheta": 0.12},
   "pecas": [{"nome": "Contador", "inicio": 10.4, "fim": 13.6, "props": {"ate": 1200, "prefixo": "+", "y": 1100}}],

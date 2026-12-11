@@ -8,7 +8,7 @@ O Editor Pro monta tudo no HyperFrames (HTML renderizado em vídeo). Você escre
 - **Legenda contínua** (opcional): só com o bloco `legenda` no roteiro, um estilo do catálogo por trecho. Não use junto com `textos` que já legendam a fala toda.
 - **Fontes:** `tema.fonte` pelo nome do catálogo (`template/media/fontes/catalogo.json`) ou o arquivo do cliente (`arquivoFonte`).
 - **Peças** (`pecas`): Pilula, Card, Vidro, Contador, Lista, Fundo, Comparacao, Ranking, Mito, Checklist, Medidor, Etapas, Busca e Movimento (`hyperframes/pecas/`). Sem "respiração" parada (sinal de IA).
-- **Transições** (`transicoes`, e `entrada` dos clipes): corte, flash, blur, obturador, zoom e camera (`hyperframes/camera.js`). Não há light leak (`luz`): vira corte, com aviso.
+- **Transições** (`transicoes`, e `entrada` dos clipes): corte, flash, blur, obturador, zoom, camera, `chicote` (whip pan com borrão só na direção, filtro SVG), `luz` (light leak quente vindo do canto de cima, cobre o corte) e `mergulho` (zoom com bordas borradas e centro nítido), em `hyperframes/camera.js`, sem WebGL. Os blocos de transição do catálogo do HyperFrames (`hyperframes add`) são demos 1920x1080 que puxam GSAP e fontes da internet e misturam duas cenas separadas: não use direto; adapte o visual no `camera.js`.
 - **Acabamento** (`acabamento`): grão (textura de ruído), vinheta e deriva. **Fecho** (`fecho`): logo, fade e cartela.
 
 ## Legenda contínua

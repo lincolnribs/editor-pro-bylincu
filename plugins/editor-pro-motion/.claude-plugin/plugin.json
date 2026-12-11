@@ -1,6 +1,6 @@
 {
   "name": "editor-pro-motion",
-  "version": "0.4.2-beta",
+  "version": "0.4.3-beta",
   "description": "Complementos opcionais do Editor Pro: motion contínuo (motionmaxxing), logo animado (pixel2motion) e efeitos sobre a pessoa (effects). Só entram quando o Editor Pro chama.",
   "author": { "name": "Lincu" },
   "homepage": "https://github.com/lincolnribs/editor-pro-bylincu",

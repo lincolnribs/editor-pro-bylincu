@@ -49,7 +49,7 @@ Formato: técnica · quando · como fazer no motor (peça pronta, `extras.js`, c
 
 ### Transições com motivo
 - **Wipe de faixas de cor** (a bandeira varre a tela) · série, catálogo.
-- **Chicote com borrão de movimento** para o plano seguinte · energia, mudança de lugar · `camera`.
+- **Chicote com borrão de movimento** para o plano seguinte · energia, mudança de lugar · transição `chicote`.
 - **P&B → cor** · virada de sentido.
 - **Rotação do produto** (o pote gira e a outra face vira a cena) · produto.
 - **Papel rasgado revelando** · notícia, mudança.
@@ -81,7 +81,7 @@ Quando não há `design.json`, perfil nem referência, comece pela receita do se
 | **Automotivo** | carro em cenário real, cor da montadora, tarjas | caixa por linha, tracking que fecha, nome do modelo enorme | drone, chicote, carro anotado, mosaico | cartela da loja com contatos e CTA |
 | **Saúde / jurídico / autoridade** | tons sóbrios, B-roll do próprio consultório | sans + serifa itálica na palavra de peso, legenda grande | punch-in, P&B pontual, ícones explicando | logo com símbolo animado, CTA de agendamento |
 | **Agro / indústria** | verde-preto, linhas HUD, aéreo | caixa-alta espaçada, número gigante ("+25 ANOS") | paralaxe de letras vazadas, radar, P&B → cor | logo com brilho sobre pôr do sol |
-| **Evento / festa** | cor da data, confete, letreiro 3D | data em bloco, repetição em pilha | cortes de 0,6 s, light leak, espelho | data + local + "garanta já" |
+| **Evento / festa** | cor da data, confete, letreiro 3D | data em bloco, repetição em pilha | cortes de 0,6 s, `luz` (light leak), `chicote`, espelho | data + local + "garanta já" |
 | **Varejo / e-commerce** | produto em uso real (não só render) | numeração 1-2-3, rótulo do produto | wipe de cor, produto girando, 1 vira 3 | produto + preço + loja |
 | **Imobiliário** | dourado/preto, arquitetura, painéis | itálico elegante, tracking | tríptico de painéis deslizando, contenção | cartela com símbolo animado |
 | **Fitness** | externa saturada, ângulo baixo | caixa-alta com 1 palavra na cor, título atrás da pessoa | câmera junto, partículas, chicote | CTA com energia |

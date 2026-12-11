@@ -1,6 +1,7 @@
 // Câmera e camadas do vídeo inteiro (porta de Transicoes.tsx, Acabamento.tsx e Fechos.tsx do raea).
 // Tudo é função do quadro: um tween de relógio na timeline main chama quadro(f) a cada quadro buscado.
-// Transições: corte · flash · blur · obturador · zoom · camera (a "luz" / light leak saiu do Editor Pro).
+// Transições: corte · flash · blur · obturador · zoom · camera · chicote (whip pan com borrão direcional) ·
+// luz (light leak quente) · mergulho (zoom com bordas borradas e centro nítido). Tudo em CSS/SVG, sem WebGL.
 // DADOS = {fps, total, largura, transicoes, deriva, grao, fecho}
 (function () {
   var D = DADOS, FPS = D.fps, U = 8;
@@ -46,15 +47,16 @@
   var DIR = { esquerda: [-1, 0], direita: [1, 0], cima: [0, -1], baixo: [0, 1] };
   var $ = function (id) { return document.getElementById(id); };
   var camera = $("camera"), deriva = $("deriva"), flash = $("tr-flash"), desfoque = $("tr-blur"),
-    obtA = $("tr-obt-a"), obtB = $("tr-obt-b"), grao = $("grao");
+    obtA = $("tr-obt-a"), obtB = $("tr-obt-b"), grao = $("grao"),
+    luzA = $("tr-luz-a"), luzB = $("tr-luz-b"), radial = $("tr-radial"), chic = $("ep-chicote-b");
   var trs = (D.transicoes || []).map(function (t) { return { f: Math.round(t.t * FPS), tipo: t.tipo, forca: t.forca == null ? 1 : t.forca, dir: DIR[t.direcao || "esquerda"] }; });
 
   function quadro(f) {
     // câmera das transições zoom/camera
-    var escala = 1, x = 0, y = 0, blur = 0, fl = 0, bk = 0, ob = 0;
+    var escala = 1, x = 0, y = 0, blur = 0, fl = 0, bk = 0, ob = 0, dx = 0, dy = 0, lz = 0, lzp = 0, rb = 0, brilho = 1;
     trs.forEach(function (tr) {
       var t = tr.f, k = tr.forca;
-      if (f < t - U || f > t + U * 2) return;
+      if (f < t - U * 1.5 || f > t + U * 3) return;
       if (tr.tipo === "zoom") {
         escala *= f < t ? interp(f, [t - U, t], [1, 1 + 0.25 * k], SAIDA) : interp(f, [t, t + U * 2], [1 + 0.12 * k, 1], CHEGADA);
         blur = Math.max(blur, interp(f, [t - 4, t, t + 4], [0, 8 * k, 0]));
@@ -63,6 +65,23 @@
         x += d * tr.dir[0]; y += d * tr.dir[1];
         escala *= 1 + (2 * Math.abs(d)) / D.largura + 0.02;
         blur = Math.max(blur, interp(f, [t - U / 2, t, t + U / 2], [0, 14 * k, 0]));
+      } else if (tr.tipo === "chicote") {
+        // whip pan: acelera para um lado, borrão só na direção do movimento; no corte vem do lado oposto e freia
+        var c = f < t ? interp(f, [t - U * 0.75, t], [0, 1], SAIDA) : interp(f, [t, t + U * 1.5], [1, 0], CHEGADA);
+        var lado = f < t ? 1 : -1, desl = 0.24 * D.largura * k * c * lado;
+        x += desl * tr.dir[0]; y += desl * tr.dir[1];
+        escala *= 1 + 0.5 * c * k + 0.02;
+        var bb = 90 * k * Math.pow(c, 0.7);
+        dx = Math.max(dx, bb * Math.abs(tr.dir[0])); dy = Math.max(dy, bb * Math.abs(tr.dir[1]));
+      } else if (tr.tipo === "luz") {
+        // light leak: luz quente estoura de um canto, um risco de flare atravessa, a imagem superexpõe e o corte some no pico
+        var v = f < t ? interp(f, [t - U * 1.5, t], [0, 1], SOFT) : interp(f, [t, t + U * 3], [1, 0], SOFT);
+        lz = Math.max(lz, v * k); lzp = (f - (t - U * 1.5)) / (U * 4.5);
+        brilho = Math.max(brilho, 1 + 0.18 * v * k);
+      } else if (tr.tipo === "mergulho") {
+        // zoom que acelera para dentro com as bordas borradas (centro nítido) e assenta do outro lado
+        escala *= f < t ? interp(f, [t - U, t], [1, 1 + 0.4 * k], SAIDA) : interp(f, [t, t + U * 2], [1 + 0.18 * k, 1], CHEGADA);
+        rb = Math.max(rb, interp(f, [t - U, t, t + U * 1.5], [0, 26 * k, 0], EASE));
       } else if (tr.tipo === "flash") {
         fl = Math.max(fl, interp(f, [t - 2, t, t + U], [0, 0.7 * k, 0]));
       } else if (tr.tipo === "blur") {
@@ -72,7 +91,18 @@
       }
     });
     camera.style.transform = "translate(" + x + "px," + y + "px) scale(" + escala + ")";
-    camera.style.filter = blur > 0.05 ? "blur(" + blur + "px)" : "none";
+    var filtros = [];
+    if (chic && (dx > 0.3 || dy > 0.3)) { chic.setAttribute("stdDeviation", dx.toFixed(1) + " " + dy.toFixed(1)); filtros.push("url(#ep-chicote)"); }
+    if (blur > 0.05) filtros.push("blur(" + blur + "px)");
+    if (brilho > 1.001) filtros.push("brightness(" + brilho.toFixed(3) + ") saturate(" + (1 + (brilho - 1) * 0.6).toFixed(3) + ")");
+    camera.style.filter = filtros.length ? filtros.join(" ") : "none";
+    if (luzA) {
+      luzA.style.opacity = lz.toFixed(3); luzB.style.opacity = (lz * 0.6).toFixed(3);  // o risco fica no terço de cima: flare sobre o rosto vira mancha
+      var cx = 118 - 40 * Math.max(0, Math.min(1, lzp)), cy = -12 + 18 * Math.max(0, Math.min(1, lzp));
+      luzA.style.background = "radial-gradient(80% 62% at " + cx + "% " + cy + "%, rgba(255,196,120,1) 0%, rgba(255,112,36,0.95) 26%, rgba(232,48,52,0.5) 54%, rgba(200,30,60,0) 82%)";
+      luzB.style.transform = "translateX(" + (-30 + 60 * lzp) + "%) rotate(-14deg)";
+    }
+    if (radial) radial.style.backdropFilter = radial.style.webkitBackdropFilter = rb > 0.05 ? "blur(" + rb.toFixed(1) + "px)" : "none";
     if (D.deriva) {
       var p = f / Math.max(1, D.total * FPS);
       deriva.style.transform = "translate(" + Math.sin(f / 90) * 6 + "px," + Math.cos(f / 120) * 4 + "px) scale(" + (1.02 + 0.03 * p) + ")";
