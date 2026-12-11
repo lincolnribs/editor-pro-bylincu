@@ -15,7 +15,7 @@ takes.txt: uma linha por trecho, "caminho/do/take.mp4 inicio fim" (segundos).
 Caminhos com espaço: use aspas ("Vídeo Bruto/C1173.MP4" 1.0 5.4).
 
 Gera também SAIDA.cortes.json com cada trecho mantido (arquivo, início, fim,
-quadro inicial na saída) para reposicionar legenda/lettering no Remotion.
+quadro inicial na saída) para reposicionar legenda/lettering no roteiro.
 """
 import argparse
 import json

@@ -11,3 +11,4 @@ node_modules/
 assets/marca/brandbook.html
 .venv/
 _planejamento*/
+.playwright-mcp/

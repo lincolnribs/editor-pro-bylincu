@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/readme/selos.png" alt="Beta · Claude Code e Antigravity · Render na sua GPU · Em português · Ferramentas grátis" width="100%">
+  <img src="assets/readme/selos.png" alt="Beta · Claude Code e Antigravity · Render no seu computador · Em português · Ferramentas grátis" width="100%">
 </p>
 
 ---
@@ -16,7 +16,7 @@ https://github.com/user-attachments/assets/...
 ## ✅ O que você precisa ter
 
 - **Claude Code** (qualquer plano pago do Claude) ou **Google Antigravity** (em teste, veja abaixo).
-- **Computador** Windows, macOS ou Linux, com placa de vídeo que tenha DirectX 12 ou Vulkan (quase todas de 2016 para cá) e uns 5 GB livres.
+- **Computador** Windows, macOS ou Linux, com uns 5 GB livres. Não precisa de placa de vídeo: o render usa o Chrome do HyperFrames.
 - **Node.js 18+, Python 3.10+ e ffmpeg.** Não sabe se tem? Na primeira vez o Editor Pro confere sozinho (`ep.py doctor`), diz o que falta e instala com a sua permissão.
 
 Para testar sem vídeo nenhum, peça ao Claude: **"roda o exemplo do Editor Pro"** (`ep.py exemplo`). Ele monta um vídeo de 21 s com as peças prontas.
@@ -41,7 +41,7 @@ Não precisa de conta, login nem chave.
   <img src="assets/readme/etapas.png" alt="1 Organiza: prepara os vídeos brutos. 2 Planeja: monta o roteiro e você aprova. 3 Edita: corta, limpa a voz e anima os textos. 4 Sonoriza: trilha e efeitos no tempo certo. 5 Entrega: revisa e exporta o vídeo pronto." width="100%">
 </p>
 
-Uma etapa de cada vez, todas na mesma conversa: o Claude guarda a identidade do cliente e tudo o que você já aprovou do começo ao fim. Se parar no meio, é só chamar `/editar` que ele continua de onde parou.
+Tudo na mesma conversa, e você só para duas vezes (o plano e a prévia): o Claude guarda a identidade do cliente e tudo o que você já aprovou do começo ao fim. Se parar no meio, é só chamar `/editar` que ele continua de onde parou.
 
 ## ✨ O que deixa o vídeo premium
 
@@ -49,7 +49,7 @@ Uma etapa de cada vez, todas na mesma conversa: o Claude guarda a identidade do 
   <img src="assets/readme/premium.png" alt="Voz limpa, texto animado no ritmo da fala, transições profissionais, animações suaves, cor corrigida cena a cena, cards e contadores prontos, efeitos sonoros no tempo certo, feito para Reels, revisão automática, roda no seu computador com ferramentas grátis, gasta pouco do seu plano e começa sozinho quando você manda o vídeo." width="100%">
 </p>
 
-**Nada sai no molde:** antes das cenas, o plano propõe 3 caminhos de direção para o vídeo e você escolhe. O texto combina 7 estilos (linha, karaokê, palavra, hierarquia, marca-texto, caixa, lateral) com 6 entradas, escolhidos pelo sentido de cada frase, e o histórico de cada cliente evita repetir o último vídeo.
+**Nada sai no molde e você aprova só duas vezes:** o plano já vem com a direção decidida (com o porquê e uma alternativa), cenas, trilha e complementos numa mensagem só; aprovado, a montagem e o som rodam direto até a prévia, e aprovada a prévia o vídeo é entregue. Quer escolher? Peça 3 caminhos. O texto combina 7 estilos (linha, karaokê, palavra, hierarquia, marca-texto, caixa, lateral) com 6 entradas, escolhidos pelo sentido de cada frase, e o histórico de cada cliente evita repetir o último vídeo. Um agente diretor propõe o conceito e critica o plano antes da montagem, a partir de um repertório tirado do portfólio do autor (técnicas com nome, receitas por segmento e os erros a evitar), para o vídeo não sair genérico mesmo quando o cliente ainda não tem identidade definida.
 
 ## 🧩 Complementos (opcional)
 
@@ -87,7 +87,7 @@ Sim. Foi feito e testado no Windows, e também roda em macOS e Linux.
 Em teste: ainda não fechamos um vídeo inteiro lá. O Antigravity usa o mesmo formato de skill do Claude Code (`SKILL.md`), então as etapas (`editar`, `preparar`, `plano`, `montar`, `som`, `entregar`) e o `ep.py` funcionam igual. Duas coisas do Claude Code não existem lá:
 
 - **Ativação automática:** o Editor Pro não abre sozinho quando você manda um vídeo. Peça direto: **"usa a skill editar"**.
-- **Agente conferente:** a conferência da prévia roda na própria conversa (gasta um pouco mais).
+- **Agentes diretor e conferente:** a direção e a conferência da prévia rodam na própria conversa (gasta um pouco mais).
 
 Para instalar, cole o link deste repositório no agente do Antigravity e escreva **instala isso**. Ele segue as instruções do fim desta página.
 </details>

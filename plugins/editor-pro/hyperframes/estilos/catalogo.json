@@ -15,8 +15,8 @@
       ],
       "marcacao": "pilula",
       "palavras_por_grupo": [
-        3,
-        5
+        2,
+        4
       ],
       "quando": "Legenda base de energia média; o mais legível sobre qualquer fundo.",
       "evitar": "Já tem card ou lower third na mesma faixa; roupa clara grande atrás (a pílula cobre muito)."
@@ -53,8 +53,8 @@
       ],
       "marcacao": "duas-linhas",
       "palavras_por_grupo": [
-        3,
-        6
+        2,
+        4
       ],
       "quando": "Legenda discreta: a linha que está sendo dita fica forte, a outra fina, sobre tarja escura.",
       "evitar": "Energia alta; quem assiste sem som e precisa ler rápido."

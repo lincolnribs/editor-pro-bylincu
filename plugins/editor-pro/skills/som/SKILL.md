@@ -4,15 +4,16 @@ description: "Editor Pro, etapa 4: SFX nas ações e respiros, trilha pela emoç
 ---
 
 # som
-O som entra por último, sobre a imagem aprovada. Menos é mais (Sonnet).
+O som entra logo depois da montagem, sobre a imagem conferida, sem parada no meio. Menos é mais.
 
 Antes: ler `../editar/regras.md` (§6). Se `montar` não estiver `concluido`, parar.
+A trilha já foi escolhida e autorizada no plano: baixe-a sem perguntar de novo. Sem trilha no plano, escolha uma pelo clima (`../editar/bancos.md`) e pergunte só na mensagem da prévia.
 
 - **Lê:** som por cena no plano, `_EDITOR-PRO/edicao/roteiro.json`, `perfil-edicao.md`.
 - **Escreve:** `sfx` e `trilha` no roteiro, `_EDITOR-PRO/som.txt`, prévia nova. Entrega padrão: só o `.mp4` pronto para postar (vídeo + voz + trilha + SFX, masterizado). Stem de SFX (`ep.py mixar <pasta> --stem`) só se o usuário pedir.
 
 **Nesta etapa não se renderiza a imagem.** A imagem aprovada fica em cache (`imagem-previa.mp4`) e o `ep.py mixar <pasta>` soma voz + SFX + trilha com FFmpeg em menos de 1 s. Ajustou um volume? `ep.py mixar` de novo.
-- **Próximo:** `/editar` → entregar.
+- **Próximo:** aprovada a prévia, o entregar roda direto.
 
 ## Ofício
 1. **O som segue o que se vê.** Ação visível pede som (transição, peça entrando, número batendo, câmera rápida); o que não aparece, não. Corte invisível (punch-in) não leva som.
@@ -30,7 +31,7 @@ Antes: ler `../editar/regras.md` (§6). Se `montar` não estiver `concluido`, pa
 `ep.py sfx` lista as categorias; `ep.py sfx <categoria>` mostra duração e tempo até o pico. Copie os escolhidos para `_EDITOR-PRO/edicao/media/sfx/`. **Não compense nível nem pico à mão:** o `mixar` mede cada som, iguala todos pela loudness (≈ -24 LUFS, 10 dB sob a voz) e alinha o pico no `t` sozinho. `volume` só ajusta o gosto: 0.5 = nível padrão, 1 = +6 dB, 0.25 = -6 dB. Pasta própria do usuário: `ep.py config sfx_extra="<pasta>"` (e `ep.py sfx-indice "<pasta>"` uma vez).
 
 ## Trilha
-Só se o plano aprovou. Pela emoção da mensagem, 2–3 opções do Pixabay Music ou Mixkit (perguntar antes de baixar). Ensino e saúde: calma (piano, ambient).
+A do plano. Pela emoção da mensagem (`../editar/bancos.md`, seção Música). Ensino e saúde: calma (piano, ambient).
 
 **O que o `mixar` já faz sozinho:** fade de entrada e saída; a trilha fica **mais baixa sob a fala** (no `volume`) e **volta a subir `subida` dB (padrão 4) em cada respiro da voz** (≥0,6 s), com rampas de 0,25 s: é o ducking, abaixar a música sob a voz e devolver nas pausas. Não precisa automatizar volume à mão.
 
@@ -61,4 +62,5 @@ Só se o plano aprovou. Pela emoção da mensagem, 2–3 opções do Pixabay Mus
 3. Registre tudo no `som.txt`.
 
 ## Fechamento
-Prévia + números (voz, trilha, master). `aguardando_aprovacao`; ajustes por tempo ("o whoosh do 5 s mais baixo"). Aprovado → `concluido` e seguir com `/editar` nesta conversa.
+**Esta é a segunda parada.** Antes de mostrar, o agente `conferente` confere a prévia (imagem e som de uma vez) e você corrige o que ele achar. Mostre: o caminho da prévia, os números numa linha (voz, trilha, master) e o que pede atenção, se houver. Uma pergunta: "Aprovo e entrego?". `ep.py etapa <pasta> som=aguardando_aprovacao`.
+Ajustes por tempo ("o whoosh do 5 s mais baixo") ou por cena (volta à montagem e remixa). Aprovado → `som=concluido` e abra o entregar em seguida.

@@ -1,6 +1,7 @@
 // Texto cinético do Editor Pro no HyperFrames (porta do Texto.tsx do raea).
 // Estilos: linha · karaoke · palavra · hierarquia · marca-texto · caixa · lateral
-// Entradas: blur · pop · deslizar · onda · maquina · letras
+// Entradas: blur · pop · deslizar · onda · maquina · letras · mascara · corte · tracking
+// Só a entrada "blur" desfoca: desfoque em toda entrada é a marca do texto genérico.
 // Dados: TEXTOS (blocos com o tempo de cada palavra, em segundos) e TEMA, escritos pelo hf.py.
 // Mede a largura das palavras depois que as fontes carregam e só então registra a timeline.
 (function () {
@@ -26,8 +27,15 @@
   var EASE = bezier(0.65, 0, 0.35, 1), SOFT = bezier(0.4, 0, 0.6, 1), SAIDA = bezier(0.55, 0, 1, 0.45);
   var POP_LEVE = [0.6, 1.05, 0.99, 1], FORMA = [0.02, 1.03, 0.985, 1];
 
+  // luminância de uma cor #rrggbb: destaque escuro sobre vídeo some; ganha tarja da própria cor com texto claro
+  function luz(hex) {
+    var m = /^#?([0-9a-f]{6})$/i.exec(String(hex || "").trim());
+    if (!m) return 1;
+    var n = parseInt(m[1], 16), c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
   var tl = gsap.timeline({ paused: true });
-  var T = TEMA, ESPACO = 0.2;
+  var T = TEMA, ESPACO = 0.2;  // espaço entre palavras, fração do corpo da menor das duas
 
   // anda por uma corrente de valores: 1º passo na 65/65, os outros na SOFT (passos em quadros)
   function corrente(el, prop, vals, passos, t0, fmt) {
@@ -52,29 +60,36 @@
 
   function animar(entrada, w, letras, t0, lado) {
     if (entrada === "pop") {
-      de0(w, "opacity", 0, 1, 5 * F, t0, SOFT);
-      de0(w, "filter", 8, 0, 5 * F, t0, "none", blur);
+      de0(w, "opacity", 0, 1, 3 * F, t0, SOFT);
       corrente(w, "scale", POP_LEVE, 8, t0);
     } else if (entrada === "deslizar") {
       de0(w, "opacity", 0, 1, 5 * F, t0, SOFT);
-      de0(w, "filter", 10, 0, 2 * U, t0, "power2.out", blur);
       corrente(w, "x", [260 * lado, -6 * lado, 2 * lado, 0], [24, 8, 8], t0);
+    } else if (entrada === "mascara") {
+      // sobe de dentro de uma janela invisível (a linha corta o que está abaixo)
+      tl.set(w, { opacity: 1 }, t0);
+      de0(w, "clipPath", 100, 0, 6 * F, t0, "expo.out", function (x) { return "inset(" + x + "% -20% -10% -20%)"; });
+      corrente(w, "y", [60, -4, 0], [6, 6], t0);
+    } else if (entrada === "corte") {
+      // aparece seco no quadro da palavra, com um assentar mínimo
+      tl.set(w, { opacity: 1 }, t0);
+      corrente(w, "scale", [1.06, 1], 3, t0);
+    } else if (entrada === "tracking") {
+      de0(w, "opacity", 0, 1, 5 * F, t0, SOFT);
+      de0(w, "letterSpacing", 0.35, -0.02, 14 * F, t0, "expo.out", function (x) { return x + "em"; });
     } else if (entrada === "onda" || entrada === "maquina" || entrada === "letras") {
       tl.set(w, { opacity: 1 }, t0);
       letras.forEach(function (l, i) {
         if (entrada === "onda") {
           var s = t0 + i * F;
-          de0(l, "opacity", 0, 1, 5 * F, s, SOFT);
-          de0(l, "filter", 6, 0, 5 * F, s, "none", blur);
+          de0(l, "opacity", 0, 1, 4 * F, s, SOFT);
           corrente(l, "y", [34, -6, 2, 0], [8, 4, 4], s);
         } else if (entrada === "maquina") {
           var m = t0 + i * 1.3 * F;
-          de0(l, "opacity", 0, 1, 2 * F, m);
-          de0(l, "filter", 4, 0, 2 * F, m, "none", blur);
+          de0(l, "opacity", 0, 1, 1 * F, m);
         } else {
           var e = t0 + i * 2 * F;
-          de0(l, "opacity", 0, 1, U, e, SOFT);
-          de0(l, "filter", 10, 0, U, e, "none", blur);
+          de0(l, "opacity", 0, 1, U / 2, e, SOFT);
           corrente(l, "y", [-40, 4, -1, 0], 8, e);
         }
       });
@@ -89,15 +104,15 @@
     var caixaAlta = b.caixaAlta ? "uppercase" : "none";
     function serifa(tam) { return { fontFamily: T.serifa, fontStyle: "italic", fontWeight: 400, fontSize: Math.round(tam * 1.12), letterSpacing: "-0.01em", textTransform: "none" }; }
     if (b.estilo === "hierarquia") {
-      if (p.destaque && b.destaqueFonte === "serifa") return serifa(base * 1.9);
+      if (p.destaque && b.destaqueFonte === "serifa") return serifa(base * 1.55);
       return p.destaque
-        ? { fontFamily: T.impacto, fontWeight: 400, fontSize: Math.round(base * 1.9), letterSpacing: "0.005em", textTransform: "uppercase" }
-        : { fontFamily: T.familia, fontWeight: 600, fontSize: Math.round(base * 0.62), letterSpacing: "-0.01em", textTransform: caixaAlta };
+        ? { fontFamily: T.impacto, fontWeight: T.pesoImpacto || 400, fontSize: Math.round(base * 1.55), letterSpacing: "0.005em", textTransform: "uppercase" }
+        : { fontFamily: T.familia, fontWeight: 700, fontSize: Math.round(base * 0.74), letterSpacing: "-0.01em", textTransform: caixaAlta };
     }
     var tam = b.estilo === "palavra" ? Math.round(base * 1.45) : base;
     if (p.destaque && b.destaqueFonte === "serifa") return serifa(tam);
     if (p.destaque && b.destaqueFonte === "impacto")
-      return { fontFamily: T.impacto, fontWeight: 400, fontSize: Math.round(tam * 1.08), letterSpacing: "0.01em", textTransform: "uppercase" };
+      return { fontFamily: T.impacto, fontWeight: T.pesoImpacto || 400, fontSize: Math.round(tam * 1.08), letterSpacing: "0.01em", textTransform: "uppercase" };
     var imp = b.tipo === "impacto", leg = b.tipo === "legenda";
     return { fontFamily: imp ? T.impacto : T.familia, fontWeight: imp ? 400 : leg ? 700 : T.peso, fontSize: tam,
       letterSpacing: imp ? "0.01em" : "-0.02em", textTransform: caixaAlta };
@@ -167,13 +182,21 @@
         if (b.estilo === "palavra") { L.style.position = "absolute"; L.style.left = "0"; L.style.right = "0"; L.style.top = "0"; }
         miolo.appendChild(L);
         ks.forEach(function (k, pi) {
-          var p = ps[k], gap = fontes[k].fontSize * ESPACO, w = larg[k] + (pi > 0 ? gap : 0);
+          var viz = pi > 0 ? Math.min(fontes[k].fontSize, fontes[ks[pi - 1]].fontSize) : fontes[k].fontSize;
+          var p = ps[k], gap = viz * (leg ? 0.18 : ESPACO), w = larg[k] + (pi > 0 ? gap : 0);
           var wrap = document.createElement("div");
           wrap.style.cssText = "flex:none;box-sizing:border-box;padding-left:" + (pi > 0 ? gap : 0) + "px;width:" + (fixa ? w : 0) + "px";
           var sp = document.createElement("span");
           sp.style.cssText = "position:relative;display:inline-block;white-space:pre;padding:0.22em 0.1em 0.08em;margin:-0.22em -0.1em -0.08em;line-height:" + lh;
           aplicar(sp, fontes[k]);
-          if (p.destaque) sp.style.color = T.destaque;
+          var tarja = p.destaque && !caixa && b.estilo !== "marca-texto" && luz(T.destaque) < 0.18 && luz(b.cor || T.cor) > 0.5;
+          if (p.destaque) sp.style.color = tarja ? (T.corSobreDestaque || "#fff") : T.destaque;
+          if (tarja) {
+            var bg = document.createElement("span");
+            bg.style.cssText = "position:absolute;left:-0.04em;right:-0.04em;top:16%;bottom:6%;border-radius:0.1em;background:" + T.destaque;
+            sp.appendChild(bg);
+            if (b.estilo !== "karaoke") { tl.set(bg, { scaleX: 0, transformOrigin: "left center" }, b.de); corrente(bg, "scaleX", FORMA, 6, p.ini); }
+          }
           var barra = null;
           if (b.estilo === "marca-texto" && p.destaque) {
             barra = document.createElement("span");
@@ -197,7 +220,8 @@
             tl.set(sp, { opacity: 0.32 }, b.de);
             de0(sp, "opacity", 0.32, 1, U / 2, t0, SOFT);
             corrente(sp, "scale", [1, 1.05, 0.99, 1], 4, t0);
-            if (p.destaque) { tl.set(sp, { color: T.cor }, b.de); tl.set(sp, { color: T.destaque }, t0 + U / 4); }
+            if (p.destaque && !tarja) { tl.set(sp, { color: T.cor }, b.de); tl.set(sp, { color: T.destaque }, t0 + U / 4); }
+            if (tarja) { tl.set(bg, { opacity: 0 }, b.de); tl.set(bg, { opacity: 1 }, t0); }
           } else {
             tl.set(sp, { opacity: 0 }, b.de);
             animar(b.entrada, sp, letras, t0, li % 2 === 0 ? 1 : -1);
@@ -217,20 +241,23 @@
           var prox = li + 1 < linhas.length ? ps[porLinha[li + 1][0]].ini : null;
           // opacidade (não visibility): um filho "visible" furaria o bloco escondido
           tl.set(L, { opacity: 0 }, b.de);
-          tl.set(L, { opacity: 1, scale: 1, filter: "blur(0px)" }, ini);
+          tl.set(L, { opacity: 1, scale: 1 }, ini);
           if (prox !== null) {
-            tl.fromTo(L, { opacity: 1, scale: 1, filter: "blur(0px)" }, { opacity: 0, scale: 0.92, filter: "blur(8px)", duration: U / 2, ease: SAIDA, immediateRender: false }, Math.max(ini, prox - U / 2));
+            tl.fromTo(L, { opacity: 1, scale: 1 }, { opacity: 0, scale: 0.94, duration: U / 3, ease: SAIDA, immediateRender: false }, Math.max(ini, prox - U / 3));
             tl.set(L, { opacity: 0 }, prox);
           }
         });
       }
       var fimEntrada = Math.max.apply(null, ps.map(function (p) { return p.ini; })) + 2 * U;
-      if (T.sombra && !caixa) de0(sombra, "filter", 0, 0.45, U, Math.min(fimEntrada, b.fim - U), "none", function (a) { return "drop-shadow(0 4px 14px rgba(0,0,0," + a + "))"; });
+      // sombra dupla (justa + difusa): texto claro sobre roupa clara ou fundo movimentado continua legível. Legenda: sempre.
+      if ((T.sombra || leg) && !caixa) {
+        var somb = function (a) { return "drop-shadow(0 2px 3px rgba(0,0,0," + a + ")) drop-shadow(0 6px 20px rgba(0,0,0," + (a * 0.75).toFixed(3) + "))"; };
+        tl.set(sombra, { filter: somb(0.7) }, b.de);
+      }
       // saída do bloco: rápida, acelerando
-      var s0 = Math.max(b.de, b.fim - U);
+      var s0 = Math.max(b.de, b.fim - (leg ? U / 2 : U));  // legenda sai rápido: a próxima frase já vem
       de0(bloco, "opacity", 1, 0, b.fim - s0, s0, SAIDA);
       de0(bloco, "y", 0, -12, b.fim - s0, s0, SAIDA);
-      de0(bloco, "filter", 0, 10, b.fim - s0, s0, "none", blur);
     });
     window.__timelines[CENA] = tl;
   }

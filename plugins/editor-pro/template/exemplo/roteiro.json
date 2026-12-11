@@ -2,7 +2,7 @@
  "fps": 30,
  "largura": 1080,
  "altura": 1920,
- "duracao": 21,
+ "duracao": 21.333,
  "tema": {
   "fonte": "Montserrat",
   "peso": 800,
@@ -14,7 +14,7 @@
   "tamanhoLegenda": 48,
   "sombra": false
  },
- "faixaY": 1120,
+ "faixaY": 1000,
  "base": null,
  "clipes": [],
  "broll": [],
@@ -24,13 +24,13 @@
   {
    "nome": "Fundo",
    "inicio": 0,
-   "fim": 21,
+   "fim": 21.333,
    "props": {}
   },
   {
    "nome": "Comparacao",
-   "inicio": 0,
-   "fim": 3,
+   "inicio": 0.0,
+   "fim": 2.667,
    "props": {
     "esquerda": {
      "titulo": "Antes",
@@ -44,8 +44,8 @@
   },
   {
    "nome": "Ranking",
-   "inicio": 3,
-   "fim": 6,
+   "inicio": 2.667,
+   "fim": 5.333,
    "props": {
     "itens": [
      "Gancho forte",
@@ -56,8 +56,8 @@
   },
   {
    "nome": "Mito",
-   "inicio": 6,
-   "fim": 9,
+   "inicio": 5.333,
+   "fim": 8.0,
    "props": {
     "mito": "Precisa de câmera cara",
     "verdade": "O celular resolve"
@@ -65,8 +65,8 @@
   },
   {
    "nome": "Checklist",
-   "inicio": 9,
-   "fim": 12,
+   "inicio": 8.0,
+   "fim": 10.667,
    "props": {
     "itens": [
      "Voz limpa",
@@ -78,8 +78,8 @@
   },
   {
    "nome": "Medidor",
-   "inicio": 12,
-   "fim": 15,
+   "inicio": 10.667,
+   "fim": 13.333,
    "props": {
     "valor": 78,
     "rotulo": "retenção"
@@ -87,8 +87,8 @@
   },
   {
    "nome": "Etapas",
-   "inicio": 15,
-   "fim": 18,
+   "inicio": 13.333,
+   "fim": 16.0,
    "props": {
     "itens": [
      "Grava",
@@ -99,8 +99,8 @@
   },
   {
    "nome": "Busca",
-   "inicio": 18,
-   "fim": 21,
+   "inicio": 16.0,
+   "fim": 21.333,
    "props": {
     "texto": "como editar reels rápido"
    }

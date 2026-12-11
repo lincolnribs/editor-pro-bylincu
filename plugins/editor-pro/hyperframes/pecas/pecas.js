@@ -1,5 +1,5 @@
 // Peças do Editor Pro no HyperFrames (porta de Pecas.tsx e Pecas2.tsx do raea).
-// Pilula · Card · Contador · Lista · Fundo · Comparacao · Ranking · Mito · Checklist · Medidor · Etapas · Busca · Movimento
+// Pilula · Card · Vidro · Contador · Lista · Fundo · Comparacao · Ranking · Mito · Checklist · Medidor · Etapas · Busca · Movimento
 // + peças sob medida do cliente (edicao/extras.js, ver skills/montar/hyperframes.md)
 // Cada peça é uma cena: PECA = {nome, props, dur}, TEMA = cores e fontes do cliente. Tempos em segundos locais;
 // `tempos`/`riscaEm` das props vêm em quadros locais, como no raea.
@@ -97,6 +97,27 @@
       fade(a, 2 * F, U); desfoca(a, 2 * F, U, 8);
       if (P.texto) { var b = el("div", "font-weight:500;font-size:40px;line-height:1.1;margin-top:14px", c, P.texto); fade(b, 4 * F, U, 0.85); desfoca(b, 4 * F, U, 8); }
     },
+    Vidro: function () {
+      // glassmorphism (receita do Lincoln, montar/hyperframes.md): fundo branco 10%, desfoque do que está atrás,
+      // borda clara, brilho interno e dois filetes de luz (topo e lateral esquerda). Medidas do CSS original x `escala`.
+      var k = P.escala || 3, l = lugar();
+      var w = P.largura || 240 * k, h = P.altura || null;
+      var c = el("div", "box-sizing:border-box;position:relative;overflow:hidden;width:" + w + "px;" + (h ? "height:" + h + "px;" : "") +
+        "padding:" + (16 * k) + "px " + (18 * k) + "px;border-radius:" + (20 * k) + "px;" +
+        "background:rgba(255,255,255," + (P.vidro != null ? P.vidro : 0.1) + ");" +
+        "backdrop-filter:blur(" + (12 * k) + "px);-webkit-backdrop-filter:blur(" + (12 * k) + "px);" +
+        "border:" + Math.max(1, Math.round(k / 2)) + "px solid rgba(255,255,255,0.3);" +
+        "box-shadow:0 " + (8 * k) + "px " + (32 * k) + "px rgba(0,0,0,0.1),inset 0 " + k + "px 0 rgba(255,255,255,0.5)," +
+        "inset 0 -" + k + "px 0 rgba(255,255,255,0.1),inset 0 0 " + (20 * k) + "px " + (10 * k) + "px rgba(255,255,255," + (P.brilho != null ? P.brilho : 1) + ");" +
+        "font-family:" + T.familia + ";color:" + (P.cor || "#fff"), l);
+      el("div", "position:absolute;top:0;left:0;right:0;height:" + Math.max(1, Math.round(k / 2)) + "px;" +
+        "background:linear-gradient(90deg,transparent,rgba(255,255,255,0.8),transparent)", c);
+      el("div", "position:absolute;top:0;left:0;width:" + Math.max(1, Math.round(k / 2)) + "px;height:100%;" +
+        "background:linear-gradient(180deg,rgba(255,255,255,0.8),transparent,rgba(255,255,255,0.3))", c);
+      fade(c, 0, U); corrente(c, "y", [70, -5, 1.5, 0], 8, 0); corrente(c, "scale", POP_LEVE, 8, 0);
+      if (P.titulo) { var a = el("div", "position:relative;font-weight:800;font-size:" + (P.tamanho || 64) + "px;line-height:1.05", c, P.titulo); fade(a, 3 * F, U); desfoca(a, 3 * F, U, 8); }
+      if (P.texto) { var b = el("div", "position:relative;font-weight:500;font-size:" + Math.round((P.tamanho || 64) * 0.62) + "px;line-height:1.15;margin-top:14px", c, P.texto); fade(b, 5 * F, U, 0.9); desfoca(b, 5 * F, U, 8); }
+    },
     Contador: function () {
       var l = lugar();
       var c = el("div", "line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;font-family:" + T.impacto + ";font-size:" + (P.tamanho || 220) + "px;color:" + (P.cor || T.destaque), l);
@@ -121,10 +142,12 @@
       });
     },
     Fundo: function () {
-      // cor sólida com um brilho (cor de destaque) que anda devagar e grão
-      var f = el("div", "position:absolute;inset:0;overflow:hidden;background:" + (P.cor || T.fundo || "#050607"));
+      // cor sólida com um brilho (cor de destaque) que anda devagar e grão.
+      // desfocar: N = em vez da cor sólida, a própria imagem de baixo desfocada e escurecida (tela de cards sem "slide").
+      var vidro = P.desfocar ? "backdrop-filter:blur(" + (P.desfocar === true ? 28 : P.desfocar) + "px) saturate(1.1);-webkit-backdrop-filter:blur(" + (P.desfocar === true ? 28 : P.desfocar) + "px);" : "";
+      var f = el("div", "position:absolute;inset:0;overflow:hidden;" + vidro + "background:" + (P.desfocar ? (P.tinta || "rgba(5,6,7,0.38)") : (P.cor || T.fundo || "#050607")));
       var b = el("div", "position:absolute;inset:0", f);
-      var cor = P.brilho || T.destaque;
+      var cor = P.brilho || (P.desfocar ? "transparent" : T.destaque);
       var rel = { t: 0 };
       var mostra = function () {
         var x = 70 - 40 * Math.min(1, rel.t / DUR), y = 30 + Math.sin(rel.t / F / 60) * 8;
@@ -190,7 +213,7 @@
       var c = el("div", "display:flex;align-items:center;gap:28px;font-family:" + T.familia, l);
       var certo = P.certo || "direita";
       function lado(d, k, ok) {
-        var b = el("div", "width:440px;padding:40px 36px;border-radius:32px;box-sizing:border-box;border:" + (ok ? "2px solid transparent" : borda) +
+        var b = el("div", "width:400px;padding:40px 32px;border-radius:32px;box-sizing:border-box;border:" + (ok ? "2px solid transparent" : borda) +
           ";background:" + (ok ? T.destaque : corFundo) + ";color:" + (ok ? sobreDest : corSobre), c);
         el("div", "font-weight:800;font-size:56px;line-height:1", b, d.titulo);
         if (d.texto) el("div", "font-weight:500;font-size:36px;line-height:1.1;margin-top:12px;opacity:0.85", b, d.texto);

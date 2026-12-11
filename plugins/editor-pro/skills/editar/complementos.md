@@ -1,17 +1,11 @@
 # Complementos (plugin opcional `editor-pro-motion`)
 
-Só entram quando o vídeo pede e o usuário escolhe. Nunca carregar um complemento sem passar pelo menu.
+Só entram quando o vídeo pede. Quem escolhe é o plano, pela direção; o usuário vê a escolha na mensagem do plano e o "sim" dele vale para usar.
 
-## Menu (na etapa plano, depois de entender o vídeo)
-1. Confira se o plugin está instalado (as skills `motionmaxxing`, `pixel2motion`, `effects` aparecem na lista de skills). Se não estiver, diga em uma linha que existe e como instalar (`/plugin install editor-pro-motion@bylincu`), e siga sem ele.
-2. Mostre **só os que combinam com este vídeo**, numerados, cada um com o que faz e em que cena entra. Ex.:
-   ```
-   Complementos que combinam com este vídeo:
-   1. motionmaxxing — abertura em plano contínuo, sem corte, câmera estilo After Effects (c01, 0–3 s)
-   2. pixel2motion — logo do cliente se desenhando no fecho (c09)
-   Escolha por número ou "nenhum".
-   ```
-3. Grave a escolha: `ep.py set <pasta> complementos '["motionmaxxing"]'` (ou `[]`). Sem escolha, nada de complemento.
+## Escolha (na etapa plano, depois da direção)
+1. Confira se o plugin está instalado (as skills `motionmaxxing`, `pixel2motion`, `effects` aparecem na lista de skills). Se não estiver e um deles faria diferença, diga em uma linha no plano que existe e como instalar (`/plugin install editor-pro-motion@bylincu`), e siga sem ele.
+2. Escolha só os que servem a este vídeo (pela tabela abaixo) e ponha no plano em uma linha cada: o que faz e em que cena entra. Nenhum serve: não mencione.
+3. Grave: `ep.py set <pasta> complementos '["motionmaxxing"]'` (ou `[]`).
 
 | Complemento | Quando oferecer | O que entrega |
 |---|---|---|

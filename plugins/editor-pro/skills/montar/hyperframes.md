@@ -7,7 +7,7 @@ O Editor Pro monta tudo no HyperFrames (HTML renderizado em vídeo). Você escre
 - **Textos do roteiro** (`textos`): 7 estilos e 6 entradas, no tempo de cada palavra (o render preenche os tempos). Motor em `hyperframes/textos/motor.js`.
 - **Legenda contínua** (opcional): só com o bloco `legenda` no roteiro, um estilo do catálogo por trecho. Não use junto com `textos` que já legendam a fala toda.
 - **Fontes:** `tema.fonte` pelo nome do catálogo (`template/media/fontes/catalogo.json`) ou o arquivo do cliente (`arquivoFonte`).
-- **Peças** (`pecas`): Pilula, Card, Contador, Lista, Fundo, Comparacao, Ranking, Mito, Checklist, Medidor, Etapas, Busca e Movimento (`hyperframes/pecas/`). Sem "respiração" parada (sinal de IA).
+- **Peças** (`pecas`): Pilula, Card, Vidro, Contador, Lista, Fundo, Comparacao, Ranking, Mito, Checklist, Medidor, Etapas, Busca e Movimento (`hyperframes/pecas/`). Sem "respiração" parada (sinal de IA).
 - **Transições** (`transicoes`, e `entrada` dos clipes): corte, flash, blur, obturador, zoom e camera (`hyperframes/camera.js`). Não há light leak (`luz`): vira corte, com aviso.
 - **Acabamento** (`acabamento`): grão (textura de ruído), vinheta e deriva. **Fecho** (`fecho`): logo, fade e cartela.
 
@@ -35,6 +35,32 @@ var EP_EXTRAS = {
 - **Vídeo dentro da peça:** ponha `props.video` (ou `props.arquivo` .mp4, caminho em `media/`; `desde` corta o início). Ele chega pronto em `k.video` (uma caixa com o vídeo dentro): mova essa caixa para dentro da peça e anime a caixa, nunca o vídeo.
 - Regras: tudo pela timeline (nada de `Date.now`, `setTimeout`, `Math.random`); sem `visibility`/`display` animados (use opacidade); sem filtro CSS em vídeo; entrada e saída diferentes; nada sobre o rosto nem sobre a faixa da legenda.
 - Guarde a peça no kit do cliente (`<cliente>/kit-codigo/`) para o próximo vídeo.
+
+## Vidro (glassmorphism)
+Quando o usuário pedir "vidro", "glass" ou "glassmorphism", use a peça `Vidro` (props: `titulo`, `texto`, `largura`, `altura`, `x`, `y`, `tamanho`, `escala` = multiplicador das medidas, padrão 3; `vidro` = opacidade do branco, padrão 0.1; `brilho` = força do brilho interno, padrão 1; `cor` do texto). Ela precisa de imagem atrás (base, clipe ou B-roll): o desfoque é do que está por baixo, e funciona no render do HyperFrames sobre vídeo. Brilho interno 1 deixa o vidro leitoso (é a receita); sobre fundo escuro, `brilho` 0.3–0.5 deixa mais transparente.
+
+Receita original (CSS do autor, medidas de tela; a peça multiplica por `escala` para 1080x1920). Em peça sob medida, copie assim:
+```css
+.glass-card {
+  width: 240px; height: 360px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1), inset 0 0 20px 10px rgba(255, 255, 255, 1);
+  position: relative; overflow: hidden;
+}
+.glass-card::before { /* filete de luz no topo */
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+}
+.glass-card::after { /* filete de luz na lateral esquerda */
+  content: ''; position: absolute; top: 0; left: 0; width: 1px; height: 100%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.8), transparent, rgba(255, 255, 255, 0.3));
+}
+```
+No `extras.js` não há `::before`/`::after`: crie dois `k.el("div", ...)` filhos com o mesmo CSS (é o que a peça faz). Anime a caixa (opacidade, `y`, `scale`), nunca o `backdrop-filter`.
 
 ## Como conferir
 1. `ep.py hf <pasta> --checar` monta `_EDITOR-PRO/hf/` e roda o check (0 erro). Avisos de borda do TikTok/Shorts, rosto e contraste: olhe o quadro antes de mexer (o check mede no meio das animações).

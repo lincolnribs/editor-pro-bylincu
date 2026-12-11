@@ -1,6 +1,6 @@
 {
   "playwright": {
     "command": "npx",
-    "args": ["@playwright/mcp@latest"]
+    "args": ["--yes", "@playwright/mcp@0.0.87", "--output-dir", "${CLAUDE_PLUGIN_ROOT}/.work/playwright"]
   }
 }

@@ -11,9 +11,9 @@
 .P-linha {
   display: flex;
   justify-content: center;
-  gap: 0.22em;
+  gap: 0.18em;
   flex-wrap: wrap;
-  line-height: 1.16;
+  line-height: 1.04;
   color: var(--cor-texto, #fff);
   font-family: var(--fonte-texto);
   font-size: var(--tam-legenda, 70px);

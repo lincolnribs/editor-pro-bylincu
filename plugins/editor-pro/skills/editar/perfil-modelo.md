@@ -19,12 +19,12 @@ Fontes: títulos <fonte/peso> | texto <fonte/peso>
 Lettering: <tamanho, caixa alta?, destaque em cor?, posição: faixa média/baixa>
 Legenda: sim/não — estilo <...>
 Logo/marca d'água: sim/não — onde
-Cor do vídeo: <natural / quente / contrastada>
+Cor do vídeo: <preset do motor + intensidade, ex.: clean-studio 0.6, grão 0.1> (lista em `../montar/roteiro.md`, campo cor)
 
 ## Ritmo
 Velocidade: calmo / médio / acelerado — algo novo a cada <n> s
 Cortes: punch-in sim/não | b-roll <muito/pouco>
-Transições preferidas: <2–3, ex.: blur, flash, light leak>  Evitar: <...>
+Transições preferidas: <2–3, ex.: blur, flash, zoom>  Evitar: <...>
 Motion: <cards de número, listas, telas cheias...>
 
 ## Som

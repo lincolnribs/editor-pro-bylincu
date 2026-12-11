@@ -4,13 +4,13 @@
   justify-content: center;
   align-items: flex-end;
   padding-bottom: 14px;
-  column-gap: 0.26em;
+  column-gap: 0.2em;
   row-gap: 4px;
   max-width: var(--larg-legenda, 800px);
   font-family: var(--fonte-texto);
   font-weight: 800;
   font-size: var(--tam-titulo, 84px);
-  line-height: 1.12;
+  line-height: 1.0;
   letter-spacing: -0.03em;
   color: var(--cor-destaque, #71f5a7);
   /* contorno: a cor de destaque some em roupa clara sem ele */

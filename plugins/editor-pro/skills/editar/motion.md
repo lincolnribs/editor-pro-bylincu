@@ -29,7 +29,7 @@ Nada chega e para seco. Correntes de passos de U (`corrente()` no template):
 ## Texto
 - Uma palavra por camada, no tempo da fala (`tempos` da transcrição). A linha desliza para continuar centrada.
 - Dois eixos: **estilo** (o desenho: linha, karaokê, palavra, hierarquia, marca-texto, caixa, lateral) × **entrada** (a animação). Variar os dois, mais tamanho e lugar.
-- Sem máscara: entrada por blur + opacidade. Revelação por máscara só em imagem, card ou forma.
+- Entrada padrão sem desfoque: `corte` (seco, no quadro da palavra) ou `pop`; `mascara` (sobe de dentro da linha) e `tracking` (letras que se juntam) para títulos; `blur` só em clima calmo e no máximo 1 a cada 4 textos.
 - Duas fontes: uma sans neutra + uma condensada de impacto (do kit do cliente). Pesos médio/semibold. Entrelinha quase zero.
 - Letreiro não sai colado na última palavra: segura ~1 s depois dela, se nada vier logo depois.
 - Contador: troca o valor a cada quadro (65/65) e segura o final por 3U.
@@ -61,6 +61,6 @@ Escolha pelo clima da frase, com os estilos que o template já tem: calmo → `l
 - [ ] Nada se mexe à toa depois de pousar.
 - [ ] Grupos em cascata de 1–2 f.
 - [ ] Texto palavra a palavra, no tempo da fala, sem máscara cortando acento.
-- [ ] Sombra só onde precisa, no bloco, sem fantasma no blur.
+- [ ] Sombra só onde precisa, no bloco, sem fantasma.
 - [ ] Quadro 0 já pronto (nada vazio no primeiro quadro); nenhum trecho congelado.
 - [ ] Texto sem colisão na transição; SFX audível sem estourar.

@@ -3,7 +3,7 @@
   flex-wrap: wrap;
   justify-content: center;
   align-items: flex-end;
-  gap: 6px 8px;
+  gap: 4px 6px;
   max-width: var(--larg-legenda, 800px);
 }
 .P-word {
@@ -13,7 +13,7 @@
   font-family: var(--fonte-texto);
   font-weight: 800;
   font-size: var(--tam-legenda, 66px);
-  line-height: 1.12;
+  line-height: 1.04;
   letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--cor-texto, #fff);

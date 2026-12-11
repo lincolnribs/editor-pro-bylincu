@@ -4,7 +4,7 @@ description: "Editor Pro, etapa 5: conferência final (checklist do cliente, aca
 ---
 
 # entregar
-Fecha o vídeo (Sonnet).
+Fecha o vídeo sem parar: roda direto depois da prévia aprovada.
 
 Antes: ler `../editar/regras.md` (§5 e §6) e o checklist de `../editar/motion.md`. Se `montar` e `som` não estiverem `concluido` (ou `nao_precisa`), parar.
 
@@ -14,9 +14,9 @@ Antes: ler `../editar/regras.md` (§5 e §6) e o checklist de `../editar/motion.
 ## Passo a passo
 1. `ep.py conferir <pasta>`: nenhum `✗`. Ler `_EDITOR-PRO/decisoes.md` e conferir que tudo ali foi respeitado.
 2. **Checklist** (sim/não, curto): margens do Reels; sem viúva; rosto livre; texto fluido sem fantasma; quadro 0 pronto; nada congelado; sem buraco entre cenas; cor consistente entre planos; texto sem colisão na transição; sem dado não confirmado nem dado sensível à mostra (cliente, pessoa, chave, endereço interno em print ou b-roll de tela); pedido inteiro atendido (cada ponto pedido tem cena) e nenhuma informação repetida em duas cenas; texto de leitura legível no celular (quadro reduzido a ~480 px de largura); logo no padrão do cliente; sem sílaba solta; fecho suave, com a marca parada ≥ 1 s (fecho `logo` de ≥ ~2 s); SFX audível sem estourar. Item com "não" volta para a etapa dele (no máximo 3 rodadas; o que sobrar vai ao usuário).
-3. **Folha de aprovação (antes do render, que é lento):** monte um texto curto para o usuário com: a folha da prévia (`ep.py folha _EDITOR-PRO/previa.mp4 --quadros 12`), a lista de cortes (`base.cortes.json`), os textos na tela, os SFX (tempo e arquivo) e os avisos do `conferir`/`checar`. Olhe você primeiro e corrija o que estiver errado; depois mostre e **espere o "sim"**. Registre a aprovação no `decisoes.md`. Mudança visual que o usuário ainda não viu volta por esta folha antes de renderizar. (Adaptado do ghost-editor; hoje é manual: ver TODO `ep.py aprovacao`.)
+3. **Sem nova aprovação:** a prévia aprovada é a aprovação; o render final usa o mesmo roteiro. Registre no `decisoes.md` "prévia aprovada em <data>". Só volte ao usuário se o checklist obrigar a mudar algo que ele ainda não viu.
 4. **Render final:** `ep.py render <pasta>` em segundo plano (vai para `_EDITOR-PRO/final.mp4`).
-5. **Medir e olhar:** agente `conferente` com a pasta e "final" (roda `checar --final`, `revisar --final` e a folha de 12 quadros com a régua de `../editar/revisao.md`). Nenhum `error`.
+5. **Medir:** `ep.py checar <pasta> --final` (volume e erros). Nenhum `error`. O agente `conferente` com "final" só se algo mudou depois da prévia aprovada.
 6. **Entregar:** copie para `Finalizados/` do cliente (sem pasta de clientes: `Finalizados/` ao lado dos brutos) com o nome `AAAA-MM-DD_tema.mp4`, sobrescrevendo se já existir. Avise o caminho.
 
 ## Fechamento

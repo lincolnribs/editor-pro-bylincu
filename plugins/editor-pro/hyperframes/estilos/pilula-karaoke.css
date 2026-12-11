@@ -9,11 +9,11 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  column-gap: 0.25em;
+  column-gap: 0.2em;
   font-family: var(--fonte-texto);
   font-weight: 700;
   font-size: var(--tam-legenda, 64px);
-  line-height: 1.22;
+  line-height: 1.06;
   text-align: center;
 }
 .P-word { display: inline-block; color: var(--cor-apagada, #a6a6a6); }

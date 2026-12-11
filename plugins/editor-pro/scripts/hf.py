@@ -229,7 +229,7 @@ def blocos_de_texto(rot):
     for t in rot.get("textos") or []:
         if "inicio" not in t or "fim" not in t:
             continue
-        estilo, entrada = t.get("estilo", "linha"), t.get("entrada", "blur")
+        estilo, entrada = t.get("estilo", "linha"), t.get("entrada", "corte")
         de = max(0, q(t["inicio"]) - A)
         dur = max(1, q(t["fim"]) - de)
         deslocar = q(t["inicio"]) - de - A
@@ -256,6 +256,14 @@ def blocos_de_texto(rot):
         b = {k: t[k] for k in ("texto", "tipo", "caixaAlta", "destaqueFonte", "lado", "y", "centro", "tamanho", "cor") if k in t}
         b.update({"estilo": estilo, "entrada": entrada, "de": round(de / fps, 4), "fim": round((de + dur) / fps, 4), "palavras": pal})
         out.append(b)
+    # dois textos no mesmo lugar não se sobrepõem: o anterior termina quando o seguinte começa (sem fantasma)
+    lugar = lambda b: (b.get("y"), bool(b.get("centro")), b.get("estilo") == "lateral" and b.get("lado"))
+    por_ini = sorted(out, key=lambda b: b["de"])
+    for i, b in enumerate(por_ini):
+        for c in por_ini[i + 1:]:
+            if lugar(c) == lugar(b) and c["de"] < b["fim"]:
+                b["fim"] = max(round(b["de"] + 2 / fps, 4), c["de"])
+                break
     return out
 
 
@@ -269,7 +277,7 @@ def tema_js(rot, nomes):
         "peso": tema.get("peso", 800), "cor": tema.get("cor", "#FFFFFF"), "destaque": tema.get("destaque", "#B8E351"),
         "fundo": tema.get("fundo"), "corSobreFundo": tema.get("corSobreFundo"), "sobreDestaque": tema.get("corSobreDestaque", "#050607"),
         "corSobreDestaque": tema.get("corSobreDestaque", "#050607"),
-        "tamanho": tema.get("tamanho", 92), "tamanhoLegenda": tema.get("tamanhoLegenda", 48), "sombra": bool(tema.get("sombra")),
+        "tamanho": tema.get("tamanho", 92), "tamanhoLegenda": tema.get("tamanhoLegenda", 58), "pesoImpacto": tema.get("pesoImpacto", 400), "sombra": bool(tema.get("sombra")),
         "faixaY": rot.get("faixaY", 1120), "altura": H, "largura": W, "topo": TOPO_SEGURO, "baseSegura": BASE_SEGURA, "margemX": MARGEM_X,
     }
 
@@ -417,13 +425,51 @@ def ligar(proj, hf, rel):
     return "assets/m/" + rel.replace(os.sep, "/")
 
 
-def escalas_punch(trechos):
-    """Punch-in alternado 1.0 <-> 1.1 a cada corte; plano com menos de 20 quadros não troca (igual ao raea)."""
-    out = []
-    for i, t in enumerate(trechos):
-        ant = 1.1 if i == 0 else out[-1]
-        out.append(ant if i > 0 and t["quadros"] < 20 else (1.1 if ant == 1 else 1))
+NIVEIS_PUNCH = {"neutro": 1.0, "leve": 1.07, "enfase": 1.16, "impacto": 1.27}
+
+
+def escalas_punch(trechos, base=None, fps=FPS):
+    """Escala de cada trecho da base, por intenção. Alterna leve <-> enfase a cada corte (plano com menos de 20 quadros
+    não troca); `base.punch` = {"padrao": ["leve", "enfase"], "niveis": {...}, "enquadrar": 1.1} e
+    `base.punchEm` = [{"t": s, "nivel": "impacto"}] (o trecho que contém t usa esse nível)."""
+    base = base or {}
+    cfg = base.get("punch") or {}
+    niveis = dict(NIVEIS_PUNCH, **(cfg.get("niveis") or {}))
+    padrao = cfg.get("padrao") or ["leve", "enfase"]
+    k = float(cfg.get("enquadrar", 1.0))  # aperta o quadro inteiro quando a pessoa está pequena no bruto
+    out, i = [], 0
+    for n, t in enumerate(trechos):
+        if n > 0 and t["quadros"] < 20:
+            out.append(out[-1])
+            continue
+        out.append(round(niveis[padrao[i % len(padrao)]] * k, 3))
+        i += 1
+    for m in base.get("punchEm") or []:
+        for n, t in enumerate(trechos):
+            if t["quadro_saida"] / fps <= m["t"] < (t["quadro_saida"] + t["quadros"]) / fps:
+                out[n] = round(niveis.get(m.get("nivel", "impacto"), 1.27) * k, 3)
     return out
+
+
+def atributo_cor(cor):
+    """data-color-grading do HyperFrames (média e cor no próprio vídeo; o texto e as peças ficam com a cor exata da marca).
+    `cor` = {"preset": "bright-pop", "intensidade": 0.7, "grao": 0.15, "vinheta": 0.15, "ajuste": {...}}."""
+    if not cor:
+        return ""
+    g = {}
+    if cor.get("preset"):
+        g["preset"] = cor["preset"]
+        g["intensity"] = float(cor.get("intensidade", 0.7))
+    if cor.get("ajuste"):
+        g["adjust"] = cor["ajuste"]
+    det = {}
+    if cor.get("grao"):
+        det["grain"] = float(cor["grao"])
+    if cor.get("vinheta"):
+        det["vignette"] = float(cor["vinheta"])
+    if det:
+        g["details"] = det
+    return f' data-color-grading="{html.escape(json.dumps(g), quote=True)}"' if g else ""
 
 
 def imagem(rot, proj, hf):
@@ -435,36 +481,48 @@ def imagem(rot, proj, hf):
     html, tl = [], []
     r3 = lambda x: round(float(x), 3)
     base = rot.get("base") or {}
+    cor = atributo_cor(rot.get("cor"))
     if base.get("arquivo"):
         src = ligar(proj, hf, base["arquivo"])
         html.append(f'      <div id="cam-base" class="cam" style="z-index:1; transform-origin:{origem}">\n'
-                    f'        <video id="base" class="clip" src="{src}" data-start="0" data-duration="{r3(dur)}" '
+                    f'        <video id="base" class="clip"{cor} src="{src}" data-start="0" data-duration="{r3(dur)}" '
                     f'data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>\n      </div>')
         tr = base.get("trechos") or []
         if base.get("punchIn", True) and tr:
-            for t, e in zip(tr, escalas_punch(tr)):
-                ini, d = t["quadro_saida"] / fps, t["quadros"] / fps
-                tl.append(f'      tl.fromTo("#cam-base", {{ scale: {e} }}, {{ scale: {round(e + 0.015, 3)}, duration: {r3(d)}, ease: "none", immediateRender: false }}, {r3(ini)});')
+            esc = escalas_punch(tr, base, fps)
+            for t, e in zip(tr, esc):
+                ini, fim = t["quadro_saida"] / fps, (t["quadro_saida"] + t["quadros"]) / fps
+                # punch visível na palavra-gatilho só quando cai no meio do plano; no corte a troca é seca (o corte esconde)
+                pts = sorted(m["t"] for m in base.get("punchEm") or [] if ini + 0.2 < m["t"] < fim - 0.2)
+                if not pts:
+                    tl.append(f'      tl.fromTo("#cam-base", {{ scale: {e} }}, {{ scale: {round(e + 0.012, 3)}, duration: {r3(fim - ini)}, ease: "sine.inOut", immediateRender: false }}, {r3(ini)});')
+                    continue
+                antes = round(e / (1 + (e - 1) * 0.6), 3)  # até a palavra, um quadro mais aberto
+                tl.append(f'      tl.fromTo("#cam-base", {{ scale: {antes} }}, {{ scale: {round(antes + 0.006, 3)}, duration: {r3(pts[0] - ini)}, ease: "sine.inOut", immediateRender: false }}, {r3(ini)});')
+                tl.append(f'      tl.fromTo("#cam-base", {{ scale: {round(antes + 0.006, 3)} }}, {{ scale: {e}, duration: 0.167, ease: "expo.out", immediateRender: false }}, {r3(pts[0])});')
+                resto = fim - pts[0] - 0.167
+                if resto > 0.05:
+                    tl.append(f'      tl.fromTo("#cam-base", {{ scale: {e} }}, {{ scale: {round(e + 0.01, 3)}, duration: {r3(resto)}, ease: "sine.inOut", immediateRender: false }}, {r3(pts[0] + 0.167)});')
     for k, c in enumerate(rot.get("clipes") or []):
         src = ligar(proj, hf, c["arquivo"])
         ini, fim = float(c["inicio"]), float(c["fim"])
         som = 'data-has-audio="true" data-volume="1"' if c.get("mudo") is False else "muted"
         html.append(f'      <div id="cam-c{k}" class="cam" style="z-index:{2 + k}; transform-origin:{origem}">\n'
-                    f'        <video id="clipe{k}" class="clip" src="{src}" data-start="{r3(ini)}" data-duration="{r3(fim - ini)}" '
+                    f'        <video id="clipe{k}" class="clip"{atributo_cor(c.get("cor", rot.get("cor")))} src="{src}" data-start="{r3(ini)}" data-duration="{r3(fim - ini)}" '
                     f'data-media-start="{r3(c.get("desde", 0))}" data-track-index="0" {som} playsinline></video>\n      </div>')
         z0, z1 = c.get("zoom") or ([1.0, 1.06] if k % 2 == 0 else [1.06, 1.0])
-        tl.append(f'      tl.fromTo("#cam-c{k}", {{ scale: {z0} }}, {{ scale: {z1}, duration: {r3(fim - ini)}, ease: "none", immediateRender: false }}, {r3(ini)});')
+        tl.append(f'      tl.fromTo("#cam-c{k}", {{ scale: {z0} }}, {{ scale: {z1}, duration: {r3(fim - ini)}, ease: "sine.inOut", immediateRender: false }}, {r3(ini)});')
     nb = len(rot.get("clipes") or [])
     for k, b in enumerate(rot.get("broll") or []):
         src = ligar(proj, hf, b["arquivo"])
         ini, fim = float(b["inicio"]), float(b["fim"])
         html.append(f'      <div id="cam-b{k}" class="cam" style="z-index:{3 + nb + k}; opacity:0">\n'
-                    f'        <video id="broll{k}" class="clip" src="{src}" data-start="{r3(ini)}" data-duration="{r3(fim - ini)}" '
+                    f'        <video id="broll{k}" class="clip"{atributo_cor(b.get("cor", rot.get("cor")))} src="{src}" data-start="{r3(ini)}" data-duration="{r3(fim - ini)}" '
                     f'data-media-start="{r3(b.get("desde", 0))}" data-track-index="2" muted playsinline></video>\n      </div>')
         z0, z1 = b.get("zoom") or [1, 1.06]
         f = r3(U / 2)
         tl.append(f'      tl.fromTo("#cam-b{k}", {{ opacity: 0, scale: {z0} }}, {{ opacity: 1, scale: {z0 + (z1 - z0) * f / (fim - ini):.4f}, duration: {f}, ease: "none", immediateRender: false }}, {r3(ini)});')
-        tl.append(f'      tl.to("#cam-b{k}", {{ scale: {z1}, duration: {r3(fim - ini - f)}, ease: "none" }}, {r3(ini + f)});')
+        tl.append(f'      tl.to("#cam-b{k}", {{ scale: {z1}, duration: {r3(fim - ini - f)}, ease: "sine.out" }}, {r3(ini + f)});')
         tl.append(f'      tl.to("#cam-b{k}", {{ opacity: 0, duration: {f}, ease: "none" }}, {r3(fim - f)});')
     return "\n".join(html), "\n".join(tl)
 
@@ -526,7 +584,7 @@ def montar(pasta, ep):
     if acab.get("vinheta"):
         camadas.append(f'      <div id="vinheta" style="position:absolute; inset:0; z-index:30; pointer-events:none; '
                        f'background:radial-gradient(120% 85% at 50% 45%, transparent 55%, rgba(0,0,0,{min(0.4, acab["vinheta"])}) 100%)"></div>')
-    if acab.get("grao"):
+    if acab.get("grao") and not (rot.get("cor") or {}).get("grao"):
         camadas.append(f'      <div id="grao" style="position:absolute; inset:0; z-index:31; pointer-events:none; mix-blend-mode:overlay; '
                        f'background-image:url(assets/grao.png); background-size:256px 256px; opacity:{min(0.12, acab["grao"])}"></div>')
     if fecho:
@@ -663,7 +721,11 @@ def checar(hf):
             continue
         for f in v.get("findings") or []:
             msg = f"{sec}: {f.get('message') or f.get('code') or f}"
-            (erros if f.get("severity") == "error" else avisos).append(msg)
+            if "composition file has" in msg:  # o index.html é gerado pelo ep.py: tamanho não é problema
+                continue
+            lista = erros if f.get("severity") == "error" else avisos
+            if msg not in lista:  # o mesmo aviso vem repetido por quadro medido
+                lista.append(msg)
     print(f"check: {len(erros)} erro(s), {len(avisos)} aviso(s) (detalhes em check.log)")
     for m in erros[:8]:
         print("  ✗", m[:220])

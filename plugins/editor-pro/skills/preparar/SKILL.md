@@ -21,8 +21,8 @@ Antes: ler `../editar/regras.md` (uma vez por sessão) e o guia do modelo em `..
 6. **Com fala** (talking-head, narrado, comercial, legenda): `ep.py transcrever <pasta>` em segundo plano. Leia só os `.txt` (por frase). Trecho com som e sem palavra: retranscreva aquele take sozinho antes de concluir que não tem fala.
    **Muletas e retakes:** depois da transcrição, `ep.py muletas <pasta>` lista candidatos (só lê, não corta): hesitações (`ahn`, `hum`, `ééé`), palavras de apoio coladas numa pausa (`tipo`, `né`, `então`, `é...`), trecho repetido (`a gente a gente`) e frase que volta (retake). Anote a contagem por take em `obs` ("5 muletas, retake em 0:41"); quem decide o corte é o plano. O Whisper costuma omitir `ahn` e `hum`: se o take soa travado e a lista veio vazia, ouça o trecho.
 7. **Sem fala** (reels-produto, aftermovie): anote se o som original vale (ASMR) ou é descartável.
-8. **Perfil do cliente:** se não existir `perfil-edicao.md`, avise que o plano vai fazer 3–4 perguntas de estilo (cores, fontes, ritmo, trilha) e criar um simples.
+8. **Perfil do cliente:** se não existir `perfil-edicao.md`, o plano monta um a partir do logo, do feed e do segmento (sem questionário).
 9. Grave as notas: `ep.py set <pasta> takes '[{"take":"C001","tipo":"fala","melhor":"2.0-9.5","cor":"amarelado","obs":"...","gancho_potencial":true,"reacao":"...","uso_sugerido":"abertura","nota":4}]'`. Os campos novos (`gancho_potencial`, `reacao`, `uso_sugerido`, `nota`) são opcionais: o `ep.py` guarda o bloco como está, então projetos antigos continuam funcionando.
 
 ## Fechamento
-Tabela curta: take × tipo × melhor trecho × gancho potencial × reação × uso sugerido × nota × observação (só as colunas que têm algo). `ep.py etapa <pasta> preparar=concluido` (sem pedir aprovação, salvo alerta) e seguir com `/editar` nesta conversa.
+Tabela curta: take × tipo × melhor trecho × gancho potencial × reação × uso sugerido × nota × observação (só as colunas que têm algo). `ep.py etapa <pasta> preparar=concluido` (sem pedir aprovação, salvo alerta grave) e abrir o plano em seguida, sem esperar.

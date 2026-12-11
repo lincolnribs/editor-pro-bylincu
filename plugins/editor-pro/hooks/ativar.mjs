@@ -38,8 +38,8 @@ try {
 
 const aviso =
   "Editor Pro: este pedido parece de edição de vídeo (ou trouxe arquivos de vídeo). Carregue a skill `editar` " +
-  "(Skill tool) e siga o fluxo dela: uma etapa de cada vez na mesma conversa, estado em _EDITOR-PRO/projeto.json. Os complementos só " +
-  "entram pelo menu do plano. Se o usuário não quer editar (só perguntou algo sobre vídeo), responda normalmente.";
+  "(Skill tool) e siga o fluxo dela: tudo na mesma conversa, só duas paradas (plano e prévia), estado em _EDITOR-PRO/projeto.json. Os complementos " +
+  "são escolhidos no plano. Se o usuário não quer editar (só perguntou algo sobre vídeo), responda normalmente.";
 
 // Acentos viram \uXXXX para não depender da codificação do terminal.
 const json = JSON.stringify({ hookSpecificOutput: { hookEventName: "UserPromptSubmit", additionalContext: aviso } }).replace(

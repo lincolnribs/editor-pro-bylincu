@@ -1,5 +1,23 @@
 # Novidades
 
+## 0.4.2-beta — 11/12/2026
+- **Repertório do autor** (`skills/editar/repertorio.md`): análise crítica de 60 artes, 8 motions e 15 vídeos do portfólio do autor, virada em técnicas com nome (texto atrás do produto, repetição em pilha, objeto que sai da moldura, interface como moldura, carro anotado, P&B → cor...), sistema de marca em 5 elementos, receitas por segmento para quando o cliente não tem identidade, ritmo medido por formato e a lista dos erros a evitar. O diretor, o plano e o conferente leem.
+- **Sem identidade não é mais estilo neutro:** o diretor parte do conceito que o nome ou o assunto sugerem e da receita do segmento.
+- **Acabamento novo, a partir de um teste cego contra um editor humano:**
+  - **Punch por intenção:** níveis leve, ênfase e impacto, origem no rosto, deriva com curva suave; `base.punchEm` dá um punch visível na palavra-gatilho; `base.punch.enquadrar` aperta quando a pessoa está pequena.
+  - **Cor do motor:** campo `cor` no roteiro (18 estilos do HyperFrames, como bright-pop, food-pop, clean-studio, muted-editorial) aplicado na base, nos clipes e no B-roll, com grão de filme e vinheta no próprio vídeo. O texto mantém a cor exata da marca.
+  - **Texto sem desfoque padrão:** novas entradas `corte` (padrão), `mascara` e `tracking`; saídas sem blur.
+  - **Legenda compacta:** grupos de 2 a 4 palavras, espaço entre palavras pelo menor dos dois corpos, entrelinhas mais curtas, legenda padrão 58 px com sombra dupla sempre, destaque menos extremo na hierarquia.
+  - **Destaque escuro ganha tarja** da cor da marca com texto claro.
+  - **Sem fantasma:** dois textos no mesmo lugar nunca se sobrepõem.
+  - **`Fundo` com `desfocar`:** tela de cards sobre a própria imagem desfocada, sem cara de slide.
+  - **10 padrões de edição automática** nas regras, no diretor e no conferente.
+- **Só duas aprovações:** o plano vem com uma direção decidida (com o porquê e uma alternativa), cenas, trilha e complementos numa mensagem só; aprovado, montagem e som rodam direto até a prévia com som; aprovada a prévia, o entregar renderiza e entrega sem folha extra. 3 caminhos só quando o usuário pede.
+- **Bancos de mídia** (`skills/editar/bancos.md`): ordem de preferência (material do cliente antes de stock), como escolher um clipe sem cara de banco, fontes por tipo com a licença para uso comercial (vídeo, imagem, música, SFX, textura, ícone) e o que não usar.
+- **Peça `Vidro`** (glassmorphism sobre vídeo, receita do autor), com o CSS original no guia do motor.
+- Navegador com versão fixa do Playwright MCP e arquivos de trabalho fora da pasta do vídeo.
+- Correções: `ep.py checar` sem aviso repetido, exemplo sem avisos de tempo e de borda, textos antigos do raea e do Remotion (GPU, light leak, `extras.tsx`) atualizados.
+
 ## 0.4.1-beta — 10/12/2026
 - **Agente diretor:** propõe o conceito e o gancho a partir do briefing, da fala e da imagem, critica o plano antes da montagem e assiste à prévia como espectador.
 - **Estudo do editor** (`skills/editar/estudo.md`) e **sinais de IA em português** (`sinais-de-ia.md`, com os padrões do Humanizer).
