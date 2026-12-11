@@ -6,7 +6,7 @@ description: "Editor Pro, etapa 3: monta o plano aprovado no motor HyperFrames (
 # montar
 Executa o plano aprovado. Não muda escolha criativa sem perguntar (Opus).
 
-Antes: ler `_EDITOR-PRO/decisoes.md`, `../editar/regras.md`, `../editar/motion.md`, `roteiro.md` (nesta pasta) e o guia do modelo. Complementos escolhidos: `../editar/complementos.md`. Se `plano` não estiver `concluido` (ou `nao_precisa`), parar.
+Antes: ler `_EDITOR-PRO/decisoes.md`, `../editar/regras.md`, `../editar/motion.md`, `roteiro.md` (nesta pasta) e o guia do modelo. Módulos de motion escolhidos: `../editar/complementos.md`. Se `plano` não estiver `concluido` (ou `nao_precisa`), parar.
 
 - **Lê:** `ep.py ver <pasta> plano`, `_EDITOR-PRO/plano.md`, `perfil-edicao.md`, kit do cliente.
 - **Escreve:** `_EDITOR-PRO/edicao/` (`roteiro.json`, `media/`, `extras.js` se houver peça sob medida; o `_EDITOR-PRO/hf/` é gerado a cada render), `_EDITOR-PRO/previa.mp4` (sempre o mesmo arquivo).
@@ -20,7 +20,7 @@ Antes: ler `_EDITOR-PRO/decisoes.md`, `../editar/regras.md`, `../editar/motion.m
 2. **Voz (com fala):** `ep.py voz --lista _EDITOR-PRO/takes.txt -o _EDITOR-PRO/edicao/media/base.mp4 --cortar-silencios --respiro 0.14 --escala 1080x1920` (um caminho só: DeepFilterNet, ou FFmpeg se ele falhar; não tente reinstalar). Depois `ep.py transcrever <pasta> _EDITOR-PRO/edicao/media/base.mp4` e leia o `base.txt`: nenhuma palavra sumiu, nenhum corte no nome da marca, nenhuma sílaba solta. Confira cada emenda (seção abaixo).
 3. **Cor:** só nos takes anotados no preparar, com o filtro do `ep.py cor`, take a take. Se o preparar pediu cor consistente entre planos, corrija os takes diferentes em direção ao take de referência e confira na folha da prévia que a troca de plano não pula de cor. Talking head: corrija antes da voz (o `takes.txt` aponta para os corrigidos).
 4. **Roteiro:** `_EDITOR-PRO/edicao/roteiro.json` cena a cena, com a direção e os componentes do plano. `base.trechos` = o conteúdo de `media/base.cortes.json`. Peça sob medida só em `extras.js` (como escrever: `hyperframes.md`; qual curva para qual sensação: `curvas.md`, ler só quando houver movimento sob medida ou peça `Movimento`); guarde-a também em `<cliente>/kit-codigo/`.
-5. **Complementos:** a ponte de `../editar/complementos.md`.
+5. **Módulos de motion:** a ponte de `../editar/complementos.md`.
 6. **reels-produto:** trilha e som original aqui (regras da etapa som).
 7. **Conferir o roteiro:** `ep.py conferir <pasta>`. Corrija todo `✗`.
 8. **Prévia:** `ep.py render <pasta> --previa`: calcula os tempos, **bloqueia** se a conferência achar problema (viúva, margem, zona proibida do cliente, buraco), renderiza a imagem no HyperFrames e mixa o som. Log em `_EDITOR-PRO/hf/`, nunca no chat.

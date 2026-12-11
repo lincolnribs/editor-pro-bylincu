@@ -38,7 +38,7 @@ try {
 
 const aviso =
   "Editor Pro: este pedido parece de edição de vídeo (ou trouxe arquivos de vídeo). Carregue a skill `editar` " +
-  "(Skill tool) e siga o fluxo dela: tudo na mesma conversa, só duas paradas (plano e prévia), estado em _EDITOR-PRO/projeto.json. Os complementos " +
+  "(Skill tool) e siga o fluxo dela: tudo na mesma conversa, só duas paradas (plano e prévia), estado em _EDITOR-PRO/projeto.json. Os módulos de motion (motionmaxxing, pixel2motion, effects) " +
   "são escolhidos no plano. Se o usuário não quer editar (só perguntou algo sobre vídeo), responda normalmente.";
 
 // Acentos viram \uXXXX para não depender da codificação do terminal.

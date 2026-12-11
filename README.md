@@ -49,15 +49,15 @@ Tudo na mesma conversa, e você só para duas vezes (o plano e a prévia): o Cla
   <img src="assets/readme/premium.png" alt="Voz limpa, texto animado no ritmo da fala, transições profissionais, animações suaves, cor corrigida cena a cena, cards e contadores prontos, efeitos sonoros no tempo certo, feito para Reels, revisão automática, roda no seu computador com ferramentas grátis, gasta pouco do seu plano e começa sozinho quando você manda o vídeo." width="100%">
 </p>
 
-**Nada sai no molde e você aprova só duas vezes:** o plano já vem com a direção decidida (com o porquê e uma alternativa), cenas, trilha e complementos numa mensagem só; aprovado, a montagem e o som rodam direto até a prévia, e aprovada a prévia o vídeo é entregue. Quer escolher? Peça 3 caminhos. O texto combina 7 estilos (linha, karaokê, palavra, hierarquia, marca-texto, caixa, lateral) com 6 entradas, escolhidos pelo sentido de cada frase, e o histórico de cada cliente evita repetir o último vídeo. Um agente diretor propõe o conceito e critica o plano antes da montagem, a partir de um repertório tirado do portfólio do autor (técnicas com nome, receitas por segmento e os erros a evitar), para o vídeo não sair genérico mesmo quando o cliente ainda não tem identidade definida.
+**Nada sai no molde e você aprova só duas vezes:** o plano já vem com a direção decidida (com o porquê e uma alternativa), cenas, trilha e módulos de motion numa mensagem só; aprovado, a montagem e o som rodam direto até a prévia, e aprovada a prévia o vídeo é entregue. Quer escolher? Peça 3 caminhos. O texto combina 7 estilos (linha, karaokê, palavra, hierarquia, marca-texto, caixa, lateral) com 6 entradas, escolhidos pelo sentido de cada frase, e o histórico de cada cliente evita repetir o último vídeo. Um agente diretor propõe o conceito e critica o plano antes da montagem, a partir de um repertório tirado do portfólio do autor (técnicas com nome, receitas por segmento e os erros a evitar), para o vídeo não sair genérico mesmo quando o cliente ainda não tem identidade definida.
 
-## 🧩 Complementos (opcional)
+## 🧩 Motion, logo e efeitos (incluídos)
 
 <p align="center">
-  <img src="assets/readme/complementos.png" alt="motionmaxxing (Apache-2.0), pixel2motion (MIT) e claude-video-effects (MIT)" width="100%">
+  <img src="assets/readme/complementos.png" alt="Motion contínuo (motionmaxxing, Apache-2.0), logo animado (pixel2motion, MIT) e efeito na pessoa (claude-video-effects, MIT)" width="100%">
 </p>
 
-Extras do plugin **Editor Pro Motion**. Só entram quando o vídeo pede: [motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing), [pixel2motion](https://github.com/nolangz/pixel2motion) e [claude-video-effects](https://github.com/Vibha-Ramprakash/claude-video-effects).
+Vêm dentro do Editor Pro, sem plugin extra. O plano decide quando o vídeo pede cada um: [motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing), [pixel2motion](https://github.com/nolangz/pixel2motion) e [claude-video-effects](https://github.com/Vibha-Ramprakash/claude-video-effects).
 
 <sub>Créditos em <a href="THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>.</sub>
 
@@ -95,7 +95,7 @@ Para instalar, cole o link deste repositório no agente do Antigravity e escreva
 <details>
 <summary><b>Posso usar em vídeos de clientes?</b></summary>
 
-Sim. Tudo no pacote é grátis para uso comercial, complementos e efeitos sonoros incluídos. O motor HyperFrames também é grátis e de código aberto (Apache-2.0), sem conta e sem custo por render.
+Sim. Tudo no pacote é grátis para uso comercial, módulos de motion e efeitos sonoros incluídos. O motor HyperFrames também é grátis e de código aberto (Apache-2.0), sem conta e sem custo por render.
 </details>
 
 <details>
@@ -109,8 +109,8 @@ Ou rode no terminal:
 ```
 claude plugin marketplace update bylincu
 claude plugin update editor-pro@bylincu
-claude plugin update editor-pro-motion@bylincu
 ```
+Se você tinha o **Editor Pro Motion** instalado, ele agora faz parte do Editor Pro: remova o antigo com `claude plugin uninstall editor-pro-motion@bylincu` (o atualizador do Windows já faz isso).
 Depois reinicie o Claude. No Antigravity: `git -C ~/.editor-pro/plugin pull` e copie as skills de novo.
 </details>
 
@@ -120,9 +120,8 @@ Depois reinicie o Claude. No Antigravity: `git -C ~/.editor-pro/plugin pull` e c
 ```
 /plugin marketplace add lincolnribs/editor-pro-bylincu
 /plugin install editor-pro@bylincu
-/plugin install editor-pro-motion@bylincu
 ```
-No terminal, troque `/plugin` por `claude plugin`. O segundo é opcional. Para chamar direto: `/editar`.
+No terminal, troque `/plugin` por `claude plugin`. Para chamar direto: `/editar`.
 </details>
 
 <details>
@@ -136,13 +135,13 @@ Sem `claude` no PATH (app do Claude no Windows): use o `claude.exe` da versão m
 
 **Já instalado → atualize** (mesmo que ele tenha escrito "instala"):
 1. Se o marketplace `bylincu` aponta para uma pasta do computador (`"source": "directory"` em `~/.claude/plugins/known_marketplaces.json`), rode antes `git -C <essa pasta> pull --ff-only`.
-2. `claude plugin marketplace update bylincu`, `claude plugin update editor-pro@bylincu` e, se ele tiver os complementos, `claude plugin update editor-pro-motion@bylincu`.
+2. `claude plugin marketplace update bylincu`, `claude plugin update editor-pro@bylincu`. Se aparecer `editor-pro-motion@bylincu` instalado, remova com `claude plugin uninstall editor-pro-motion@bylincu`: ele agora vem dentro do Editor Pro.
 3. Diga a versão nova (o que mudou está no `CHANGELOG.md`) e peça para reiniciar o Claude. Não reinstale do zero nem mexa nas pastas de clientes.
 4. No Antigravity: `git -C ~/.editor-pro/plugin pull` e copie as skills de novo, como na instalação.
 
 **Não instalado → instale:**
 
-1. Rode no terminal: `claude plugin marketplace add lincolnribs/editor-pro-bylincu` e `claude plugin install editor-pro@bylincu`. Pergunte se ele quer também os complementos (`claude plugin install editor-pro-motion@bylincu`).
+1. Rode no terminal: `claude plugin marketplace add lincolnribs/editor-pro-bylincu` e `claude plugin install editor-pro@bylincu`. Motion, logo animado e efeitos já vêm junto.
 2. Sem o comando `claude`: peça ao usuário para digitar no chat os mesmos comandos com `/plugin` no lugar de `claude plugin`.
 3. Confira Node.js, Python, ffmpeg e DeepFilterNet. Instale só o que faltar, com permissão (no Windows, prefira `winget`).
 4. Peça para reiniciar o Claude Code e depois mandar o vídeo com **edita esse vídeo**.

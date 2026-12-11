@@ -1,5 +1,5 @@
 """
-Empacota os complementos (skills de terceiros) no plugin editor-pro-motion.
+Empacota os módulos de motion (skills de terceiros) dentro do plugin editor-pro.
 Ferramenta de manutenção do repositório: não é usada pelo Claude durante a edição.
 
 Uso:
@@ -20,7 +20,7 @@ import sys
 import tempfile
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DESTINO = os.path.join(RAIZ, "plugins", "editor-pro-motion", "skills")
+DESTINO = os.path.join(RAIZ, "plugins", "editor-pro", "skills")
 
 # repo, pasta da skill no repo, pasta destino, pastas extras da raiz do repo, licença
 COMPLEMENTOS = [
@@ -29,11 +29,11 @@ COMPLEMENTOS = [
     ("Vibha-Ramprakash/claude-video-effects", ".", "effects", [], "MIT"),
 ]
 
-# Descrição curta: o complemento só dispara quando o Editor Pro chama (única alteração nos arquivos de terceiros).
+# Descrição curta: o módulo só dispara quando o plano do Editor Pro pede (única alteração nos arquivos de terceiros).
 DESCRICOES = {
-    "motionmaxxing": "Complemento do Editor Pro: motion contínuo (plano sem corte, câmera estilo After Effects). Use só quando o Editor Pro chamar ou o usuário pedir pelo nome.",
-    "pixel2motion": "Complemento do Editor Pro: logo animado do fechamento e ícones animados. Use só quando o Editor Pro chamar ou o usuário pedir pelo nome.",
-    "effects": "Complemento do Editor Pro: efeitos sobre a pessoa (flash só no personagem, texto atrás da cabeça). Use só quando o Editor Pro chamar ou o usuário pedir pelo nome.",
+    "motionmaxxing": "Editor Pro, módulo de motion: motion contínuo (plano sem corte, câmera estilo After Effects). Use quando o plano do Editor Pro pedir ou o usuário chamar pelo nome.",
+    "pixel2motion": "Editor Pro, módulo de motion: logo animado do fechamento e ícones animados. Use quando o plano do Editor Pro pedir ou o usuário chamar pelo nome.",
+    "effects": "Editor Pro, módulo de motion: efeitos sobre a pessoa (flash só no personagem, texto atrás da cabeça). Use quando o plano do Editor Pro pedir ou o usuário chamar pelo nome.",
 }
 
 IGNORAR_DIRS = {".git", ".github", "docs", "legacy", "evals", "gallery", "demo", "demos", ".claude-plugin",

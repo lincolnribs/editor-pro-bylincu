@@ -13,11 +13,11 @@ Lidas uma vez por sessão por todas as etapas. Depois delas, leia `~/.editor-pro
 - Português, frases curtas. O usuário não é desenvolvedor.
 - Nunca mover, renomear ou apagar brutos nem arquivos do cliente. Apagar = mover para `_EDITOR-PRO/_lixo/`.
 - **Uma só versão:** alterações sobrescrevem a prévia (`_EDITOR-PRO/previa.mp4`) e a entrega (`Finalizados/AAAA-MM-DD_tema.mp4`). Nada de `_v02`.
-- Instalar programa ou baixar arquivo: dizer o quê e esperar o "sim". Junte tudo no pedido de aprovação do plano (trilha, complemento) para não parar duas vezes.
+- Instalar programa ou baixar arquivo: dizer o quê e esperar o "sim". Junte tudo no pedido de aprovação do plano (trilha, Python dos efeitos) para não parar duas vezes.
 
 ## 2. Fluxo, estado e memória
 - Etapas: preparar → plano → montar → som → entregar, todas na mesma conversa (o contexto do cliente e do que foi aprovado não se perde).
-- **Só duas paradas para o usuário:** (1) o **plano**, numa mensagem só (direção, cenas, trilha, complementos, o que foi assumido do briefing); (2) a **prévia com som**. Entre elas tudo encadeia sozinho: preparar segue direto para o plano; aprovado o plano, montar e som rodam em sequência; aprovada a prévia, o entregar renderiza e entrega. Pergunta no meio do caminho só se faltar algo sem o qual o vídeo sai errado (CTA de um anúncio, bruto ilegível); o resto se decide, se diz em uma linha e o usuário corrige se quiser. O ser humano é preguiçoso: decida por ele e mostre o porquê.
+- **Só duas paradas para o usuário:** (1) o **plano**, numa mensagem só (direção, cenas, trilha, módulos de motion, o que foi assumido do briefing); (2) a **prévia com som**. Entre elas tudo encadeia sozinho: preparar segue direto para o plano; aprovado o plano, montar e som rodam em sequência; aprovada a prévia, o entregar renderiza e entrega. Pergunta no meio do caminho só se faltar algo sem o qual o vídeo sai errado (CTA de um anúncio, bruto ilegível); o resto se decide, se diz em uma linha e o usuário corrige se quiser. O ser humano é preguiçoso: decida por ele e mostre o porquê.
 - Estado em `_EDITOR-PRO/projeto.json`, lido e mudado só pelo `ep.py` (`status`, `ver`, `set`, `etapa`, `pendencia`, `resolver`).
 - **Memória travada: `_EDITOR-PRO/decisoes.md`** (no máximo 25 linhas): o que já foi decidido e não pode ser desfeito (áreas proibidas para texto, estilo aprovado, trilha escolhida, pedidos do usuário que valem até o fim). Toda etapa lê primeiro e nunca desfaz nada listado ali. É isso que garante que nada se perde entre as etapas.
 - Cada etapa parte da anterior. Se algo aprovado mudar depois, refazer o que for preciso e avisar em uma linha.

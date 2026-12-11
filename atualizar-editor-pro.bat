@@ -34,7 +34,8 @@ if errorlevel 1 (
 )
 
 "%CL%" plugin update editor-pro@bylincu
-"%CL%" plugin update editor-pro-motion@bylincu 2>nul
+rem O Editor Pro Motion entrou no Editor Pro (0.5.0): remove o plugin antigo para as skills nao aparecerem em dobro
+"%CL%" plugin uninstall editor-pro-motion@bylincu >nul 2>nul
 
 echo.
 echo  Pronto. Feche e abra o Claude de novo para usar a versao nova.

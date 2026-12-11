@@ -13,7 +13,7 @@ Os nomes de técnica (em **negrito**) são o vocabulário do plano: escreva "c04
 6. **Ritmo pelo formato** (medido no portfólio, seção 5): evento e varejo cortam rápido, autoridade respira.
 
 ## 2. Catálogo de técnicas
-Formato: técnica · quando · como fazer no motor (peça pronta, `extras.js`, complemento).
+Formato: técnica · quando · como fazer no motor (peça pronta, `extras.js`, módulo de motion).
 
 ### Texto
 - **Palavra gigante atrás do produto/pessoa** · gancho, nome do produto, data · produto: imagem recortada por cima da palavra (`broll` PNG ou `extras.js`); pessoa: precisa de recorte (complemento `effects`, ou vídeo com alfa como no avatar recortado).

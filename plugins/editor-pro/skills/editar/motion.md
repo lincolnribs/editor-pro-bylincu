@@ -37,7 +37,7 @@ Nada chega e para seco. Correntes de passos de U (`corrente()` no template):
 ## Câmera
 - Punch-in alternado 1,0 ↔ 1,1 a cada corte (talking head) + drift lento por baixo.
 - Câmera fluida: um movimento emenda no outro sem a velocidade chegar a zero. Nada de vários movimentos que começam e terminam parados.
-- Motion pedido como "plano contínuo" (held shot, sem corte, câmera estilo After Effects): complemento `motionmaxxing` (`complementos.md`).
+- Motion pedido como "plano contínuo" (held shot, sem corte, câmera estilo After Effects): módulo `motionmaxxing` (`complementos.md`).
 
 ## Visual
 - Um protagonista por vez. Fundo sólido e limpo quando é tela de motion; interface simulada (cursor, toggle, chip) quando explica produto.

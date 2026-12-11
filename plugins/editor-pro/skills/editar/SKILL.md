@@ -29,4 +29,4 @@ Ler as linhas `- [ ]` do `_EDITOR-PRO/aprendizados.md` do vídeo, propor onde ca
 - Conferir prévia (folha de quadros, margens, viúva, rosto, som): delegar ao agente `conferente` do plugin, que devolve só a lista do que corrigir; as imagens não entram nesta conversa.
 - Não editar vídeo aqui. Nunca mover, renomear ou apagar brutos.
 - Nunca sugerir nem dar `/clear`: o usuário segue todas as etapas na mesma conversa.
-- Não pare para confirmar o que já se sabe ou é reversível (cores tiradas do logo, complemento, trilha dentro do clima, respiro): decida, diga em uma linha, siga.
+- Não pare para confirmar o que já se sabe ou é reversível (cores tiradas do logo, módulo de motion, trilha dentro do clima, respiro): decida, diga em uma linha, siga.

@@ -1,5 +1,10 @@
 # Novidades
 
+## 0.5.0-beta — 11/12/2026
+- **Editor Pro Motion entrou no Editor Pro.** Motion contínuo (`motionmaxxing`), logo animado (`pixel2motion`) e efeitos sobre a pessoa (`effects`) agora vêm no mesmo plugin, como módulos que o plano escolhe sozinho. Não há mais segundo plugin para instalar.
+- Quem tinha o Editor Pro Motion: remova com `claude plugin uninstall editor-pro-motion@bylincu`, senão as skills aparecem em dobro. O `atualizar-editor-pro.bat` já faz isso.
+- Banners do README atualizados.
+
 ## 0.4.3-beta — 11/12/2026
 - **Três transições novas**, feitas em CSS e SVG (sem WebGL, sem nada da internet), a partir do visual dos blocos do catálogo do HyperFrames:
   - `chicote`: whip pan com borrão só na direção do movimento;

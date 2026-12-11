@@ -1,6 +1,6 @@
 ---
 name: plano
-description: "Editor Pro, etapa 2: direção criativa decidida (uma, com o porquê), decupagem, cenas, texto pelo sentido de cada frase, transições, trilha, SFX e complementos, aprovados numa mensagem só. Aberta pela /editar."
+description: "Editor Pro, etapa 2: direção criativa decidida (uma, com o porquê), decupagem, cenas, texto pelo sentido de cada frase, transições, trilha, SFX e módulos de motion, aprovados numa mensagem só. Aberta pela /editar."
 ---
 
 # plano
@@ -76,7 +76,7 @@ Tabela por cena: `c01`… · take e trecho (s) · duração · texto na tela (es
 - **Destaque:** `destaqueFonte` `serifa` (itálico) ou `impacto` (condensada). **Acabamento:** `grao` · `vinheta` · `deriva`.
 - **Peças:** `Pilula` · `Card` · `Vidro` (glassmorphism sobre vídeo) · `Contador` · `Lista` · `Fundo` · argumento: `Comparacao` (antes × depois) · `Ranking` · `Mito` (riscado + verdade) · `Checklist` · `Medidor` · `Etapas` (linha do tempo) · `Busca` (pergunta digitando) · `Movimento` (qualquer elemento animado por um modelo de `montar/curvas.md`: entra da lateral, carimbo, pop, degraus, suspense...). No plano, diga a curva principal do vídeo (ex.: `pico`) e o modelo de cada movimento. Peça pronta antes de peça sob medida: só crie uma nova se nenhuma servir. **Transições:** `corte` · `flash` · `blur` · `zoom` · `obturador` · `camera` · `chicote` · `luz` · `mergulho`. **Fechos:** `logo` · `fade` · `cartela`.
 
-## Complementos
+## Módulos de motion
 Com a direção decidida, siga `../editar/complementos.md`: escolha você os que servem a ela (ou nenhum), grave e diga no plano em que cena entram.
 
 ## Crítica do diretor (antes de mostrar o plano)

@@ -1,12 +1,12 @@
 # Créditos e licenças de terceiros
 
-## Complementos (plugin `editor-pro-motion`)
+## Módulos de motion (dentro do plugin `editor-pro`)
 
 Copiados dos projetos abaixo (sem demos, GIFs, vídeos e documentação do site). Cada pasta mantém a licença original (LICENSE/NOTICE). Os direitos são dos autores.
 
-**Única alteração:** o campo `description` do `SKILL.md` de cada um foi trocado por uma descrição curta em português, para que o complemento só seja usado quando o Editor Pro chamar. Nenhum código foi alterado.
+**Única alteração:** o campo `description` do `SKILL.md` de cada um foi trocado por uma descrição curta em português, para que o módulo só seja usado quando o plano do Editor Pro pedir. Nenhum código foi alterado.
 
-| Pasta em `plugins/editor-pro-motion/skills/` | Projeto | Versão (commit) | Licença |
+| Pasta em `plugins/editor-pro/skills/` | Projeto | Versão (commit) | Licença |
 |---|---|---|---|
 | `motionmaxxing` | [Tejashmakwana/motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing) | `8c8ec0f2a6f6` | Apache-2.0 |
 | `pixel2motion` | [nolangz/pixel2motion](https://github.com/nolangz/pixel2motion) | `e9faedb28930` | MIT |
